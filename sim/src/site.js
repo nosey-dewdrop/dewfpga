@@ -1,4 +1,4 @@
-// shared across tabs: palette, glyph field, active tab. no framework.
+// shared across tabs: palette, active tab. no framework.
 import './style.css';
 
 const PALS = ['night', 'white'];
@@ -19,23 +19,6 @@ document.querySelectorAll('nav.tabs a').forEach((a) => {
   const target = a.getAttribute('href');
   a.classList.toggle('on', target === page || (page === 'index.html' && target === './') || (page === '' && target === './'));
 });
-
-// deterministic glyph field: seeded, so nothing jumps between visits
-const field = document.getElementById('glyphs');
-if (field) {
-  let seed = 223;
-  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const glyphs = ['*', '+', '·', '.', '-', '·', '*'];
-  for (let i = 0; i < 80; i++) {
-    const s = document.createElement('span');
-    s.className = 'glyph';
-    s.textContent = glyphs[i % glyphs.length];
-    s.style.left = `${rnd() * 100}%`;
-    s.style.top = `${rnd() * 100}%`;
-    s.style.animationDelay = `${rnd() * 3.4}s`;
-    field.appendChild(s);
-  }
-}
 
 // typed hero line, one per page
 const typed = document.querySelector('[data-typed]');

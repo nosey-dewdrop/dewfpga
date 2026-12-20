@@ -341,7 +341,7 @@ def cmd_words(line):
 def cli_lines():
     """the one-line description of each command on the cli page (site/cli/index.html, its command list)"""
     page = html.unescape(re.sub(r"<[^>]+>", "", (SITE / "cli/index.html").read_text()))
-    return {m.group(1): m.group(2).strip() for m in re.finditer(r"^dewfpga (\S+)(?: \S+)?\s{2,}(.+)$", page, re.M)}
+    return {m.group(1): m.group(2).strip() for m in re.finditer(r"^dewfpga (\S+)(?: \S+)? {2,}(.+)$", page, re.M)}
 
 
 def help_line(entry):

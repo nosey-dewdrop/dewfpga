@@ -2,8 +2,10 @@
 
    The mac's own letters: sf pro for words, sf mono for commands, code and the drawings.
    Four sizes (28, 20, 17, 15) and two weights. Text is white or grey; colour belongs to
-   things on the bench: the blue of a link, the amber of a prompt and a copy button, the green
-   of a signal at 1, the red of the seven segment display. No gradient, no glow, no underline.
+   things on the bench, the home's: the blue of a link, the pink of a prompt, the purple of a copy
+   button, the green of a signal at 1, the red of the seven segment display. Headings are
+   lowercase, a command stands under no box, a listing in a thin drawn frame. No gradient, no
+   glow, no underline, no filled panel.
 
    The page frame is the home's: up to 1680 px, a 40 px gutter (32 under 1200, 16 on a phone).
    A page of text keeps its line to a reading measure and starts at the gutter, under the
@@ -14,8 +16,8 @@
   color-scheme:dark;
   --bg:#171717;
   --ink:#f4f4f4; --text:#dcdcdc; --grey:#a8a8a8; --quiet:#8c8c8c;
-  --line:#2c2c2c; --code:#111111;
-  --link:#7cc8e4; --cmd:#f0c060; --wave:#00e600; --led:#79f293; --seg:#ff5a4a;
+  --line:#2c2c2c; --frame:#4c4c4c;
+  --link:#b4d0e7; --prompt:#f1a2c4; --copy:#aa87d4; --wave:#00e600; --led:#79f293; --seg:#ff5a4a;
   --accent:var(--link);
   --body:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Helvetica Neue",sans-serif;
   --display:var(--body);
@@ -69,7 +71,7 @@ nav.top a:focus-visible{outline:1px solid #a8a8a8;outline-offset:3px}
 footer.wrap{box-sizing:border-box;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
   width:100%;max-width:1680px;margin:0 auto;padding:96px 40px 48px;border:0;
   font:400 15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Helvetica Neue",sans-serif;color:#8c8c8c}
-footer.wrap a{color:#7cc8e4;text-decoration:none;transition:color .15s;padding:10px 0;margin:-10px 0}
+footer.wrap a{color:#b4d0e7;text-decoration:none;transition:color .15s;padding:10px 0;margin:-10px 0}
 footer.wrap a:hover{color:#f4f4f4}
 footer.wrap .more{display:flex;gap:26px;flex-wrap:wrap}
 @media (max-width:1199px){nav.top{padding:0 32px}footer.wrap{padding-left:32px;padding-right:32px}}
@@ -104,9 +106,12 @@ h1,h2,h3{color:var(--ink);font-family:var(--body);font-weight:600;margin:0;text-
 h1{font-size:var(--t1);line-height:1.22;letter-spacing:-.012em;margin:24px 0 18px}
 h2{font-size:var(--t2);line-height:1.3;margin:2.6rem 0 .7rem}
 h3{font-size:var(--t3);line-height:1.4;margin:1.9rem 0 .45rem}
+/* the home's lowercase; code in a heading, an error's own line and a probe's construct keep their letters */
+h1,h2,h3,summary{text-transform:lowercase}
+h1 code,h2 code,h3 code,summary code,h1.mono,.eyebrow:has(a[href*="/sv/"])+h1{text-transform:none}
 h1.mono{font-family:var(--mono);font-size:var(--t2);font-weight:400;line-height:1.45;
   color:var(--ink);background:none;border:0;padding:0;word-break:break-word}
-.lead{font-size:var(--t2);font-weight:600;line-height:1.35;color:var(--ink);margin:0 0 1.2rem}
+.lead{color:var(--grey);margin:0 0 1.2rem}
 .sub{color:var(--grey);margin:0 0 1.15rem}
 .eyebrow{color:var(--grey);font-size:var(--t4);margin:1.6rem 0 -.6rem}
 .eyebrow a{color:inherit}
@@ -114,15 +119,23 @@ h1.mono{font-family:var(--mono);font-size:var(--t2);font-weight:400;line-height:
 
 /* ---------- code ---------- */
 pre,code,kbd{font-family:var(--mono);font-variant-ligatures:none}
-main.wrap pre{background:var(--code);border:0;border-radius:6px;width:100%;
-  padding:18px 20px;overflow-x:auto;font-size:var(--t4);line-height:1.6;position:relative;color:#e4e4e4}
+main.wrap pre{background:none;border:1px solid var(--frame);border-radius:0;width:100%;
+  padding:16px 18px;overflow-x:auto;font-size:var(--t4);line-height:1.55;position:relative;color:#e4e4e4}
 main.wrap pre code{background:none;padding:0;font-size:inherit;color:inherit}
-main.wrap code{background:var(--code);padding:.1em .35em;border-radius:4px;font-size:.88em;color:var(--ink)}
+main.wrap code{background:none;padding:0;font-size:var(--t4);color:var(--ink);overflow-wrap:anywhere}
+main.wrap pre code{overflow-wrap:normal}
+main.wrap a code{color:inherit}
 main.wrap pre .c{color:var(--quiet)}
-main.wrap pre .p{color:var(--cmd)}
-/* the copy button s.js puts on a block of code: amber, as on the home's terminals */
-main.wrap .copy{position:absolute;top:8px;right:8px;font:400 var(--t4)/1 var(--body);
-  color:var(--cmd);background:var(--code);border:0;border-radius:4px;padding:8px 10px;cursor:pointer}
+main.wrap pre .p{color:var(--prompt);font-weight:400;user-select:none;-webkit-user-select:none}
+/* commands (s.js finds them): the prompt, the command, copy at the end, as under the home's title */
+main.wrap pre.cmd{border:0;padding:2px 72px 2px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+main.wrap pre.cmd code{overflow-wrap:anywhere}
+main.wrap pre.list{border:0;padding:0}
+main.wrap pre.list a{color:var(--link)}
+main.wrap pre.list a:hover{color:var(--ink)}
+main.wrap .copy{position:absolute;top:6px;right:6px;font:400 var(--t4)/1.55 var(--mono);
+  color:var(--copy);background:var(--bg);border:0;padding:8px;cursor:pointer;transition:color .15s}
+main.wrap pre.cmd .copy{top:-6px;right:0}
 main.wrap .copy:hover{color:var(--ink)}
 
 /* ---------- tables ---------- */
@@ -146,7 +159,7 @@ ol.walls li b{font-weight:600;color:var(--ink)}
 .err{margin:1.5rem 0;padding-bottom:1.3rem;border-bottom:1px solid var(--line)}
 .err:last-of-type{border:0}
 .err .step,.eyebrow .step{display:inline;padding:0;margin-right:.6em;font-size:var(--t4);font-weight:600;
-  color:var(--cmd);background:none;text-transform:none;letter-spacing:0}
+  color:var(--prompt);background:none;text-transform:none;letter-spacing:0}
 .err a.title{font-family:var(--mono);font-size:var(--t4);word-break:break-word}
 .err p{margin:.45rem 0 0;color:var(--grey)}
 dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:8px 22px}
@@ -155,7 +168,7 @@ dl.kv dd{margin:0}
 .soonlist{list-style:none;padding:0}
 .soonlist li{display:flex;gap:14px;align-items:baseline;color:var(--grey);margin:.55rem 0;flex-wrap:wrap}
 .soonlist li b{color:var(--ink);font-weight:600;min-width:9.5rem}
-.soonlist li i{font-style:normal;font-size:var(--t4);color:var(--cmd)}
+.soonlist li i{font-style:normal;font-size:var(--t4);color:var(--prompt)}
 
 /* ---------- the guide ---------- */
 .docs h2{margin-top:3.2rem}
@@ -174,7 +187,9 @@ dl.kv dd{margin:0}
   h1.mono{font-size:var(--t3)}
   main.wrap>*,.tablewrap{max-width:none}
   main.wrap code{overflow-wrap:anywhere}
-  main.wrap pre[data-copy]{padding-top:48px}
+  main.wrap pre[data-copy]:not(.cmd){padding-top:44px}
+  /* each command over what it does */
+  main.wrap pre.list span{display:block;white-space:normal;color:var(--grey)}
   .nums{grid-template-columns:1fr 1fr}
   dl.kv{grid-template-columns:1fr}
   dl.kv dt{margin-top:.5rem}

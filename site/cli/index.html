@@ -41,6 +41,20 @@
   <p class="lead">Install once. Write your own design in VS Code or another editor. Run it on your Basys3.</p>
   <p>For Apple Silicon Macs and the Digilent Basys3. Examples help you start; your project does not have to be a lab.</p>
 
+  <h2 id="commands">Every command</h2>
+<pre class="list"><code><a href="/dewfpga/cli/check/">dewfpga check</a><span>          check the installed tools</span>
+<a href="/dewfpga/cli/run/">dewfpga run file.sv</a><span>    run one file, automatic standard pins</span>
+<a href="/dewfpga/cli/flash/">dewfpga flash [top]</a><span>    build and load a project</span>
+<a href="/dewfpga/cli/bit/">dewfpga bit [top]</a><span>      build without a board</span>
+<a href="/dewfpga/cli/sim/">dewfpga sim [top]</a><span>      run your testbench</span>
+<a href="/dewfpga/cli/wave/">dewfpga wave [tb]</a><span>      run the testbench, open its waveform in the browser</span>
+<a href="/dewfpga/cli/tops/">dewfpga tops</a><span>           list top modules</span>
+<a href="/dewfpga/docs/vs-code/">dewfpga vscode</a><span>         configure VS Code tasks</span>
+<a href="/dewfpga/cli/new/">dewfpga new &lt;folder&gt;</a><span>   create a starting project</span></code></pre>
+<!-- command pages (docs/pages-build.py) -->
+  <p class="mute small">On their own pages: <a href="/dewfpga/cli/install/"><code>dewfpga install</code></a> · <a href="/dewfpga/cli/check/"><code>dewfpga check</code></a> · <a href="/dewfpga/cli/run/"><code>dewfpga run</code></a> · <a href="/dewfpga/cli/sim/"><code>dewfpga sim</code></a> · <a href="/dewfpga/cli/bit/"><code>dewfpga bit</code></a> · <a href="/dewfpga/cli/flash/"><code>dewfpga flash</code></a> · <a href="/dewfpga/cli/sim/#clean"><code>dewfpga clean</code></a> · <a href="/dewfpga/cli/tops/"><code>dewfpga tops</code></a> · <a href="/dewfpga/cli/wave/"><code>dewfpga wave</code></a> · <a href="/dewfpga/cli/new/"><code>dewfpga new</code></a> · <a href="/dewfpga/cli/uninstall/"><code>dewfpga uninstall</code></a> · <a href="/dewfpga/docs/vs-code/"><code>dewfpga vscode</code></a> · <a href="/dewfpga/agents/json/"><code>dewfpga … --json</code></a> · <a href="/dewfpga/agents/mcp/"><code>dewfpga mcp</code></a>.</p>
+<!-- /command pages -->
+
   <h2 id="cli-to-basys3">How do I get started?</h2>
   <ol class="walls">
     <li><b>Install.</b> Open Terminal. If Homebrew is missing, install it from <a href="https://brew.sh">brew.sh</a>, follow its “Next steps”, then open a new terminal. Paste:
@@ -72,21 +86,9 @@ endmodule</code></pre></li>
   <p>Some SystemVerilog constructs are still unsupported or have known behavior differences. <a href="/dewfpga/docs/limits/">Current limits</a> · <a href="/dewfpga/errors/">Error help</a> · <a href="/dewfpga/docs/">Full documentation and manual setup</a>. Loading writes the board’s SRAM; power cycling clears the design.</p>
 
   <details>
-    <summary>Commands and verification details</summary>
-<pre><code>dewfpga check          check the installed tools
-dewfpga run file.sv    run one file, automatic standard pins
-dewfpga flash [top]    build and load a project
-dewfpga bit [top]      build without a board
-dewfpga sim [top]      run your testbench
-dewfpga wave [tb]      run the testbench, open its waveform in the browser
-dewfpga tops           list top modules
-dewfpga vscode         configure VS Code tasks
-dewfpga new &lt;folder&gt;  create a starting project</code></pre>
+    <summary>How is it checked?</summary>
     <p>Run <code>test/run.sh --list</code> to list the repository’s current checks, including SystemVerilog probes. These are regression checks, not a promise that every design works. Build time depends on the design; the blink example measured 4.6 seconds on an M2. Installation measured about four minutes, with about 0.3 GB for the chain on disk. See the <a href="https://github.com/nosey-dewdrop/dewfpga#tests">test details</a> for measurement conditions.</p>
   </details>
-<!-- command pages (docs/pages-build.py) -->
-  <p class="mute small">On their own pages: <a href="/dewfpga/cli/install/"><code>dewfpga install</code></a> · <a href="/dewfpga/cli/check/"><code>dewfpga check</code></a> · <a href="/dewfpga/cli/run/"><code>dewfpga run</code></a> · <a href="/dewfpga/cli/sim/"><code>dewfpga sim</code></a> · <a href="/dewfpga/cli/bit/"><code>dewfpga bit</code></a> · <a href="/dewfpga/cli/flash/"><code>dewfpga flash</code></a> · <a href="/dewfpga/cli/sim/#clean"><code>dewfpga clean</code></a> · <a href="/dewfpga/cli/tops/"><code>dewfpga tops</code></a> · <a href="/dewfpga/cli/wave/"><code>dewfpga wave</code></a> · <a href="/dewfpga/cli/new/"><code>dewfpga new</code></a> · <a href="/dewfpga/cli/uninstall/"><code>dewfpga uninstall</code></a> · <a href="/dewfpga/docs/vs-code/"><code>dewfpga vscode</code></a> · <a href="/dewfpga/agents/json/"><code>dewfpga … --json</code></a> · <a href="/dewfpga/agents/mcp/"><code>dewfpga mcp</code></a>.</p>
-<!-- /command pages -->
 </main>
 
 <footer class="wrap">
