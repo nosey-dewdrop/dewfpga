@@ -3,9 +3,9 @@
 
   test/site-check.py                      source mode: site/ as git tracks it; links into bundle-made files
                                           (dewfpga.tgz, templates/, blink.zip, sim/) are deferred, not skipped silently
-  test/site-check.py --bundle out         bundle mode: the assembled bundle, canonical prefix /dewfpga/ (GitHub Pages);
+  test/site-check.py --bundle out         bundle mode: the assembled bundle, served under /dewfpga/ (the GitHub Pages copy);
                                           every link must resolve, dewfpga.tgz must hold only files git tracks
-  test/site-check.py --bundle out --prefix /   the mirror (served from the root): no root-relative /dewfpga/ may remain
+  test/site-check.py --bundle out --prefix /   the site itself (dewfpga.noseydewdrop.com, served from the root): no root-relative /dewfpga/ may remain
 
 exit 0 = no failures. one line per failure: `file: what`. warnings do not fail.
 """
@@ -14,15 +14,14 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
-CANON_HOST = 'https://nosey-dewdrop.github.io'
-CANON_PREFIX = '/dewfpga/'
+CANON = 'https://dewfpga.noseydewdrop.com/'   # the site's one address, served from the root (deploy.sh)
+CANON_PREFIX = '/dewfpga/'                    # the sources' root-relative prefix, as the github pages copy serves it
 # files the bundle makes (deploy.sh / ci.yml); in source mode a link to one of these is a deferred link, not a miss
 BUNDLE_MADE = ['dewfpga.tgz', 'dewfpga.tgz.sha256', 'blink.zip', 'templates/', 'sim/']
 TEXT_EXT = ('.html', '.css', '.js', '.xml', '.txt', '.json')
 LINK_ATTRS = {('a', 'href'), ('link', 'href'), ('script', 'src'), ('img', 'src'), ('form', 'action'),
               ('source', 'src'), ('iframe', 'src'), ('video', 'src'), ('audio', 'src')}
 H_TAGS = {'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'summary', 'dt'}
-EXTERNAL_HOSTS_SAME_SITE = ('nosey-dewdrop.github.io/dewfpga/',)
 
 fails, warns = [], []
 def fail(f, msg): fails.append(f'{f}: {msg}')
@@ -109,9 +108,8 @@ def resolve(target, from_rel, prefix, files, bundle):
     if t.startswith('#'): return from_rel, 'local'          # same-page link: the fragment is checked against this page's ids
     u = urlsplit(t)
     if u.scheme in ('http', 'https'):
-        same = t.startswith(CANON_HOST + CANON_PREFIX)
-        if not same: return None, 'external'
-        path = u.path[len(CANON_PREFIX) - 1:]          # /dewfpga/x -> /x
+        if not (t + '/').startswith(CANON): return None, 'external'
+        path = u.path or '/'
     elif u.scheme: return None, 'skip'
     elif t.startswith('//'): return None, 'external'
     elif u.path.startswith('/'):
@@ -224,11 +222,11 @@ def main():
         sim_source = os.path.join(repo, 'sim', 'index.html')
         component = Page(); component.feed(read(sim_source)); pages['sim/index.html'] = component
 
-    # 2. canonical, og:url, og:image, hreflang: absolute github.io urls that match the page's own path (both modes:
-    #    the mirror keeps them pointing at the canonical host)
+    # 2. canonical, og:url, og:image, hreflang: absolute urls on CANON that match the page's own path (both modes:
+    #    the github pages copy names the same address)
     indexable = {}
     for rel, p in sorted(pages.items()):
-        own = CANON_HOST + CANON_PREFIX + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
+        own = CANON + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
         robots = ' '.join(p.meta.get('robots', []))
         canon = p.meta.get('canonical', [])
         if 'noindex' in robots:
@@ -242,8 +240,8 @@ def main():
                 if v != own: fail(rel, f'{key} {v} is not {own}')
         for key in ('og:image', 'twitter:image'):
             for v in p.meta.get(key, []):
-                if not v.startswith(CANON_HOST + CANON_PREFIX): fail(rel, f'{key} {v} is not absolute on {CANON_HOST}{CANON_PREFIX}'); continue
-                img = v[len(CANON_HOST + CANON_PREFIX):]
+                if not v.startswith(CANON): fail(rel, f'{key} {v} is not absolute on {CANON}'); continue
+                img = v[len(CANON):]
                 component_asset = (not bundle and img.startswith('sim/') and
                                    os.path.isfile(os.path.join(repo, 'sim', 'public', img[4:])))
                 if img not in files and not component_asset: fail(rel, f'{key} {v}: no such file')
@@ -252,8 +250,8 @@ def main():
             if 'x-default' not in langs: fail(rel, 'hreflang set without x-default')
             if own not in langs.values(): fail(rel, 'hreflang set does not include the page itself')
             for lang, href in p.hreflang:
-                if not href.startswith(CANON_HOST + CANON_PREFIX): fail(rel, f'hreflang {lang} {href} is not absolute on the canonical host')
-                elif href[len(CANON_HOST + CANON_PREFIX):] + 'index.html' not in files and href[len(CANON_HOST + CANON_PREFIX):] not in files:
+                if not href.startswith(CANON): fail(rel, f'hreflang {lang} {href} is not absolute on the canonical host')
+                elif href[len(CANON):] + 'index.html' not in files and href[len(CANON):] not in files:
                     fail(rel, f'hreflang {lang} {href}: no such page')
         if not p.title: fail(rel, 'no <title>')
 
@@ -271,8 +269,8 @@ def main():
         for loc in locs:
             if loc in seen: fail('sitemap.xml', f'{loc} listed twice')
             seen.add(loc)
-            if not loc.startswith(CANON_HOST + CANON_PREFIX): fail('sitemap.xml', f'{loc} is not under {CANON_HOST}{CANON_PREFIX}'); continue
-            relp = loc[len(CANON_HOST + CANON_PREFIX):]
+            if not loc.startswith(CANON): fail('sitemap.xml', f'{loc} is not under {CANON}'); continue
+            relp = loc[len(CANON):]
             if loc in indexable: continue
             if relp in files and not relp.endswith('.html'): continue        # a file (the pdf) is fine
             target = relp + 'index.html' if relp.endswith('/') or relp == '' else relp
@@ -282,7 +280,7 @@ def main():
             if own not in seen: fail('sitemap.xml', f'indexable page {rel} ({own}) is not listed')
     rb = os.path.join(root, 'robots.txt')
     if not os.path.exists(rb): fail('robots.txt', 'missing')
-    elif f'Sitemap: {CANON_HOST}{CANON_PREFIX}sitemap.xml' not in read(rb): fail('robots.txt', f'no "Sitemap: {CANON_HOST}{CANON_PREFIX}sitemap.xml" line')
+    elif f'Sitemap: {CANON}sitemap.xml' not in read(rb): fail('robots.txt', f'no "Sitemap: {CANON}sitemap.xml" line')
 
     # 4. nav: every page in a language carries the same nav as that language's index
     navs = {}

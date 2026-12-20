@@ -18,22 +18,22 @@
 /* page-local form styles; s.css has none. Scoped under main.wrap so nothing else moves. */
 main.wrap form.mf{display:grid;gap:.6rem;max-width:34rem;margin:1rem 0 1.4rem}
 main.wrap form.mf label{display:block;font-size:.95rem}
-main.wrap form.mf label.chk{display:grid;grid-template-columns:1.4rem 1fr;gap:.5rem;align-items:start;color:var(--fg)}
-main.wrap form.mf input[type=email]{width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;color:var(--fg);
-  background:var(--code);border:1px solid var(--line);border-radius:7px}
+main.wrap form.mf label.chk{display:grid;grid-template-columns:1.4rem 1fr;gap:.5rem;align-items:start;color:var(--ink)}
+main.wrap form.mf input[type=email]{width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;color:var(--ink);
+  background:var(--bg);border:1px solid var(--frame);border-radius:0}
 main.wrap form.mf input[type=email]:focus{border-color:var(--accent);outline:none}
 main.wrap form.mf input[type=checkbox]{width:1.1rem;height:1.1rem;margin:.15rem 0 0;accent-color:var(--accent)}
-main.wrap button.act{font:inherit;font-weight:600;padding:.5rem 1rem;border-radius:7px;cursor:pointer;
+main.wrap button.act{font:inherit;font-weight:600;padding:.5rem 1rem;border-radius:0;cursor:pointer;
   color:var(--accent);background:var(--bg);border:1px solid var(--accent);justify-self:start}
 main.wrap button.act:hover:not(:disabled){background:var(--accent);color:var(--bg)}
-main.wrap button.act.danger{color:#f2a07e;border-color:#f2a07e}
-main.wrap button.act.danger:hover:not(:disabled){background:#f2a07e;color:var(--bg)}
+main.wrap button.act.danger{color:var(--seg);border-color:var(--seg)}
+main.wrap button.act.danger:hover:not(:disabled){background:var(--seg);color:var(--bg)}
 main.wrap button:disabled,main.wrap input:disabled{opacity:.5;cursor:not-allowed}
-main.wrap .status{min-height:1.4em;font-size:.95rem;color:var(--mute);margin:.4rem 0 1rem;white-space:pre-line}
+main.wrap .status{min-height:1.4em;font-size:.95rem;color:var(--grey);margin:.4rem 0 1rem;white-space:pre-line}
 main.wrap .status.ok{color:var(--accent)}
-main.wrap .status.warn{color:#e9c46a}
-main.wrap .status.err{color:#f2a07e}
-main.wrap .box{border:1px solid var(--line);border-radius:9px;padding:.9rem 1.1rem;margin:1rem 0}
+main.wrap .status.warn{color:var(--prompt)}
+main.wrap .status.err{color:var(--seg)}
+main.wrap .box{border:1px solid var(--line);border-radius:0;padding:.9rem 1.1rem;margin:1rem 0}
 main.wrap [hidden]{display:none}
 </style>
 </head>

@@ -9,7 +9,7 @@
     "type": "git",
     "url": "https://github.com/nosey-dewdrop/dewfpga"
   },
-  "homepage": "https://nosey-dewdrop.github.io/dewfpga/",
+  "homepage": "https://dewfpga.noseydewdrop.com/",
   "engines": {
     "vscode": "^1.90.0"
   },

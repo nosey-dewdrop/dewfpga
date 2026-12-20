@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>ERROR [waveform-unreadable]: wave.vcd has no $enddefinitions in its first 4 MB: not a VCD, or its declarations are too long. Fix: open a .vcd that a simulation wrote whole:  dewfpga sim --wave (fix, macOS)</title>
 <meta name="description" content="The file given as the waveform is not a VCD the viewers can read, or it could not be read at all. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/errors/waveform-unreadable/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/errors/waveform-unreadable/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ERROR [waveform-unreadable]: wave.vcd has no $enddefinitions in its first 4 MB: not a VCD, or its declarations are too long. Fix: open a .vcd that a simulation wrote whole:  dewfpga sim --wave (fix, macOS)">
 <meta property="og:description" content="The file given as the waveform is not a VCD the viewers can read, or it could not be read at all. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/errors/waveform-unreadable/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/errors/waveform-unreadable/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ERROR [waveform-unreadable]: wave.vcd has no $enddefinitions in its first 4 MB: not a VCD, or its declarations are too long. Fix: open a .vcd that a simulation wrote whole:  dewfpga sim --wave (fix, macOS)">
 <meta name="twitter:description" content="The file given as the waveform is not a VCD the viewers can read, or it could not be read at all. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ERROR [waveform-unreadable]: wave.vcd has no $enddefinitions in its first 4 MB: not a VCD, or its declarations are too long. Fix: open a .vcd that a simulation wrote whole:  dewfpga sim --wave","url":"https://nosey-dewdrop.github.io/dewfpga/errors/waveform-unreadable/","author":{"@type":"Person","name":"Damla Su Bilge"},"datePublished":"2026-11-04","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ERROR [waveform-unreadable]: wave.vcd has no $enddefinitions in its first 4 MB: not a VCD, or its declarations are too long. Fix: open a .vcd that a simulation wrote whole:  dewfpga sim --wave","url":"https://dewfpga.noseydewdrop.com/errors/waveform-unreadable/","author":{"@type":"Person","name":"Damla Su Bilge"},"datePublished":"2026-11-04","inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -36,7 +36,7 @@
 <main class="wrap">
   <p class="eyebrow"><a href="/dewfpga/errors/">errors</a> · <span class="step">wave</span>dewfpga sim --wave, dewfpga wave</p>
   <h1 class="mono">ERROR [waveform-unreadable]: wave.vcd has no $enddefinitions in its first 4 MB: not a VCD, or its declarations are too long. Fix: open a .vcd that a simulation wrote whole:  dewfpga sim --wave</h1>
-<pre><code>ERROR [waveform-unreadable]: wave.vcd has no $enddefinitions in its first 4 MB: not a VCD, or its declarations are too long. Fix: open a .vcd that a simulation wrote whole:  dewfpga sim --wave https://nosey-dewdrop.github.io/dewfpga/errors/waveform-unreadable/</code></pre>
+<pre><code>ERROR [waveform-unreadable]: wave.vcd has no $enddefinitions in its first 4 MB: not a VCD, or its declarations are too long. Fix: open a .vcd that a simulation wrote whole:  dewfpga sim --wave https://dewfpga.noseydewdrop.com/errors/waveform-unreadable/</code></pre>
 <h2 id="why-does-it-happen">Why does it happen?</h2>
 <p>A VCD starts with its declarations (the scopes and signals) and <code>$enddefinitions</code>, then the values. The viewers read the declarations first, to choose what to show; a file without them is another format, an empty file, or a dump cut off before its declarations ended. A file that cannot be read at all (no permission) gets this error too, with the system's reason.</p>
 <h2 id="what-is-the-fix">What is the fix?</h2>

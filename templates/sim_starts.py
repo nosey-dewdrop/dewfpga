@@ -219,7 +219,7 @@ def main(regs_json, tbfile, top, srcs, plain=False):
         starts.append(("var", p, width, kind, bits, reset, init))
     if not starts: return None
     L = ["// written by dewfpga sim: the registers and memories of %s that have no start value start as the board" % top,
-         "// starts them (the reset value; 0 without a reset; a memory word at 0). https://nosey-dewdrop.github.io/dewfpga/errors/sim-starts-as-board/",
+         "// starts them (the reset value; 0 without a reset; a memory word at 0). https://dewfpga.noseydewdrop.com/errors/sim-starts-as-board/",
          "module dewfpga_start;",
          f"  reg [{max([r[2] for r in starts if r[0] == 'var'] + [r[4] for r in starts if r[0] == 'mem'] + [1]) - 1}:0] t; integer k, j;",
          "  initial begin", "    #0;"]

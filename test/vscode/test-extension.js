@@ -205,7 +205,7 @@ function run(opts, tops, c) {
     assert.strictEqual(t2.code, 1);
     assert.match(s2.calls.errors[0], /^dewfpga: lab1_top\.sv:1: no design module in .*lab1_top\.sv\. Fix: /);
     assert.ok(!/source\.sv/.test(t2.text), 'the staged name must not reach the student');
-    const r = L.runReport('x.sv:7: ERROR [latch]: a latch https://nosey-dewdrop.github.io/dewfpga/errors/latch/\nERROR [two-tops]: two https://e/x/\nwarning [w]: w\n', '/p/y.sv');
+    const r = L.runReport('x.sv:7: ERROR [latch]: a latch https://dewfpga.noseydewdrop.com/errors/latch/\nERROR [two-tops]: two https://e/x/\nwarning [w]: w\n', '/p/y.sv');
     assert.deepStrictEqual(r.diags.map((dg) => [dg.file, dg.line, dg.severity, dg.code, dg.message]), [['x.sv', 7, 'error', 'latch', 'a latch'], ['/p/y.sv', 1, 'error', 'two-tops', 'two'], ['/p/y.sv', 1, 'warning', 'w', 'w']]);
     assert.strictEqual(r.first.code, 'latch');
   });

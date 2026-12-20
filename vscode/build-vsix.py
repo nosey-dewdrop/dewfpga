@@ -69,7 +69,7 @@ CONTENT_TYPES = ('<?xml version="1.0" encoding="utf-8"?>\n'
 
 README = """# dewfpga for VS Code
 
-Companion of the `dewfpga` command (https://nosey-dewdrop.github.io/dewfpga/).
+Companion of the `dewfpga` command (https://dewfpga.noseydewdrop.com/).
 
 - **Run on Basys3**: save a `.sv`/`.v` anywhere, then click the editor play button. No workspace folder is needed. Standard Basys3 IO gets automatic pins; a same-basename `.xdc` overrides them.
 - `dewfpga: choose the top module` (command id `dewfpga.pickTop`, for a task input of type `command`): runs

@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>What is in the project folder? CS223 on a Mac without Vivado, section 4</title>
 <meta name="description" content="A project is one folder. Download the files, do not type them:">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/docs/project-folder/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/docs/project-folder/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="What is in the project folder? CS223 on a Mac without Vivado, section 4">
 <meta property="og:description" content="A project is one folder. Download the files, do not type them:">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/docs/project-folder/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/docs/project-folder/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What is in the project folder? CS223 on a Mac without Vivado, section 4">
 <meta name="twitter:description" content="A project is one folder. Download the files, do not type them:">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"What is in the project folder?","url":"https://nosey-dewdrop.github.io/dewfpga/docs/project-folder/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"What is in the project folder?","url":"https://dewfpga.noseydewdrop.com/docs/project-folder/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -38,7 +38,7 @@
   <h1>What is in the project folder?</h1>
 <p>A project is one folder. Download the files, do not type them:</p>
 <pre class="bash"><code>mkdir -p ~/cs223/blink &amp;&amp; cd ~/cs223/blink
-curl -L -o blink.zip https://nosey-dewdrop.github.io/dewfpga/blink.zip &amp;&amp; unzip -q blink.zip &amp;&amp; rm blink.zip &amp;&amp; ls -A
+curl -L -o blink.zip https://dewfpga.noseydewdrop.com/blink.zip &amp;&amp; unzip -q blink.zip &amp;&amp; rm blink.zip &amp;&amp; ls -A
 # .vscode  Makefile  blink.sv  blink.xdc  blink_tb.sv  check_xdc.py</code></pre>
 <table>
 <thead>
@@ -49,23 +49,23 @@ curl -L -o blink.zip https://nosey-dewdrop.github.io/dewfpga/blink.zip &amp;&amp
 </thead>
 <tbody>
 <tr>
-<td><a href="https://nosey-dewdrop.github.io/dewfpga/templates/blink.sv"><code>blink.sv</code></a></td>
+<td><a href="https://dewfpga.noseydewdrop.com/templates/blink.sv"><code>blink.sv</code></a></td>
 <td>the design: LED 0 blinks once a second while switch 0 is on, LED 15 follows switch 0</td>
 </tr>
 <tr>
-<td><a href="https://nosey-dewdrop.github.io/dewfpga/templates/blink_tb.sv"><code>blink_tb.sv</code></a></td>
+<td><a href="https://dewfpga.noseydewdrop.com/templates/blink_tb.sv"><code>blink_tb.sv</code></a></td>
 <td>the testbench: three checks, prints <code>PASS</code> or <code>FAIL</code></td>
 </tr>
 <tr>
-<td><a href="https://nosey-dewdrop.github.io/dewfpga/templates/blink.xdc"><code>blink.xdc</code></a></td>
+<td><a href="https://dewfpga.noseydewdrop.com/templates/blink.xdc"><code>blink.xdc</code></a></td>
 <td>Digilent's Basys3 master XDC with the 33 pin lines for <code>clk</code>, <code>sw</code> and <code>led</code> uncommented. Vivado reads the same file</td>
 </tr>
 <tr>
-<td><a href="https://nosey-dewdrop.github.io/dewfpga/templates/check_xdc.py"><code>check_xdc.py</code></a></td>
-<td>compares the design's ports with the XDC before place and route, because nextpnr's own error <a href="https://nosey-dewdrop.github.io/dewfpga/errors/no-iostandard-property/">names the wrong port</a></td>
+<td><a href="https://dewfpga.noseydewdrop.com/templates/check_xdc.py"><code>check_xdc.py</code></a></td>
+<td>compares the design's ports with the XDC before place and route, because nextpnr's own error <a href="https://dewfpga.noseydewdrop.com/errors/no-iostandard-property/">names the wrong port</a></td>
 </tr>
 <tr>
-<td><a href="https://nosey-dewdrop.github.io/dewfpga/templates/Makefile"><code>Makefile</code></a></td>
+<td><a href="https://dewfpga.noseydewdrop.com/templates/Makefile"><code>Makefile</code></a></td>
 <td>runs the six tools in order. <code>--seed 1</code> makes every build byte-identical</td>
 </tr>
 <tr>
@@ -75,7 +75,7 @@ curl -L -o blink.zip https://nosey-dewdrop.github.io/dewfpga/blink.zip &amp;&amp
 </tbody>
 </table>
 <p><code>dewfpga new blink</code> gives the same <code>blink.sv</code>, <code>blink_tb.sv</code> and <code>blink.xdc</code> without the Makefile, and its <code>tasks.json</code> says <code>dewfpga flash</code> instead.</p>
-<p>If you copied the Makefile from somewhere else and <code>make</code> says <code>missing separator</code>, the tabs became spaces: <a href="https://nosey-dewdrop.github.io/dewfpga/errors/missing-separator/">missing-separator</a>.</p>
+<p>If you copied the Makefile from somewhere else and <code>make</code> says <code>missing separator</code>, the tabs became spaces: <a href="https://dewfpga.noseydewdrop.com/errors/missing-separator/">missing-separator</a>.</p>
 <p>Plug the board in over USB, switch it on, then from inside the folder:</p>
 <pre class="bash"><code>make check</code></pre>
 <pre><code>yosys            /opt/homebrew/bin/yosys
@@ -90,7 +90,7 @@ venv             /Users/you/fpga/venv/bin/python</code></pre>
 <pre class="bash"><code>make sim       # PASS: 3 checks
 make bit       # xdc ok / pnr ok / blink.bit, under five seconds
 make flash     # Load SRAM ... done 1</code></pre>
-<p>The outputs are the same three blocks shown in section 2. <code>make sim</code> also writes <code>blink.vcd</code>. No waveform viewer is installed by this guide; to look at the waveform, open the <a href="https://nosey-dewdrop.github.io/dewfpga/sim/?view=tb">browser testbench</a> and paste the same <code>blink.sv</code> and <code>blink_tb.sv</code> there, and it draws it.</p>
+<p>The outputs are the same three blocks shown in section 2. <code>make sim</code> also writes <code>blink.vcd</code>. No waveform viewer is installed by this guide; to look at the waveform, open the <a href="https://dewfpga.noseydewdrop.com/sim/?view=tb">browser testbench</a> and paste the same <code>blink.sv</code> and <code>blink_tb.sv</code> there, and it draws it.</p>
 <hr>
 <p class="mute small">previous: <a href="/dewfpga/docs/yosys-slang/">3.6 yosys-slang</a><br>
 next: <a href="/dewfpga/docs/your-own-lab/">5 How do you use it for your own lab?</a><br>

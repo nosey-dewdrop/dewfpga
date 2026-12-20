@@ -17,7 +17,7 @@ sys.path.insert(0, HERE)
 import surfer_wave  # noqa: E402  (beside this file)
 
 LIMIT = 256 << 20
-SITE = "https://nosey-dewdrop.github.io/dewfpga/errors/"
+SITE = "https://dewfpga.noseydewdrop.com/errors/"
 
 # *-*-*-*-*-*-*-*-*-*-*-* page *-*-*-*-*-*-*-*-*-*-*-*
 PAGE = """<!doctype html>

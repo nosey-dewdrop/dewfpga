@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>What can it not do? CS223 on a Mac without Vivado, section 8</title>
 <meta name="description" content="This covers the part of Vivado that CS223 uses, not all of it yet, and nothing beyond it.">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/docs/limits/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/docs/limits/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="What can it not do? CS223 on a Mac without Vivado, section 8">
 <meta property="og:description" content="This covers the part of Vivado that CS223 uses, not all of it yet, and nothing beyond it.">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/docs/limits/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/docs/limits/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What can it not do? CS223 on a Mac without Vivado, section 8">
 <meta name="twitter:description" content="This covers the part of Vivado that CS223 uses, not all of it yet, and nothing beyond it.">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"What can it not do?","url":"https://nosey-dewdrop.github.io/dewfpga/docs/limits/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"What can it not do?","url":"https://dewfpga.noseydewdrop.com/docs/limits/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -39,7 +39,7 @@
 <p>This covers the part of Vivado that CS223 uses, not all of it yet, and nothing beyond it.</p>
 <ul>
 <li><strong>Nothing from Vivado's IP Catalog.</strong> No Block Design, MicroBlaze, AXI, Clocking Wizard, or the BRAM, VGA and UART cores. 35 old student repos with 240 source files were searched for those; none use any of it. (Searched, not synthesized.)</li>
-<li><strong>No GUI.</strong> No waveform viewer, schematic or in-chip debugger. <code>sim</code> writes a <code>.vcd</code>; the <a href="https://nosey-dewdrop.github.io/dewfpga/sim/?view=tb">browser testbench</a> draws the waveform for the same files.</li>
+<li><strong>No GUI.</strong> No waveform viewer, schematic or in-chip debugger. <code>sim</code> writes a <code>.vcd</code>; the <a href="https://dewfpga.noseydewdrop.com/sim/?view=tb">browser testbench</a> draws the waveform for the same files.</li>
 <li><strong>SystemVerilog that Vivado compiles and this chain does not, yet.</strong> <code>test/sv</code> in the repository holds one probe for each construct measured so far, each run through <code>sim</code>, <code>bit</code> and a simulation of the synthesized netlist, next to what Vivado does and the source for it (<a href="https://github.com/nosey-dewdrop/dewfpga/blob/main/test/sv/expect.tsv"><code>expect.tsv</code></a>). It is not every construct: each round of testing has found more. On 26 September, 82 of the 111 constructs Vivado supports failed a stage: 58 stop before a bitstream (Yosys refuses them, or the CLI, place and route or its timing check does), 12 fail only in <code>sim</code> (Icarus 13 refuses them or has no model), 2 (an MMCM, and a memory marked as a block RAM) build but have no model to check them against, and 10 build a bitstream that does not do what the code says, with no error: a hierarchical name such as <code>u_fsm.state</code>, <code>$isunknown</code>, the members of an interface used from the module that instantiates it (<code>bus.a</code>, with or without ports, or in an array of interfaces: 3 probes), a package in its own file, reading an <code>inout</code> pin the design sets to a constant <code>z</code>, a design module that calls <code>$finish</code>, a packed 2-D <code>localparam</code> whose type is a <code>typedef</code> (the table comes out as zeros), and two modules nothing instantiates where one is named like its own file (the CLI builds that one, not the top your project names).</li>
 <li><strong>Two parsers.</strong> Icarus reads your code for simulation, Yosys for synthesis, and they do not support the same SystemVerilog. Code that passes <code>sim</code> can fail in <code>bit</code>; section 7 lists what the course's files and old student repos hit, and <code>expect.tsv</code> above every construct measured.</li>
 <li><strong>The timing number is nextpnr's estimate.</strong> Vivado's report is the official one. In the two designs above the margin was 1.5x (four modules) and 2.8x (blink) over 100 MHz.</li>

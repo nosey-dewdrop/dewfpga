@@ -5,5 +5,5 @@
 window.DEWFPGA_MAIL = {
   supabaseUrl: "",
   anonKey: "",
-  siteUrl: "https://nosey-dewdrop.github.io/dewfpga"
+  siteUrl: "https://dewfpga.noseydewdrop.com"
 };

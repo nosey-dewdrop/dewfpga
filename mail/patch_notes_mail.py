@@ -20,7 +20,7 @@ import argparse, hashlib, html, json, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 NOTES = os.path.join(ROOT, "docs", "patch-notes.md")
-PAGE = "https://nosey-dewdrop.github.io/dewfpga/patch-notes/"
+PAGE = "https://dewfpga.noseydewdrop.com/patch-notes/"
 UNSUB = "{{unsubscribe_url}}"
 HEAD_RE = re.compile(r"^### #(\d+) · (.+?) · (.+?)\s*$")
 _INLINE = re.compile(r"(\*\*.+?\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))")

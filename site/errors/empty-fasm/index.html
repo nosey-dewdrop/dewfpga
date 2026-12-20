@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>ERROR [empty-fasm]: top.fasm has no FASM features (an empty or corrupt place-and-route output, usually a build interrupted half way). Fix: run  dewfpga clean  and build again. (fix, macOS)</title>
 <meta name="description" content="The place-and-route output file is empty, usually from a build interrupted between nextpnr and the bitstream. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/errors/empty-fasm/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/errors/empty-fasm/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ERROR [empty-fasm]: top.fasm has no FASM features (an empty or corrupt place-and-route output, usually a build interrupted half way). Fix: run  dewfpga clean  and build again. (fix, macOS)">
 <meta property="og:description" content="The place-and-route output file is empty, usually from a build interrupted between nextpnr and the bitstream. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/errors/empty-fasm/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/errors/empty-fasm/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ERROR [empty-fasm]: top.fasm has no FASM features (an empty or corrupt place-and-route output, usually a build interrupted half way). Fix: run  dewfpga clean  and build again. (fix, macOS)">
 <meta name="twitter:description" content="The place-and-route output file is empty, usually from a build interrupted between nextpnr and the bitstream. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ERROR [empty-fasm]: top.fasm has no FASM features (an empty or corrupt place-and-route output, usually a build interrupted half way). Fix: run  dewfpga clean  and build again.","url":"https://nosey-dewdrop.github.io/dewfpga/errors/empty-fasm/","author":{"@type":"Person","name":"Damla Su Bilge"},"datePublished":"2026-09-27","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ERROR [empty-fasm]: top.fasm has no FASM features (an empty or corrupt place-and-route output, usually a build interrupted half way). Fix: run  dewfpga clean  and build again.","url":"https://dewfpga.noseydewdrop.com/errors/empty-fasm/","author":{"@type":"Person","name":"Damla Su Bilge"},"datePublished":"2026-09-27","inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -36,7 +36,7 @@
 <main class="wrap">
   <p class="eyebrow"><a href="/dewfpga/errors/">errors</a> · <span class="step">bit</span>dewfpga bit, after place and route</p>
   <h1 class="mono">ERROR [empty-fasm]: top.fasm has no FASM features (an empty or corrupt place-and-route output, usually a build interrupted half way). Fix: run  dewfpga clean  and build again.</h1>
-<pre><code>ERROR [empty-fasm]: top.fasm has no FASM features (an empty or corrupt place-and-route output, usually a build interrupted half way). Fix: run  dewfpga clean  and build again. https://nosey-dewdrop.github.io/dewfpga/errors/empty-fasm/</code></pre>
+<pre><code>ERROR [empty-fasm]: top.fasm has no FASM features (an empty or corrupt place-and-route output, usually a build interrupted half way). Fix: run  dewfpga clean  and build again. https://dewfpga.noseydewdrop.com/errors/empty-fasm/</code></pre>
 <h2 id="why-does-it-happen">Why does it happen?</h2>
 <p>make rebuilds only what is older than its inputs; a <code>.fasm</code> left empty by a killed nextpnr looks up to date, and turning it into frames would fail.</p>
 <h2 id="what-is-the-fix">What is the fix?</h2>

@@ -8,7 +8,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
-BASE = "https://nosey-dewdrop.github.io/dewfpga/"
+BASE = "https://dewfpga.noseydewdrop.com/"
 ET.register_namespace("", NS)
 ET.register_namespace("xhtml", "http://www.w3.org/1999/xhtml")
 

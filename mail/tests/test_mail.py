@@ -162,9 +162,9 @@ def main():
         c.load_migrations()
         rpc, tr = PsqlRpc(c), RecordingTransport()
         slept = []
-        m = dm.Mailer(rpc, tr, "dewfpga <news@example.test>", "https://nosey-dewdrop.github.io/dewfpga/", log=lambda *a: None,
+        m = dm.Mailer(rpc, tr, "dewfpga <news@example.test>", "https://dewfpga.noseydewdrop.com/", log=lambda *a: None,
                       sleep=slept.append)
-        U = "https://nosey-dewdrop.github.io/dewfpga/newsletter/unsubscribe/#t=" + str(uuid.uuid4())
+        U = "https://dewfpga.noseydewdrop.com/newsletter/unsubscribe/#t=" + str(uuid.uuid4())
 
         def send(key, to="a@b.test", unsub=U):
             return m._send("confirm", key, to, "s", "h", "t", unsub)
@@ -191,7 +191,7 @@ def main():
             ok("no own allocation" in str(e) and tr.sent == [], "enrolled without its own daily/monthly share: halt, nothing sent (fail closed)")
         c.sql("update public.dewfpga_mail_consumers set daily_cap = 40, monthly_cap = 1000 where name = 'dewfpga'")
         try:
-            send("dewfpga:confirm:x", unsub="https://nosey-dewdrop.github.io/dewfpga/newsletter/unsubscribe/")
+            send("dewfpga:confirm:x", unsub="https://dewfpga.noseydewdrop.com/newsletter/unsubscribe/")
             ok(False, "untokened")
         except dm.MailError as e:
             ok("tokened unsubscribe" in str(e) and tr.sent == [] and ledger(c) == [], "a mail without a tokened unsubscribe link is refused before the ledger")
@@ -310,7 +310,7 @@ def main():
         own_tok = c.value(f"select unsubscribe_token from public.dewfpga_subscribers where email = '{OWNER}'")
         ok(ot["outcome"] == "sent" and last_p["to"] == ["Owner@Example.test"] and last_p["subject"].startswith("[owner test] dewfpga #16")
            and last_k.startswith(f"dewfpga:owner_test:{built['content_hash']}:{dm.recipient_hash(OWNER)}") and "{{unsubscribe_url}}" not in last_p["html"]
-           and last_p["headers"]["List-Unsubscribe"] == f"<https://nosey-dewdrop.github.io/dewfpga/newsletter/unsubscribe/#t={own_tok}>",
+           and last_p["headers"]["List-Unsubscribe"] == f"<https://dewfpga.noseydewdrop.com/newsletter/unsubscribe/#t={own_tok}>",
            "owner test goes to the owner, keyed by content hash, carrying the owner's own tokened unsubscribe link")
         try:
             m.campaign(entry)

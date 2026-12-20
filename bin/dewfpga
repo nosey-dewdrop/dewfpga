@@ -35,7 +35,7 @@ if [ -n "$json" ]; then PY="$FPGA_HOME/venv/bin/python"; [ -x "$PY" ] || PY=pyth
     exec "$PY" "$HERE/templates/agent_json.py" --cli "$SELF" -- ${JSON_ARGS[@]+"${JSON_ARGS[@]}"}; fi
 # every message in one format (templates/check_xdc.py prints the same): [<file>:<line>: ]<kind> [<code>]: <text> Fix: <fix> <page>
 # code = the page's folder under site/errors/. die <code> <text>, or die <file:line> <code> <text> when the problem is in the student's code
-SITE=https://nosey-dewdrop.github.io/dewfpga/errors
+SITE=https://dewfpga.noseydewdrop.com/errors
 die()     { local loc=""; case $1 in *:*) loc="$1: "; shift ;; esac; echo "${loc}ERROR [$1]: ${*:2} $SITE/$1/" >&2; exit 1; }
 note()    { echo "note [$1]: ${*:2} $SITE/$1/"; }
 [[ $HERE != *[[:space:]]* && $FPGA_HOME != *[[:space:]]* ]] || die path-with-space "a path with a space ($HERE / $FPGA_HOME): the FPGA tools cannot handle that. Fix: move the folder to a path without spaces, or set FPGA_HOME to one."

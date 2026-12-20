@@ -7,24 +7,24 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>How do you run CS223 labs on a Mac without Vivado? The guide</title>
 <meta name="description" content="Yosys, nextpnr-xilinx, prjxray, Icarus Verilog and openFPGALoader on an Apple Silicon Mac: one line, or five steps by hand, from the terminal to an LED blinking on a Digilent Basys3. Every command, what you should see, and every error with its fix.">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/docs/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/docs/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How do you run CS223 labs on a Mac without Vivado?">
 <meta property="og:description" content="One line or five steps by hand, from the terminal to an LED blinking on a Basys3. Apple Silicon, no Vivado, no VM.">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/docs/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/docs/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How do you run CS223 labs on a Mac without Vivado?">
 <meta name="twitter:description" content="One line or five steps by hand, from the terminal to an LED blinking on a Basys3. Apple Silicon, no Vivado, no VM.">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TechArticle","headline":"How do you run CS223 labs on a Mac without Vivado?",
- "url":"https://nosey-dewdrop.github.io/dewfpga/docs/","author":{"@type":"Person","name":"Damla Su Bilge"},
- "datePublished":"2026-09-19","dateModified":"2026-10-14","inLanguage":"en","proficiencyLevel":"Beginner",
+ "url":"https://dewfpga.noseydewdrop.com/docs/","author":{"@type":"Person","name":"Damla Su Bilge"},
+ "datePublished":"2026-09-19","dateModified":"2026-11-04","inLanguage":"en","proficiencyLevel":"Beginner",
  "about":["Basys3","Vivado alternative macOS","nextpnr-xilinx","Yosys","prjxray","openFPGALoader","SystemVerilog"]}
 </script>
 </head>
@@ -74,8 +74,8 @@
 </tbody>
 </table>
 <p>Section 4 is the Makefile project the by-hand path uses. Sections 5 to 8 are for both: your own lab, VS Code, the course files that break, what this chain cannot do.</p>
-<p><strong>If a step fails.</strong> Read the last lines in the terminal. Every error hit during this setup is filed under its exact text, with the fix: <a href="https://nosey-dewdrop.github.io/dewfpga/errors/">nosey-dewdrop.github.io/dewfpga/errors</a>. Not there? Open an issue at <a href="https://github.com/nosey-dewdrop/dewfpga/issues">github.com/nosey-dewdrop/dewfpga/issues</a> with the last ten lines and the section number.</p>
-<p>No Mac or no board with you? The <a href="https://nosey-dewdrop.github.io/dewfpga/sim/">browser simulator</a> runs the same three files (<code>design.sv</code>, <code>tb.sv</code>, the <code>.xdc</code>) with nothing installed: a virtual Basys3, and a testbench view that draws the waveform.</p>
+<p><strong>If a step fails.</strong> Read the last lines in the terminal. Every error hit during this setup is filed under its exact text, with the fix: <a href="https://dewfpga.noseydewdrop.com/errors/">dewfpga.noseydewdrop.com/errors</a>. Not there? Open an issue at <a href="https://github.com/nosey-dewdrop/dewfpga/issues">github.com/nosey-dewdrop/dewfpga/issues</a> with the last ten lines and the section number.</p>
+<p>No Mac or no board with you? The <a href="https://dewfpga.noseydewdrop.com/sim/">browser simulator</a> runs the same three files (<code>design.sv</code>, <code>tb.sv</code>, the <code>.xdc</code>) with nothing installed: a virtual Basys3, and a testbench view that draws the waveform.</p>
 <!-- toc -->
 
 <h2 id="contents">Contents</h2>
@@ -105,14 +105,14 @@
 <p><strong>VS Code.</strong> Download it from code.visualstudio.com. Then in VS Code press Cmd Shift P, type <code>shell command</code>, choose "Install 'code' command in PATH". After that <code>code .</code> in the terminal opens the current folder. Do not edit these files in TextEdit; it saves rich text, and the tools cannot read that.</p>
 <hr />
 <h2 id="2-how-do-you-install-it-in-one-line">2. How do you install it in one line?</h2>
-<pre class="bash"><code>curl -fsSL https://nosey-dewdrop.github.io/dewfpga/install | bash</code></pre>
-<p>3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling), 1.4 GB downloaded, about 0.3 GB kept on disk (237 MB measured on 7 October; the optional agent SDK adds 51 MB), about 1 GB while it builds, the installer asks for 2 GB free; on slow wifi it takes longer, and it prints progress the whole time. It never asks for a password. It puts the <code>dewfpga</code> command into <code>~/.dewfpga</code> (its sha256 is compared with <code>nosey-dewdrop.github.io/dewfpga/dewfpga.tgz.sha256</code>, so a broken download stops here), links it into Homebrew's bin, installs Yosys, openFPGALoader, Icarus Verilog and the build tools of section 3.1 through Homebrew, and builds nextpnr-xilinx, prjxray and the yosys-slang plugin (section 3.6) into <code>~/fpga</code> at the three commits in section 9. Nothing touches your system Python. The last lines it prints:</p>
+<pre class="bash"><code>curl -fsSL https://dewfpga.noseydewdrop.com/install | bash</code></pre>
+<p>3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling), 1.4 GB downloaded, about 0.3 GB kept on disk (237 MB measured on 7 October; the optional agent SDK adds 51 MB), about 1 GB while it builds, the installer asks for 2 GB free; on slow wifi it takes longer, and it prints progress the whole time. It never asks for a password. It puts the <code>dewfpga</code> command into <code>~/.dewfpga</code> (its sha256 is compared with <code>dewfpga.noseydewdrop.com/dewfpga.tgz.sha256</code>, so a broken download stops here), links it into Homebrew's bin, installs Yosys, openFPGALoader, Icarus Verilog and the build tools of section 3.1 through Homebrew, and builds nextpnr-xilinx, prjxray and the yosys-slang plugin (section 3.6) into <code>~/fpga</code> at the three commits in section 9. Nothing touches your system Python. The last lines it prints:</p>
 <pre><code>all good.
 
 Total: 217 s. Log: /Users/you/fpga/install.log
 Next:  dewfpga new blink &amp;&amp; cd blink &amp;&amp; dewfpga flash</code></pre>
 <p>To read the script before running it:</p>
-<pre class="bash"><code>curl -fsSL https://nosey-dewdrop.github.io/dewfpga/install -o install.sh
+<pre class="bash"><code>curl -fsSL https://dewfpga.noseydewdrop.com/install -o install.sh
 code install.sh      # read it, then:
 bash install.sh</code></pre>
 <p>Check that every piece is there:</p>
@@ -155,7 +155,7 @@ Done
 Shift IR 35
 ir: 1 isc_done 1 isc_ena 0 init 1 done 1</code></pre>
 <p><code>done 1</code> means the chip accepted the design. Flip switch 0 up (SW0, the rightmost of the 16 switches): LED 15 (LD15, leftmost) lights and LED 0 (LD0, rightmost, just above SW0) blinks once a second. The design lives in SRAM, so a power cycle clears it; flash again.</p>
-<p>If it prints <code>ERROR: board not found. Is the USB (PROG port) plugged in and the power switch ON?</code> instead, the Mac does not see the board: power switch, PROG port, a charge-only cable, the adapter, or the JP2 jumper. The <a href="https://nosey-dewdrop.github.io/dewfpga/errors/board-not-found/">board not found</a> page goes through them in order.</p>
+<p>If it prints <code>ERROR: board not found. Is the USB (PROG port) plugged in and the power switch ON?</code> instead, the Mac does not see the board: power switch, PROG port, a charge-only cable, the adapter, or the JP2 jumper. The <a href="https://dewfpga.noseydewdrop.com/errors/board-not-found/">board not found</a> page goes through them in order.</p>
 <p>The rules <code>dewfpga</code> follows in a folder:</p>
 <ul>
 <li>Every <code>.sv</code> and <code>.v</code> in the folder is handed to the tools, so submodules can live in their own files, and a file can be named anything: <code>lab5.sv</code> may hold <code>module top_design</code>. A file that holds no module (a package, an interface, or typedefs at file scope, alone in their file) is read before the files that hold a module, each after the files that declare a name it uses (a package before the files that name it, a typedef file before the interface that uses the type; alphabetical order would hand <code>iface.sv</code> before <code>types.sv</code> and iverilog would stop at the first <code>nib_t</code>), and the files are one compilation unit for both readers, as Vivado reads the files of one library (UG901 Ch.10, Compilation Units). A file that another file <code>includes is read through the </code>include only (handing it too would declare the package twice). A testbench has no ports and instantiates the design. <code>$finish</code> or <code>$stop</code> in a design module is an error; keep them in the testbench.</li>
@@ -196,7 +196,7 @@ openFPGALoader --Version   # v1.1.1
 iverilog -V | head -1      # Icarus Verilog version 13.0 (stable)</code></pre>
 <p>Newer numbers are expected; only the ones in section 9 were tested.</p>
 <h3 id="32-python-venv">3.2 Python venv</h3>
-<p>fasm2frames (3.5) and the chip database generator (3.4) are Python scripts. Homebrew's Python refuses a plain <code>pip install</code> (<a href="https://nosey-dewdrop.github.io/dewfpga/errors/externally-managed-environment/">externally-managed-environment</a>), so they get a private one.</p>
+<p>fasm2frames (3.5) and the chip database generator (3.4) are Python scripts. Homebrew's Python refuses a plain <code>pip install</code> (<a href="https://dewfpga.noseydewdrop.com/errors/externally-managed-environment/">externally-managed-environment</a>), so they get a private one.</p>
 <pre class="bash"><code>mkdir -p ~/fpga
 &quot;$(brew --prefix)/opt/python@3.14/bin/python3.14&quot; -m venv ~/fpga/venv
 ~/fpga/venv/bin/pip install fasm==0.0.2.post88 pyyaml==6.0.3 textx==4.4.0 simplejson==4.1.2 intervaltree==3.2.1 numpy==2.5.3 pyjson5==2.0.1</code></pre>
@@ -213,11 +213,11 @@ cmake -B build -G Ninja \
   -DARCH=xilinx -DCMAKE_BUILD_TYPE=Release \
   -DUSE_OPENMP=OFF -DBUILD_GUI=OFF -DBUILD_PYTHON=OFF -DBUILD_TESTS=OFF
 ninja -C build -j3 nextpnr-xilinx bbasm</code></pre>
-<p><code>-DUSE_OPENMP=OFF</code> is required: Apple's compiler has no OpenMP (<a href="https://nosey-dewdrop.github.io/dewfpga/errors/fopenmp/">fopenmp</a>). <code>-j3</code> fits 8 GB of RAM; with 16 GB or more use <code>-j$(sysctl -n hw.ncpu)</code>. Check:</p>
+<p><code>-DUSE_OPENMP=OFF</code> is required: Apple's compiler has no OpenMP (<a href="https://dewfpga.noseydewdrop.com/errors/fopenmp/">fopenmp</a>). <code>-j3</code> fits 8 GB of RAM; with 16 GB or more use <code>-j$(sysctl -n hw.ncpu)</code>. Check:</p>
 <pre class="bash"><code>~/fpga/nextpnr-xilinx/build/nextpnr-xilinx --version
 # &quot;nextpnr-xilinx&quot; -- Next Generation Place and Route (Version 0.9.6)</code></pre>
 <h3 id="34-chip-database">3.4 Chip database</h3>
-<p>nextpnr needs a description of the XC7A35T. It is not in the download; you generate it once (<a href="https://nosey-dewdrop.github.io/dewfpga/errors/no-chipdb/">no-chipdb</a>). About 35 seconds and 860 MB of RAM while it runs.</p>
+<p>nextpnr needs a description of the XC7A35T. It is not in the download; you generate it once (<a href="https://dewfpga.noseydewdrop.com/errors/no-chipdb/">no-chipdb</a>). About 35 seconds and 860 MB of RAM while it runs.</p>
 <pre class="bash"><code>mkdir -p ~/fpga/chipdb
 cd ~/fpga/nextpnr-xilinx
 ~/fpga/venv/bin/python xilinx/python/bbaexport.py \
@@ -242,7 +242,7 @@ git submodule update --init --recursive
 ~/fpga/venv/bin/pip install --no-deps -e .
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DPRJXRAY_BUILD_TESTING=OFF
 cmake --build build --target xc7frames2bit -j3</code></pre>
-<p><code>--recursive</code> is required (<a href="https://nosey-dewdrop.github.io/dewfpga/errors/yaml-cpp-not-built/">yaml-cpp-not-built</a>). <code>-DCMAKE_POLICY_VERSION_MINIMUM=3.5</code> is required (<a href="https://nosey-dewdrop.github.io/dewfpga/errors/cmake-policy-version-minimum/">cmake-policy-version-minimum</a>). prjxray's own README says to install Vivado 2017.2; that is for mapping a new chip, and ours is mapped. Ignore it. Check:</p>
+<p><code>--recursive</code> is required (<a href="https://dewfpga.noseydewdrop.com/errors/yaml-cpp-not-built/">yaml-cpp-not-built</a>). <code>-DCMAKE_POLICY_VERSION_MINIMUM=3.5</code> is required (<a href="https://dewfpga.noseydewdrop.com/errors/cmake-policy-version-minimum/">cmake-policy-version-minimum</a>). prjxray's own README says to install Vivado 2017.2; that is for mapping a new chip, and ours is mapped. Ignore it. Check:</p>
 <pre class="bash"><code>ls ~/fpga/prjxray/build/tools/xc7frames2bit ~/fpga/prjxray/utils/fasm2frames.py</code></pre>
 <p>Both paths print back. The full check is <code>make check</code> in section 4, one line per tool.</p>
 <h3 id="36-yosys-slang">3.6 yosys-slang</h3>
@@ -276,7 +276,7 @@ make -C build -j2</code></pre>
 <h2 id="4-what-is-in-the-project-folder">4. What is in the project folder?</h2>
 <p>A project is one folder. Download the files, do not type them:</p>
 <pre class="bash"><code>mkdir -p ~/cs223/blink &amp;&amp; cd ~/cs223/blink
-curl -L -o blink.zip https://nosey-dewdrop.github.io/dewfpga/blink.zip &amp;&amp; unzip -q blink.zip &amp;&amp; rm blink.zip &amp;&amp; ls -A
+curl -L -o blink.zip https://dewfpga.noseydewdrop.com/blink.zip &amp;&amp; unzip -q blink.zip &amp;&amp; rm blink.zip &amp;&amp; ls -A
 # .vscode  Makefile  blink.sv  blink.xdc  blink_tb.sv  check_xdc.py</code></pre>
 <table>
 <thead>
@@ -287,23 +287,23 @@ curl -L -o blink.zip https://nosey-dewdrop.github.io/dewfpga/blink.zip &amp;&amp
 </thead>
 <tbody>
 <tr>
-<td><a href="https://nosey-dewdrop.github.io/dewfpga/templates/blink.sv"><code>blink.sv</code></a></td>
+<td><a href="https://dewfpga.noseydewdrop.com/templates/blink.sv"><code>blink.sv</code></a></td>
 <td>the design: LED 0 blinks once a second while switch 0 is on, LED 15 follows switch 0</td>
 </tr>
 <tr>
-<td><a href="https://nosey-dewdrop.github.io/dewfpga/templates/blink_tb.sv"><code>blink_tb.sv</code></a></td>
+<td><a href="https://dewfpga.noseydewdrop.com/templates/blink_tb.sv"><code>blink_tb.sv</code></a></td>
 <td>the testbench: three checks, prints <code>PASS</code> or <code>FAIL</code></td>
 </tr>
 <tr>
-<td><a href="https://nosey-dewdrop.github.io/dewfpga/templates/blink.xdc"><code>blink.xdc</code></a></td>
+<td><a href="https://dewfpga.noseydewdrop.com/templates/blink.xdc"><code>blink.xdc</code></a></td>
 <td>Digilent's Basys3 master XDC with the 33 pin lines for <code>clk</code>, <code>sw</code> and <code>led</code> uncommented. Vivado reads the same file</td>
 </tr>
 <tr>
-<td><a href="https://nosey-dewdrop.github.io/dewfpga/templates/check_xdc.py"><code>check_xdc.py</code></a></td>
-<td>compares the design's ports with the XDC before place and route, because nextpnr's own error <a href="https://nosey-dewdrop.github.io/dewfpga/errors/no-iostandard-property/">names the wrong port</a></td>
+<td><a href="https://dewfpga.noseydewdrop.com/templates/check_xdc.py"><code>check_xdc.py</code></a></td>
+<td>compares the design's ports with the XDC before place and route, because nextpnr's own error <a href="https://dewfpga.noseydewdrop.com/errors/no-iostandard-property/">names the wrong port</a></td>
 </tr>
 <tr>
-<td><a href="https://nosey-dewdrop.github.io/dewfpga/templates/Makefile"><code>Makefile</code></a></td>
+<td><a href="https://dewfpga.noseydewdrop.com/templates/Makefile"><code>Makefile</code></a></td>
 <td>runs the six tools in order. <code>--seed 1</code> makes every build byte-identical</td>
 </tr>
 <tr>
@@ -313,7 +313,7 @@ curl -L -o blink.zip https://nosey-dewdrop.github.io/dewfpga/blink.zip &amp;&amp
 </tbody>
 </table>
 <p><code>dewfpga new blink</code> gives the same <code>blink.sv</code>, <code>blink_tb.sv</code> and <code>blink.xdc</code> without the Makefile, and its <code>tasks.json</code> says <code>dewfpga flash</code> instead.</p>
-<p>If you copied the Makefile from somewhere else and <code>make</code> says <code>missing separator</code>, the tabs became spaces: <a href="https://nosey-dewdrop.github.io/dewfpga/errors/missing-separator/">missing-separator</a>.</p>
+<p>If you copied the Makefile from somewhere else and <code>make</code> says <code>missing separator</code>, the tabs became spaces: <a href="https://dewfpga.noseydewdrop.com/errors/missing-separator/">missing-separator</a>.</p>
 <p>Plug the board in over USB, switch it on, then from inside the folder:</p>
 <pre class="bash"><code>make check</code></pre>
 <pre><code>yosys            /opt/homebrew/bin/yosys
@@ -328,11 +328,11 @@ venv             /Users/you/fpga/venv/bin/python</code></pre>
 <pre class="bash"><code>make sim       # PASS: 3 checks
 make bit       # xdc ok / pnr ok / blink.bit, under five seconds
 make flash     # Load SRAM ... done 1</code></pre>
-<p>The outputs are the same three blocks shown in section 2. <code>make sim</code> also writes <code>blink.vcd</code>. No waveform viewer is installed by this guide; to look at the waveform, open the <a href="https://nosey-dewdrop.github.io/dewfpga/sim/?view=tb">browser testbench</a> and paste the same <code>blink.sv</code> and <code>blink_tb.sv</code> there, and it draws it.</p>
+<p>The outputs are the same three blocks shown in section 2. <code>make sim</code> also writes <code>blink.vcd</code>. No waveform viewer is installed by this guide; to look at the waveform, open the <a href="https://dewfpga.noseydewdrop.com/sim/?view=tb">browser testbench</a> and paste the same <code>blink.sv</code> and <code>blink_tb.sv</code> there, and it draws it.</p>
 <hr />
 <h2 id="5-how-do-you-use-it-for-your-own-lab">5. How do you use it for your own lab?</h2>
 <p><strong>The pin file.</strong> The course hands out <code>Basys3_Master.xdc</code> with every line commented out. If you do not have it, this puts a copy into the current folder:</p>
-<pre class="bash"><code>curl -fsSL -o Basys3_Master.xdc https://nosey-dewdrop.github.io/dewfpga/templates/Basys3_Master.xdc</code></pre>
+<pre class="bash"><code>curl -fsSL -o Basys3_Master.xdc https://dewfpga.noseydewdrop.com/templates/Basys3_Master.xdc</code></pre>
 <p>Copy it into your lab folder and delete the leading <code>#</code> on the <code>set_property</code> lines for the pins your module uses. Uncommenting all of them is fine too: pins the design does not use are ignored. The port names in your top module must match the names in that file: <code>clk</code>, <code>sw[0]</code>, <code>led[0]</code>, <code>seg[0]</code>, <code>an[0]</code>, <code>btnC</code>. If your module says <code>clock</code>, change the name inside <code>[get_ports ...]</code> on that line. The <code>xdc</code> check that runs before place and route lists every port that has no pin and says what to rename.</p>
 <p>A design without a clock (<code>assign led = sw;</code>) prints <code>Warning: No clocks found in design</code> and <code>no clocked paths, timing not applicable</code>; that is correct, not a problem. With the whole file uncommented and no <code>clk</code> port, <code>create_clock: target [get_ports clk] matched nothing</code> is the same thing said by nextpnr.</p>
 <p><strong>With <code>dewfpga</code>:</strong> put the <code>.sv</code> files and the <code>.xdc</code> in one folder, <code>cd</code> into it, <code>dewfpga flash</code>. With <code>lab4.sv</code> and <code>Basys3_Master.xdc</code> in the folder that is all. With several <code>.sv</code> files, name the top: <code>dewfpga flash lab4</code>.</p>
@@ -354,10 +354,10 @@ XDC  := Basys3_Master.xdc</code></pre>
 <p>When <code>sim</code>, <code>bit</code> or <code>flash</code> stops, it prints one message in one format:</p>
 <pre><code>blink.sv:12: ERROR [code]: what is wrong, in one line
   Fix: what to change
-  https://nosey-dewdrop.github.io/dewfpga/errors/code/</code></pre>
-<p><code>blink.sv:12</code> is the line in your file, not in a copy the tool made. <code>code</code> names the entry in the error catalog; the page behind the address holds what you saw, why it happens, the fix and an example line. Warnings and notes carry the same code in the same brackets, without the stop. The catalog, every code on one page: <a href="https://nosey-dewdrop.github.io/dewfpga/errors/">Which error did you get?</a> It is generated from one file, <code>docs/errors.md</code>, by <code>docs/errors-build.sh</code>.</p>
+  https://dewfpga.noseydewdrop.com/errors/code/</code></pre>
+<p><code>blink.sv:12</code> is the line in your file, not in a copy the tool made. <code>code</code> names the entry in the error catalog; the page behind the address holds what you saw, why it happens, the fix and an example line. Warnings and notes carry the same code in the same brackets, without the stop. The catalog, every code on one page: <a href="https://dewfpga.noseydewdrop.com/errors/">Which error did you get?</a> It is generated from one file, <code>docs/errors.md</code>, by <code>docs/errors-build.sh</code>.</p>
 <h3 id="71-which-course-file-breaks">7.1 Which course file breaks?</h3>
-<p>Two. One is fixed for you: <code>SevSeg_4digit.sv</code> (also handed out as <code>SevenSegmentDisplay.sv</code>), as source code, has a port line that Vivado and Icarus accept and Yosys does not (<a href="https://nosey-dewdrop.github.io/dewfpga/errors/port-neither-input-nor-output/">port-neither-input-nor-output</a>). The other is not fixed yet: the ready modules the course hands out in netlist form (LUT primitives, <code>\&lt;const0&gt;</code>, <code>(* keep_hierarchy *)</code>), <code>SevSeg_4digit.sv</code> among them, build in Vivado, but the CLI takes them for a netlist Vivado left behind and stops <code>sim</code> and <code>bit</code> with "Delete it from this folder". 5 of the 89 folders measured from old student repos hold such a module: 4 are one repo's copy of the course's handout folder (its example projects and ready modules), 1 is a student's project that copied the modules in.</p>
+<p>Two. One is fixed for you: <code>SevSeg_4digit.sv</code> (also handed out as <code>SevenSegmentDisplay.sv</code>), as source code, has a port line that Vivado and Icarus accept and Yosys does not (<a href="https://dewfpga.noseydewdrop.com/errors/port-neither-input-nor-output/">port-neither-input-nor-output</a>). The other is not fixed yet: the ready modules the course hands out in netlist form (LUT primitives, <code>\&lt;const0&gt;</code>, <code>(* keep_hierarchy *)</code>), <code>SevSeg_4digit.sv</code> among them, build in Vivado, but the CLI takes them for a netlist Vivado left behind and stops <code>sim</code> and <code>bit</code> with "Delete it from this folder". 5 of the 89 folders measured from old student repos hold such a module: 4 are one repo's copy of the course's handout folder (its example projects and ready modules), 1 is a student's project that copied the modules in.</p>
 <pre class="systemverilog"><code>output [6:0]seg, logic dp,     // dp inherits `output` from the previous port, per the standard</code></pre>
 <p>Yosys does not implement that inheritance. <code>dewfpga bit</code> supplies the direction in a temporary compiler copy before synthesis and tells you so. Your saved file is unchanged:</p>
 <pre><code>SevSeg_4digit.sv:4: note [port-neither-input-nor-output]: wrote the port direction in:  output [6:0]seg, output logic dp,   (in the copy the tools read, your file stays as you wrote it; the standard and Yosys need it; Vivado accepts both)</code></pre>
@@ -377,7 +377,7 @@ XDC  := Basys3_Master.xdc</code></pre>
 <p>This covers the part of Vivado that CS223 uses, not all of it yet, and nothing beyond it.</p>
 <ul>
 <li><strong>Nothing from Vivado's IP Catalog.</strong> No Block Design, MicroBlaze, AXI, Clocking Wizard, or the BRAM, VGA and UART cores. 35 old student repos with 240 source files were searched for those; none use any of it. (Searched, not synthesized.)</li>
-<li><strong>No GUI.</strong> No waveform viewer, schematic or in-chip debugger. <code>sim</code> writes a <code>.vcd</code>; the <a href="https://nosey-dewdrop.github.io/dewfpga/sim/?view=tb">browser testbench</a> draws the waveform for the same files.</li>
+<li><strong>No GUI.</strong> No waveform viewer, schematic or in-chip debugger. <code>sim</code> writes a <code>.vcd</code>; the <a href="https://dewfpga.noseydewdrop.com/sim/?view=tb">browser testbench</a> draws the waveform for the same files.</li>
 <li><strong>SystemVerilog that Vivado compiles and this chain does not, yet.</strong> <code>test/sv</code> in the repository holds one probe for each construct measured so far, each run through <code>sim</code>, <code>bit</code> and a simulation of the synthesized netlist, next to what Vivado does and the source for it (<a href="https://github.com/nosey-dewdrop/dewfpga/blob/main/test/sv/expect.tsv"><code>expect.tsv</code></a>). It is not every construct: each round of testing has found more. On 26 September, 82 of the 111 constructs Vivado supports failed a stage: 58 stop before a bitstream (Yosys refuses them, or the CLI, place and route or its timing check does), 12 fail only in <code>sim</code> (Icarus 13 refuses them or has no model), 2 (an MMCM, and a memory marked as a block RAM) build but have no model to check them against, and 10 build a bitstream that does not do what the code says, with no error: a hierarchical name such as <code>u_fsm.state</code>, <code>$isunknown</code>, the members of an interface used from the module that instantiates it (<code>bus.a</code>, with or without ports, or in an array of interfaces: 3 probes), a package in its own file, reading an <code>inout</code> pin the design sets to a constant <code>z</code>, a design module that calls <code>$finish</code>, a packed 2-D <code>localparam</code> whose type is a <code>typedef</code> (the table comes out as zeros), and two modules nothing instantiates where one is named like its own file (the CLI builds that one, not the top your project names).</li>
 <li><strong>Two parsers.</strong> Icarus reads your code for simulation, Yosys for synthesis, and they do not support the same SystemVerilog. Code that passes <code>sim</code> can fail in <code>bit</code>; section 7 lists what the course's files and old student repos hit, and <code>expect.tsv</code> above every construct measured.</li>
 <li><strong>The timing number is nextpnr's estimate.</strong> Vivado's report is the official one. In the two designs above the margin was 1.5x (four modules) and 2.8x (blink) over 100 MHz.</li>

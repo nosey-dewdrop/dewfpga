@@ -45,4 +45,4 @@ counters. The Max setting remains a browser simulation speed, not a 100 MHz prom
 - `src/sim/engine.js` settles pending input changes before raising the clock; without that a button press and the clock edge land in the same event tick and the flip-flop samples the old value.
 - yosys script uses `memory` (not `memory -nomap`): digitaljs' memory cell did not update an async rom read in our test, mapped logic does.
 - `src/tb/wasm/*.mjs` are the emscripten outputs with one edit: `getMemoryBuffer()` returns `wasmMemory.buffer` instead of `toResizableBuffer()`, because chrome's TextDecoder refuses views over resizable buffers ("The provided ArrayBuffer value must not be resizable").
-- canonical and og urls point at `https://nosey-dewdrop.github.io/dewfpga/sim/`; change them in `index.html` if the site lives elsewhere.
+- canonical and og urls point at `https://dewfpga.noseydewdrop.com/sim/`; change them in `index.html` if the site lives elsewhere.

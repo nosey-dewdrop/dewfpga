@@ -1,1029 +1,1029 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/</loc>
     <lastmod>2026-09-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nosey-dewdrop.github.io/dewfpga/" />
-    <xhtml:link rel="alternate" hreflang="tr" href="https://nosey-dewdrop.github.io/dewfpga/tr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dewfpga.noseydewdrop.com/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://dewfpga.noseydewdrop.com/tr/" />
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/agents/json/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/agents/json/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/agents/mcp/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/agents/mcp/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/cli/</loc>
-    <lastmod>2026-09-20</lastmod>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/cli/bit/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/cli/check/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/cli/flash/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/cli/install/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/cli/new/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/cli/run/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/cli/sim/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/cli/tops/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/cli/uninstall/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/cli/wave/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/docs/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/cli/</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/docs/CS223_Mac_Setup.pdf</loc>
+    <loc>https://dewfpga.noseydewdrop.com/cli/bit/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/cli/check/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/cli/flash/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/cli/install/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/cli/new/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/cli/run/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/cli/sim/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/cli/tops/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/cli/uninstall/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/cli/wave/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/docs/</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/docs/before-you-start/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/docs/build-by-hand/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/docs/course-files-that-break/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/docs/limits/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/docs/one-line-install/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/docs/project-folder/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/docs/vs-code/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/docs/yosys-slang/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/docs/your-own-lab/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/docs/CS223_Mac_Setup.pdf</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/always-and-assign/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/docs/before-you-start/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/async-reset-nonconst/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/docs/build-by-hand/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/async-reset-not-alone/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/docs/course-files-that-break/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/async-reset-polarity/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/docs/limits/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/bad-sim-time/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/docs/one-line-install/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/board-not-found/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/docs/project-folder/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/docs/vs-code/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/docs/yosys-slang/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/docs/your-own-lab/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/cannot-write-here/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/always-and-assign/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/cmake-policy-version-minimum/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/async-reset-nonconst/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/async-reset-not-alone/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/async-reset-polarity/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/bad-sim-time/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/board-not-found/</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/command-timeout/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/cannot-write-here/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/decl-init-reads-signal/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/design-too-big/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/dual-edge/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/empty-fasm/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/empty-module/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/enum-method-next-prev/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/explicit-port/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/externally-managed-environment/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/cmake-policy-version-minimum/</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/file-name-with-space/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/command-timeout/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/finish-in-design/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/decl-init-reads-signal/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/folder-exists/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/design-too-big/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/fopenmp/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/dual-edge/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/empty-fasm/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/empty-module/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/enum-method-next-prev/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/explicit-port/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/externally-managed-environment/</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/fpga-home-unsafe/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/file-name-with-space/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/fsm-encoding-kept/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/finish-in-design/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/hierarchical-name/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/folder-exists/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/implicit-port-width/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/included-twice/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/initial-from-signal/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/interface-member/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/internal-tristate/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/internal/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/isunknown-in-design/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/iverilog-refused/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/latch-hazard/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/latch-loop/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/latch/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/mcp-not-installed/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/missing-separator/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/fopenmp/</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/module-defined-twice/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/fpga-home-unsafe/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/module-not-found/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/fsm-encoding-kept/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/module-without-endmodule/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/hierarchical-name/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/multiple-drivers/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/implicit-port-width/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/no-chipdb/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/included-twice/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/initial-from-signal/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/interface-member/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/internal-tristate/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/internal/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/isunknown-in-design/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/iverilog-refused/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/latch-hazard/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/latch-loop/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/latch/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/mcp-not-installed/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/missing-separator/</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/no-create-clock/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/module-defined-twice/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/no-design-module/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/module-not-found/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/no-install-found/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/module-without-endmodule/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/no-iostandard-property/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/multiple-drivers/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/no-chipdb/</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/no-source-file/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/no-create-clock/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/no-such-module/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/no-design-module/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/no-such-pin/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/no-install-found/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/no-testbench/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/no-top-module/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/no-waveform/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/no-xdc-file/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/openfpgaloader-failed/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/oss-cad-suite-no-nextpnr-xilinx/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/no-iostandard-property/</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/package-file-not-given/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/no-source-file/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/package-not-found/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/no-such-module/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/packed-typedef-2d/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/no-such-pin/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/path-with-space/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/no-testbench/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/pin-used-twice/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/no-top-module/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/port-neither-input-nor-output/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/no-waveform/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/no-xdc-file/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/openfpgaloader-failed/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/oss-cad-suite-no-nextpnr-xilinx/</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/port-without-pin/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/package-file-not-given/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/power-operator/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/package-not-found/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/read-with-slang/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/packed-typedef-2d/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/ref-argument/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/path-with-space/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/run-inside-the-folder/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/pin-used-twice/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/second-reader-missing/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/sim-exit/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/sim-from-build-parameters/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/sim-from-build/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/sim-run-time/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/sim-starts-as-board/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/sim-timeout/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/slang-refused/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/slang-unimplemented/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/testbench-error/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/testbench-without-design/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/timing-not-met/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/toolchain-not-installed/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/top-is-a-testbench/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/tristate-to-logic/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/two-always-drivers/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/two-assign-drivers/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/two-testbenches/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/two-tops/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/two-vivado-projects/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/two-xdc-files/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/undeclared-name/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/unique-case-overlap/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/unknown-command/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/unknown-option/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/unnamed-instance/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/utf8-bom/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/v-is-verilog-2005/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/vivado-file-missing/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/vivado-netlist-in-folder/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/vivado-path-unknown/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/vivado-project-unreadable/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/vivado-set-ambiguous/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/vscode-extension-install-failed/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/vscode-linter-shim-retained/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/vscode-not-found/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/vscode-tasks-conflict/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/vscode-tasks-unreadable/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/vscode-tasks-write-failed/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/wave-viewer-missing/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/waveform-not-opened/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/waveform-too-large/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/waveform-unreadable/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/wired-net/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/xdc-get-ports-form/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/xdc-port-case/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/yaml-cpp-not-built/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/port-neither-input-nor-output/</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/yosys-crashed/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/port-without-pin/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/errors/yosys-slang-does-not-load/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/power-operator/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/read-with-slang/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/1/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/ref-argument/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/10/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/run-inside-the-folder/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/11/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/second-reader-missing/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/12/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/sim-exit/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/13/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/sim-from-build-parameters/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/14/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/sim-from-build/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/15/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/sim-run-time/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/16/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/sim-starts-as-board/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/17/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/sim-timeout/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/18-21-22/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/slang-refused/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/19/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/slang-unimplemented/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/2/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/testbench-error/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/20/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/testbench-without-design/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/23/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/timing-not-met/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/24/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/toolchain-not-installed/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/25/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/top-is-a-testbench/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/26/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/tristate-to-logic/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/28/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/two-always-drivers/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/29/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/two-assign-drivers/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/3/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/two-testbenches/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/30/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/two-tops/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/31/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/two-vivado-projects/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/32/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/two-xdc-files/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/33/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/undeclared-name/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/34/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/unique-case-overlap/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/35/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/unknown-command/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/4/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/unknown-option/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/5/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/unnamed-instance/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/6/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/utf8-bom/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/7/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/v-is-verilog-2005/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/8/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/vivado-file-missing/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/9/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/vivado-netlist-in-folder/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/build-without-device-file-redirection/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/vivado-path-unknown/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/course-netlist-modules/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/vivado-project-unreadable/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/editor-tasks-and-programmer-access/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/vivado-set-ambiguous/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/empty-folder-misspelled-endmodule/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/vscode-extension-install-failed/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/folder-command-no-pin-file/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/vscode-linter-shim-retained/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/own-project-editor-to-board/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/vscode-not-found/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/pin-validation-vector-indices/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/vscode-tasks-conflict/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/run-builds-every-lab-folder/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/vscode-tasks-unreadable/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/patch-notes/run-shows-its-error/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/vscode-tasks-write-failed/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sim/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/wave-viewer-missing/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/waveform-not-opened/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/01_latch_comb/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/waveform-too-large/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/02_unnamed_inst/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/waveform-unreadable/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/03_async_reset_nonconst/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/wired-net/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/03b_async_reset_selfref/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/xdc-get-ports-form/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/04_dual_edge/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/xdc-port-case/</loc>
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/05_two_block_driver/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/06_missing_end_default/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/07_enum_packed_array/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/08_port_dir_inherit/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/08b_port_dir_comment/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/08c_port_dir_inherit_proc/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/09_always_procs/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/100_unique_casez_overlap/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/101_always_latch/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/101b_always_latch_slang/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/101c_always_latch_race/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/102_dotstar_param_width/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/102b_dotstar_param_equal/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/102c_named_conn_width/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/103_package_file_two_users/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/103b_two_packages_order/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/103c_package_file_included/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/104_fsm_before_first_reset/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/104b_sync_set_start_one/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/105_reset_value_start/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/105b_fsm_first_edge/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/105c_memory_before_write/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/10_enum_fsm/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/11_enum_methods/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/12_struct_packed/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/12b_struct_assign_pattern/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/12c_struct_array_var_index/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/13_arrays_multidim/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/13b_unpacked_array_port/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/13c_unpacked_array_concat/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/13d_packed_2d_var_index/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/14_params/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/15_generate/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/16_func_task/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/16b_func_return/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/16c_while_loop/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/17_clog2_bits_cast/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/18_unique_priority/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/18b_unique_priority_if/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/18c_unique0_if/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/19_casez_casex/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/20_inside/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/21_incdec_assignops/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/21b_assign_in_expr/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/22_interface_modport/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/22b_interface_own_file/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/22c_interface_ports/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/22d_interface_array/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/22e_modport_expression/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/22f_interface_member_access/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/23_package_import/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/23b_package_file_import/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/23c_package_own_file/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/23d_package_header_import/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/23e_package_export/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/24_preproc_include/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/25_port_conn_dotstar/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/26_inst_array/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/27_readmemh_rom/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/28_dist_ram/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/29_shift_reg_srl/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/30_mult_signed/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/31_reset_styles/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/31b_negedge_set/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/32_clkdiv_7seg/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/33_tristate_pmod/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/33b_inout_read_only/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/33c_tristate_submodule_port/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/34_bufg/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/35_mmcm/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/36_keep_attr/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/37_var_init/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/37b_decl_init_expr/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/38_gate_primitives/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/39_undeclared_name/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/40_display_module_name/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/40b_module_name_in_string/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/41_wildcard_equality/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/42_streaming_concat/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/43_foreach_loop/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/44_do_while_loop/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/45_break/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/46_continue/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/47_type_param/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/48_iff_event/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/49_default_arg/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/50_arg_by_name/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/51_unpacked_param_array/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/51b_packed_param_array/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/51c_packed_param_typedef/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/52_internal_tristate/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/53_async_reset_sync_clear/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/54_use_before_decl/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/55_enum_conditional/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/56_unit_scope_enum/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/56b_unit_typedef_file/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/57_ready_module_netlist/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/58_hier_name/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/59_isunknown/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/60_pass_by_ref/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/61_enum_range/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/62_type_operator/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/63_real_cast/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/63b_real_localparam_expr/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/64_unpacked_struct/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/64b_unpacked_union/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/65_stream_unpack/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/66_alias/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/67_array_compare/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/68_array_slice/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/69_disable/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/70_wor_wand/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/71_array_copy/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/72_void_func_outputs/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/73_array_arg/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/74_verilog2005_file/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/75_timing_not_met/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/76_implicit_net/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/77_initial_from_signal/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/78_keep_hierarchy/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/79_keep_hierarchy_nospace/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/80_async_reset_trailing/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/81_finish_in_design/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/82_file_tasks_in_design/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/83_realtobits/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/84_repeat_const/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/85_bitstream_cast/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/86_extern_module/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/87_config/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/88_class_static/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/89_clkdiv_slow_logic/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/90_elab_warning_initial/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/91_submodule_own_file/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/92_display_in_design/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/93_two_roots_file_name/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/94_power_var_base/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/95_empty_submodule/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/95b_module_in_two_files/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/96_port_one_bit_vector/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/96b_port_offset_range/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/97_ram_style_block/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/98_module_named_primitive/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/sv/99_string_parameter/</loc>
-  </url>
-  <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/tr/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/yaml-cpp-not-built/</loc>
     <lastmod>2026-09-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nosey-dewdrop.github.io/dewfpga/" />
-    <xhtml:link rel="alternate" hreflang="tr" href="https://nosey-dewdrop.github.io/dewfpga/tr/" />
   </url>
   <url>
-    <loc>https://nosey-dewdrop.github.io/dewfpga/why/</loc>
+    <loc>https://dewfpga.noseydewdrop.com/errors/yosys-crashed/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/errors/yosys-slang-does-not-load/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/1/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/10/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/11/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/12/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/13/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/14/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/15/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/16/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/17/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/18-21-22/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/19/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/2/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/20/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/23/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/24/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/25/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/26/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/28/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/29/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/3/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/30/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/31/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/32/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/33/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/34/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/35/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/4/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/5/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/6/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/7/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/8/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/9/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/build-without-device-file-redirection/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/course-netlist-modules/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/editor-tasks-and-programmer-access/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/empty-folder-misspelled-endmodule/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/folder-command-no-pin-file/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/own-project-editor-to-board/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/pin-validation-vector-indices/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/run-builds-every-lab-folder/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/patch-notes/run-shows-its-error/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sim/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/01_latch_comb/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/02_unnamed_inst/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/03_async_reset_nonconst/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/03b_async_reset_selfref/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/04_dual_edge/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/05_two_block_driver/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/06_missing_end_default/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/07_enum_packed_array/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/08_port_dir_inherit/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/08b_port_dir_comment/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/08c_port_dir_inherit_proc/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/09_always_procs/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/100_unique_casez_overlap/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/101_always_latch/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/101b_always_latch_slang/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/101c_always_latch_race/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/102_dotstar_param_width/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/102b_dotstar_param_equal/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/102c_named_conn_width/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/103_package_file_two_users/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/103b_two_packages_order/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/103c_package_file_included/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/104_fsm_before_first_reset/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/104b_sync_set_start_one/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/105_reset_value_start/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/105b_fsm_first_edge/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/105c_memory_before_write/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/10_enum_fsm/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/11_enum_methods/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/12_struct_packed/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/12b_struct_assign_pattern/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/12c_struct_array_var_index/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/13_arrays_multidim/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/13b_unpacked_array_port/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/13c_unpacked_array_concat/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/13d_packed_2d_var_index/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/14_params/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/15_generate/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/16_func_task/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/16b_func_return/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/16c_while_loop/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/17_clog2_bits_cast/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/18_unique_priority/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/18b_unique_priority_if/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/18c_unique0_if/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/19_casez_casex/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/20_inside/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/21_incdec_assignops/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/21b_assign_in_expr/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/22_interface_modport/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/22b_interface_own_file/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/22c_interface_ports/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/22d_interface_array/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/22e_modport_expression/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/22f_interface_member_access/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/23_package_import/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/23b_package_file_import/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/23c_package_own_file/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/23d_package_header_import/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/23e_package_export/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/24_preproc_include/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/25_port_conn_dotstar/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/26_inst_array/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/27_readmemh_rom/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/28_dist_ram/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/29_shift_reg_srl/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/30_mult_signed/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/31_reset_styles/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/31b_negedge_set/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/32_clkdiv_7seg/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/33_tristate_pmod/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/33b_inout_read_only/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/33c_tristate_submodule_port/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/34_bufg/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/35_mmcm/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/36_keep_attr/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/37_var_init/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/37b_decl_init_expr/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/38_gate_primitives/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/39_undeclared_name/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/40_display_module_name/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/40b_module_name_in_string/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/41_wildcard_equality/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/42_streaming_concat/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/43_foreach_loop/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/44_do_while_loop/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/45_break/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/46_continue/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/47_type_param/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/48_iff_event/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/49_default_arg/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/50_arg_by_name/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/51_unpacked_param_array/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/51b_packed_param_array/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/51c_packed_param_typedef/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/52_internal_tristate/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/53_async_reset_sync_clear/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/54_use_before_decl/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/55_enum_conditional/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/56_unit_scope_enum/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/56b_unit_typedef_file/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/57_ready_module_netlist/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/58_hier_name/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/59_isunknown/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/60_pass_by_ref/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/61_enum_range/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/62_type_operator/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/63_real_cast/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/63b_real_localparam_expr/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/64_unpacked_struct/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/64b_unpacked_union/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/65_stream_unpack/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/66_alias/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/67_array_compare/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/68_array_slice/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/69_disable/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/70_wor_wand/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/71_array_copy/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/72_void_func_outputs/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/73_array_arg/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/74_verilog2005_file/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/75_timing_not_met/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/76_implicit_net/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/77_initial_from_signal/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/78_keep_hierarchy/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/79_keep_hierarchy_nospace/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/80_async_reset_trailing/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/81_finish_in_design/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/82_file_tasks_in_design/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/83_realtobits/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/84_repeat_const/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/85_bitstream_cast/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/86_extern_module/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/87_config/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/88_class_static/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/89_clkdiv_slow_logic/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/90_elab_warning_initial/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/91_submodule_own_file/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/92_display_in_design/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/93_two_roots_file_name/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/94_power_var_base/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/95_empty_submodule/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/95b_module_in_two_files/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/96_port_one_bit_vector/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/96b_port_offset_range/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/97_ram_style_block/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/98_module_named_primitive/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/sv/99_string_parameter/</loc>
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/tr/</loc>
+    <lastmod>2026-09-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dewfpga.noseydewdrop.com/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://dewfpga.noseydewdrop.com/tr/" />
+  </url>
+  <url>
+    <loc>https://dewfpga.noseydewdrop.com/why/</loc>
     <lastmod>2026-09-20</lastmod>
   </url>
 </urlset>

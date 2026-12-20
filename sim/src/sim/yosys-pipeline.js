@@ -9,7 +9,7 @@
 // $display/$print cells are counted and dropped (no hardware; Vivado and the command line drop them too).
 // every file the scripts write and every copy they add lives under one scratch token (scratchNames) that no user
 // path contains, so a project file named out.json or foo.v.slang.v is neither overwritten nor read as a wrapper.
-export const ERROR_URL = 'https://nosey-dewdrop.github.io/dewfpga/errors/';
+export const ERROR_URL = 'https://dewfpga.noseydewdrop.com/errors/';
 export const MAX_LOG = 64 * 1024;       // longest log kept, bytes
 export const MAX_LINES = 400;           // most lines handed to the page
 

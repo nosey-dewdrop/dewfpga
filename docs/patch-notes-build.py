@@ -11,7 +11,7 @@ import html, os, re, subprocess, sys
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 SRC, OUT = "docs/patch-notes.md", "site/patch-notes/index.html"
-URL = "https://nosey-dewdrop.github.io/dewfpga/patch-notes/"
+URL = "https://dewfpga.noseydewdrop.com/patch-notes/"
 TITLE = "What changed in dewfpga, and when? Patch notes"
 DESC = ("Every update to dewfpga, numbered, with what the student saw before and after, what broke, "
         "what was measured and what was found and left. Generated from docs/patch-notes.md.")
@@ -67,12 +67,12 @@ page = f'''<!doctype html>
 <meta property="og:title" content="{TITLE}">
 <meta property="og:description" content="{DESC}">
 <meta property="og:url" content="{URL}">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{TITLE}">
 <meta name="twitter:description" content="{DESC}">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>

@@ -6,7 +6,7 @@ no virtual machine, no Rosetta. Use your own editor and your own design; labs ar
 [Türkçe](README.tr.md)
 
 ```bash
-curl -fsSL https://nosey-dewdrop.github.io/dewfpga/install | bash   # ~4 min, about 0.3 GB on disk, once
+curl -fsSL https://dewfpga.noseydewdrop.com/install | bash   # ~4 min, about 0.3 GB on disk, once
 ```
 
 Save a `.sv` file anywhere and open it in VS Code. Click **▶ Run on Basys3**
@@ -40,7 +40,7 @@ its folder (with the package files they name), never a file the design does not 
 Run on a submodule's file builds the one top that uses it. Inside a Vivado project,
 Run builds the project: its files, its top, its `.xdc`. Literal include/data paths
 must be relative, without spaces or `..`. `dewfpga sim` runs a separate testbench.
-[Short setup guide](https://nosey-dewdrop.github.io/dewfpga/cli/).
+[Short setup guide](https://dewfpga.noseydewdrop.com/cli/).
 
 `dewfpga bit` prints three lines and keeps the full place-and-route log in `<top>.log`:
 
@@ -97,7 +97,7 @@ what the viewer would get and opens nothing.
 One line, no Node needed:
 
 ```bash
-curl -fsSL https://nosey-dewdrop.github.io/dewfpga/install | bash
+curl -fsSL https://dewfpga.noseydewdrop.com/install | bash
 ```
 
 It puts the CLI in `~/.dewfpga` (sha256 compared with `dewfpga.tgz.sha256`, an integrity check, not a signature), links `dewfpga` into
@@ -184,7 +184,7 @@ to `dewfpga mcp`; [setup and tool arguments](docs/agent-interface.md#mcp-server)
 
 When `sim`, `bit` or `flash` stops, it prints one line in one format, `file:line: ERROR [code]: message`,
 then the fix and the address of that code's page. Every code, with what you saw, why, the fix and an
-example: [the error catalog](https://nosey-dewdrop.github.io/dewfpga/errors/), generated from
+example: [the error catalog](https://dewfpga.noseydewdrop.com/errors/), generated from
 `docs/errors.md` by `docs/errors-build.sh`.
 
 ## Tests

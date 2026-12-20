@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # dewfpga web installer.
-#   curl -fsSL https://nosey-dewdrop.github.io/dewfpga/install | bash
+#   curl -fsSL https://dewfpga.noseydewdrop.com/install | bash
 # Downloads the CLI into ~/.dewfpga (sha256 compared with dewfpga.tgz.sha256 from the same site: an integrity
 # check against a broken download, not a signature), links `dewfpga` into
 # Homebrew's bin, then runs `dewfpga install` (the toolchain, ~4 min). Re-run the same line to update.
@@ -9,7 +9,7 @@
 # The whole script is one function, so a download that stops halfway runs nothing.
 set -euo pipefail
 main() {
-    local BASE="${DEWFPGA_URL:-https://nosey-dewdrop.github.io/dewfpga}"
+    local BASE="${DEWFPGA_URL:-https://dewfpga.noseydewdrop.com}"
     local DIR="${DEWFPGA_DIR:-$HOME/.dewfpga}"
     die() { echo "ERROR: $*" >&2; exit 1; }
     # the physical path (symlinks resolved) of a path that may not exist yet: resolve its nearest existing parent

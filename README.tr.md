@@ -6,7 +6,7 @@ makine yok, Rosetta yok. Kendi editörünü ve kendi tasarımını kullan; labla
 [English](README.md)
 
 ```bash
-curl -fsSL https://nosey-dewdrop.github.io/dewfpga/install | bash   # ~4 dk, diskte yaklaşık 0.3 GB, tek sefer
+curl -fsSL https://dewfpga.noseydewdrop.com/install | bash   # ~4 dk, diskte yaklaşık 0.3 GB, tek sefer
 ```
 
 İstediğin yere bir `.sv` dosyası kaydet ve VS Code'da aç. Sağ üstteki
@@ -39,7 +39,7 @@ Run seçtiğin dosyayı ve onun kullandığı modülleri klasördeki öbür `.sv
 Bir alt modülün dosyasında Run, onu kullanan üst modülü derler. Bir Vivado projesinin içinde
 Run projeyi derler: projenin dosyaları, üst modülü, `.xdc`'si. Include/veri yolları göreli
 olmalı; boşluk ve `..` içermemeli. `dewfpga sim` ayrı bir testbench çalıştırır.
-[Kısa başlangıç rehberi](https://nosey-dewdrop.github.io/dewfpga/cli/).
+[Kısa başlangıç rehberi](https://dewfpga.noseydewdrop.com/cli/).
 
 `dewfpga bit` üç satır basar, place-and-route logunun tamamı `<top>.log`'da kalır:
 
@@ -95,7 +95,7 @@ görüntüleyicinin alacağını yazar, hiçbir şey açmaz.
 Tek satır, Node gerekmez:
 
 ```bash
-curl -fsSL https://nosey-dewdrop.github.io/dewfpga/install | bash
+curl -fsSL https://dewfpga.noseydewdrop.com/install | bash
 ```
 
 CLI'ı `~/.dewfpga`'ya koyar (sha256 `dewfpga.tgz.sha256` ile karşılaştırılır; bu bir bütünlük
@@ -183,7 +183,7 @@ komutuna bağlayın: [kurulum ve araç parametreleri](docs/agent-interface.md#mc
 
 `sim`, `bit` ya da `flash` durduğunda tek biçimde tek satır basar, `dosya:satır: ERROR [kod]: mesaj`,
 ardından düzeltmeyi ve o kodun sayfasının adresini. Her kod, gördüğün satır, nedeni, düzeltmesi ve bir
-örnekle: [hata kataloğu](https://nosey-dewdrop.github.io/dewfpga/errors/), `docs/errors.md`'den
+örnekle: [hata kataloğu](https://dewfpga.noseydewdrop.com/errors/), `docs/errors.md`'den
 `docs/errors-build.sh` üretir.
 
 ## Testler

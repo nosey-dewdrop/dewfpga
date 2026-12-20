@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>dewfpga sim: run your testbench</title>
 <meta name="description" content="dewfpga sim: run your testbench. dewfpga sim runs a separate testbench.">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/cli/sim/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/cli/sim/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="dewfpga sim: run your testbench">
 <meta property="og:description" content="dewfpga sim: run your testbench. dewfpga sim runs a separate testbench.">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/cli/sim/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/cli/sim/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="dewfpga sim: run your testbench">
 <meta name="twitter:description" content="dewfpga sim: run your testbench. dewfpga sim runs a separate testbench.">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"dewfpga sim","url":"https://nosey-dewdrop.github.io/dewfpga/cli/sim/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"dewfpga sim","url":"https://dewfpga.noseydewdrop.com/cli/sim/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -44,7 +44,7 @@
                                  project's enabled files, its top module, its .xdc; outputs land next to the .xpr</code></pre>
 <p class="mute small">From <code>dewfpga --help</code>, as <a href="https://github.com/nosey-dewdrop/dewfpga/blob/main/bin/dewfpga">bin/dewfpga</a> prints it.</p>
 <h2 id="readme">What does the README say?</h2>
-<p>Run reads the chosen file and the modules it uses from the other <code>.sv</code>/<code>.v</code> files of its folder (with the package files they name), never a file the design does not use. Run on a submodule's file builds the one top that uses it. Inside a Vivado project, Run builds the project: its files, its top, its <code>.xdc</code>. Literal include/data paths must be relative, without spaces or <code>..</code>. <code>dewfpga sim</code> runs a separate testbench. <a href="https://nosey-dewdrop.github.io/dewfpga/cli/">Short setup guide</a>.</p>
+<p>Run reads the chosen file and the modules it uses from the other <code>.sv</code>/<code>.v</code> files of its folder (with the package files they name), never a file the design does not use. Run on a submodule's file builds the one top that uses it. Inside a Vivado project, Run builds the project: its files, its top, its <code>.xdc</code>. Literal include/data paths must be relative, without spaces or <code>..</code>. <code>dewfpga sim</code> runs a separate testbench. <a href="https://dewfpga.noseydewdrop.com/cli/">Short setup guide</a>.</p>
 <p><code>dewfpga sim --wave</code> runs the testbench, then opens what it recorded in <a href="https://surfer-project.org/">Surfer</a>, which <code>dewfpga install</code> puts in. <code>--wave=browser</code> opens it in a page in the browser instead, Vivado's wave window without Vivado, and <code>--wave=both</code> opens both. Both start with the testbench's own signals, the design under it to expand; the testbench's checking (an <code>errors</code> counter, <code>exp_*</code> and <code>expected*</code> values, the variable a <code>for (int i ...)</code> declares) is left out of that first view.</p>
 <pre><code>dewfpga sim --wave                  # the folder&#39;s one testbench, in Surfer
 dewfpga sim tb_mux8 --wave=browser  # a testbench by name (or the design it tests: mux8), in the browser

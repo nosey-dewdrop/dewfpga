@@ -47,7 +47,7 @@ import subprocess
 import sys
 import tempfile
 
-SITE = "https://nosey-dewdrop.github.io/dewfpga/errors"
+SITE = "https://dewfpga.noseydewdrop.com/errors"
 EXT_ID = "nosey-dewdrop.dewfpga"
 DEP_ID = "mshr-h.veriloghdl"
 LINT_KEY = "verilog.linting.path"

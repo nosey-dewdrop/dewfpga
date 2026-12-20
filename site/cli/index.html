@@ -6,23 +6,23 @@
 <meta name="author" content="Damla Su Bilge">
 <link rel="author" href="https://noseydewdrop.com">
 <title>dewfpga cli: write SystemVerilog and run it on your Basys3</title>
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/cli/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/cli/">
 <meta name="description" content="Install once on an Apple Silicon Mac, write your own SystemVerilog in your editor, and run a saved .sv file on Basys3 with automatic pins.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="dewfpga cli: write SystemVerilog and run it on your Basys3">
 <meta property="og:description" content="One line installs the chain on an Apple Silicon Mac; then dewfpga sim, bit and flash in any folder.">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/cli/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/cli/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="dewfpga cli: write SystemVerilog and run it on your Basys3">
 <meta name="twitter:description" content="One line installs the chain on an Apple Silicon Mac; then dewfpga sim, bit and flash in any folder.">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"dewfpga cli: write SystemVerilog and run it on your Basys3","url":"https://nosey-dewdrop.github.io/dewfpga/cli/",
+{"@context":"https://schema.org","@type":"TechArticle","headline":"dewfpga cli: write SystemVerilog and run it on your Basys3","url":"https://dewfpga.noseydewdrop.com/cli/",
  "author":{"@type":"Person","name":"Damla Su Bilge"},"datePublished":"2026-09-20","inLanguage":"en"}
 </script>
 </head>
@@ -58,7 +58,7 @@
   <h2 id="cli-to-basys3">How do I get started?</h2>
   <ol class="walls">
     <li><b>Install.</b> Open Terminal. If Homebrew is missing, install it from <a href="https://brew.sh">brew.sh</a>, follow its “Next steps”, then open a new terminal. Paste:
-<pre data-copy="curl -fsSL https://nosey-dewdrop.github.io/dewfpga/install | bash"><code>curl -fsSL https://nosey-dewdrop.github.io/dewfpga/install | bash</code></pre>
+<pre data-copy="curl -fsSL https://dewfpga.noseydewdrop.com/install | bash"><code>curl -fsSL https://dewfpga.noseydewdrop.com/install | bash</code></pre>
       Wait for <code>all good.</code> If installation stops, follow the error it prints. The same command also updates an existing install.</li>
     <li><b>Write a file.</b> Save <code>my_design.sv</code> anywhere and open it in VS Code. You do not need to open a folder. Start with this, or write your own logic:
 <pre><code>module my_design(input wire [3:0] sw, output wire [3:0] led);

@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>Which course file breaks? CS223 on a Mac without Vivado, section 7.1</title>
 <meta name="description" content="Two. One is fixed for you: SevSeg_4digit.sv (also handed out as SevenSegmentDisplay.sv), as source code, has a port line that Vivado and Icarus accept and Yosys does not…">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/docs/course-files-that-break/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/docs/course-files-that-break/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Which course file breaks? CS223 on a Mac without Vivado, section 7.1">
 <meta property="og:description" content="Two. One is fixed for you: SevSeg_4digit.sv (also handed out as SevenSegmentDisplay.sv), as source code, has a port line that Vivado and Icarus accept and Yosys does not…">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/docs/course-files-that-break/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/docs/course-files-that-break/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Which course file breaks? CS223 on a Mac without Vivado, section 7.1">
 <meta name="twitter:description" content="Two. One is fixed for you: SevSeg_4digit.sv (also handed out as SevenSegmentDisplay.sv), as source code, has a port line that Vivado and Icarus accept and Yosys does not…">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Which course file breaks?","url":"https://nosey-dewdrop.github.io/dewfpga/docs/course-files-that-break/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Which course file breaks?","url":"https://dewfpga.noseydewdrop.com/docs/course-files-that-break/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -36,7 +36,7 @@
 <main class="wrap docs">
   <p class="eyebrow"><a href="/dewfpga/docs/">the guide</a> · <span class="step">7.1</span>How do you run CS223 labs on a Mac without Vivado?</p>
   <h1>Which course file breaks?</h1>
-<p>Two. One is fixed for you: <code>SevSeg_4digit.sv</code> (also handed out as <code>SevenSegmentDisplay.sv</code>), as source code, has a port line that Vivado and Icarus accept and Yosys does not (<a href="https://nosey-dewdrop.github.io/dewfpga/errors/port-neither-input-nor-output/">port-neither-input-nor-output</a>). The other is not fixed yet: the ready modules the course hands out in netlist form (LUT primitives, <code>\&lt;const0&gt;</code>, <code>(* keep_hierarchy *)</code>), <code>SevSeg_4digit.sv</code> among them, build in Vivado, but the CLI takes them for a netlist Vivado left behind and stops <code>sim</code> and <code>bit</code> with "Delete it from this folder". 5 of the 89 folders measured from old student repos hold such a module: 4 are one repo's copy of the course's handout folder (its example projects and ready modules), 1 is a student's project that copied the modules in.</p>
+<p>Two. One is fixed for you: <code>SevSeg_4digit.sv</code> (also handed out as <code>SevenSegmentDisplay.sv</code>), as source code, has a port line that Vivado and Icarus accept and Yosys does not (<a href="https://dewfpga.noseydewdrop.com/errors/port-neither-input-nor-output/">port-neither-input-nor-output</a>). The other is not fixed yet: the ready modules the course hands out in netlist form (LUT primitives, <code>\&lt;const0&gt;</code>, <code>(* keep_hierarchy *)</code>), <code>SevSeg_4digit.sv</code> among them, build in Vivado, but the CLI takes them for a netlist Vivado left behind and stops <code>sim</code> and <code>bit</code> with "Delete it from this folder". 5 of the 89 folders measured from old student repos hold such a module: 4 are one repo's copy of the course's handout folder (its example projects and ready modules), 1 is a student's project that copied the modules in.</p>
 <pre class="systemverilog"><code>output [6:0]seg, logic dp,     // dp inherits `output` from the previous port, per the standard</code></pre>
 <p>Yosys does not implement that inheritance. <code>dewfpga bit</code> supplies the direction in a temporary compiler copy before synthesis and tells you so. Your saved file is unchanged:</p>
 <pre><code>SevSeg_4digit.sv:4: note [port-neither-input-nor-output]: wrote the port direction in:  output [6:0]seg, output logic dp,   (in the copy the tools read, your file stays as you wrote it; the standard and Yosys need it; Vivado accepts both)</code></pre>
@@ -55,8 +55,8 @@
 <p>When <code>sim</code>, <code>bit</code> or <code>flash</code> stops, it prints one message in one format:</p>
 <pre><code>blink.sv:12: ERROR [code]: what is wrong, in one line
   Fix: what to change
-  https://nosey-dewdrop.github.io/dewfpga/errors/code/</code></pre>
-<p><code>blink.sv:12</code> is the line in your file, not in a copy the tool made. <code>code</code> names the entry in the error catalog; the page behind the address holds what you saw, why it happens, the fix and an example line. Warnings and notes carry the same code in the same brackets, without the stop. The catalog, every code on one page: <a href="https://nosey-dewdrop.github.io/dewfpga/errors/">Which error did you get?</a> It is generated from one file, <code>docs/errors.md</code>, by <code>docs/errors-build.sh</code>.</p>
+  https://dewfpga.noseydewdrop.com/errors/code/</code></pre>
+<p><code>blink.sv:12</code> is the line in your file, not in a copy the tool made. <code>code</code> names the entry in the error catalog; the page behind the address holds what you saw, why it happens, the fix and an example line. Warnings and notes carry the same code in the same brackets, without the stop. The catalog, every code on one page: <a href="https://dewfpga.noseydewdrop.com/errors/">Which error did you get?</a> It is generated from one file, <code>docs/errors.md</code>, by <code>docs/errors-build.sh</code>.</p>
 <hr>
 <p class="mute small">previous: <a href="/dewfpga/docs/vs-code/">6 How do you set up VS Code?</a><br>
 next: <a href="/dewfpga/docs/limits/">8 What can it not do?</a><br>

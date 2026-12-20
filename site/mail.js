@@ -15,7 +15,7 @@
     return {
       url: String(c.supabaseUrl || '').replace(/\/+$/, ''),
       key: String(c.anonKey || ''),
-      site: String(c.siteUrl || 'https://nosey-dewdrop.github.io/dewfpga').replace(/\/+$/, '')
+      site: String(c.siteUrl || 'https://dewfpga.noseydewdrop.com').replace(/\/+$/, '')
     };
   }
   function configured(c) { return !!(c.url && c.key && /^https:\/\//.test(c.url)); }

@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>How do you use it for your own lab? CS223 on a Mac without Vivado, section 5</title>
 <meta name="description" content="The pin file. The course hands out Basys3_Master.xdc with every line commented out. If you do not have it, this puts a copy into the current folder:">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/docs/your-own-lab/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/docs/your-own-lab/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How do you use it for your own lab? CS223 on a Mac without Vivado, section 5">
 <meta property="og:description" content="The pin file. The course hands out Basys3_Master.xdc with every line commented out. If you do not have it, this puts a copy into the current folder:">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/docs/your-own-lab/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/docs/your-own-lab/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How do you use it for your own lab? CS223 on a Mac without Vivado, section 5">
 <meta name="twitter:description" content="The pin file. The course hands out Basys3_Master.xdc with every line commented out. If you do not have it, this puts a copy into the current folder:">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How do you use it for your own lab?","url":"https://nosey-dewdrop.github.io/dewfpga/docs/your-own-lab/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How do you use it for your own lab?","url":"https://dewfpga.noseydewdrop.com/docs/your-own-lab/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -37,7 +37,7 @@
   <p class="eyebrow"><a href="/dewfpga/docs/">the guide</a> · <span class="step">5</span>How do you run CS223 labs on a Mac without Vivado?</p>
   <h1>How do you use it for your own lab?</h1>
 <p><strong>The pin file.</strong> The course hands out <code>Basys3_Master.xdc</code> with every line commented out. If you do not have it, this puts a copy into the current folder:</p>
-<pre class="bash"><code>curl -fsSL -o Basys3_Master.xdc https://nosey-dewdrop.github.io/dewfpga/templates/Basys3_Master.xdc</code></pre>
+<pre class="bash"><code>curl -fsSL -o Basys3_Master.xdc https://dewfpga.noseydewdrop.com/templates/Basys3_Master.xdc</code></pre>
 <p>Copy it into your lab folder and delete the leading <code>#</code> on the <code>set_property</code> lines for the pins your module uses. Uncommenting all of them is fine too: pins the design does not use are ignored. The port names in your top module must match the names in that file: <code>clk</code>, <code>sw[0]</code>, <code>led[0]</code>, <code>seg[0]</code>, <code>an[0]</code>, <code>btnC</code>. If your module says <code>clock</code>, change the name inside <code>[get_ports ...]</code> on that line. The <code>xdc</code> check that runs before place and route lists every port that has no pin and says what to rename.</p>
 <p>A design without a clock (<code>assign led = sw;</code>) prints <code>Warning: No clocks found in design</code> and <code>no clocked paths, timing not applicable</code>; that is correct, not a problem. With the whole file uncommented and no <code>clk</code> port, <code>create_clock: target [get_ports clk] matched nothing</code> is the same thing said by nextpnr.</p>
 <p><strong>With <code>dewfpga</code>:</strong> put the <code>.sv</code> files and the <code>.xdc</code> in one folder, <code>cd</code> into it, <code>dewfpga flash</code>. With <code>lab4.sv</code> and <code>Basys3_Master.xdc</code> in the folder that is all. With several <code>.sv</code> files, name the top: <code>dewfpga flash lab4</code>.</p>

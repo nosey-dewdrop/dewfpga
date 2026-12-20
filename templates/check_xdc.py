@@ -5,7 +5,7 @@ Usage: check_xdc.py <top.json> <top.xdc>
                                                 are written into the student's file, and each changed line is printed)"""
 import difflib, json, os, re, sys
 
-SITE = "https://nosey-dewdrop.github.io/dewfpga/errors/"
+SITE = "https://dewfpga.noseydewdrop.com/errors/"
 
 def msg(kind, code, text, fix="", loc=""):
     """Every message the product prints, in one format: `<file>:<line>: <kind> [<code>]: <text> Fix: <fix> <page>`.

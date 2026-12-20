@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>ERROR [waveform-too-large]: wave.vcd is 300 MB, more than a browser page holds (256 MB). (fix, macOS)</title>
 <meta name="description" content="The .vcd is too large for the browser page; record a shorter run or fewer signals. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/errors/waveform-too-large/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/errors/waveform-too-large/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ERROR [waveform-too-large]: wave.vcd is 300 MB, more than a browser page holds (256 MB). (fix, macOS)">
 <meta property="og:description" content="The .vcd is too large for the browser page; record a shorter run or fewer signals. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/errors/waveform-too-large/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/errors/waveform-too-large/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ERROR [waveform-too-large]: wave.vcd is 300 MB, more than a browser page holds (256 MB). (fix, macOS)">
 <meta name="twitter:description" content="The .vcd is too large for the browser page; record a shorter run or fewer signals. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ERROR [waveform-too-large]: wave.vcd is 300 MB, more than a browser page holds (256 MB).","url":"https://nosey-dewdrop.github.io/dewfpga/errors/waveform-too-large/","author":{"@type":"Person","name":"Damla Su Bilge"},"datePublished":"2026-11-04","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ERROR [waveform-too-large]: wave.vcd is 300 MB, more than a browser page holds (256 MB).","url":"https://dewfpga.noseydewdrop.com/errors/waveform-too-large/","author":{"@type":"Person","name":"Damla Su Bilge"},"datePublished":"2026-11-04","inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -36,7 +36,7 @@
 <main class="wrap">
   <p class="eyebrow"><a href="/dewfpga/errors/">errors</a> · <span class="step">wave</span>dewfpga wave</p>
   <h1 class="mono">ERROR [waveform-too-large]: wave.vcd is 300 MB, more than a browser page holds (256 MB).</h1>
-<pre><code>ERROR [waveform-too-large]: dump.vcd is 300 MB, more than a browser page holds (256 MB). Fix: record less (a shorter run, SIM_TIME=2us dewfpga sim) or fewer signals ($dumpvars(1, tb) records only the testbench&#39;s own), or open it in Surfer:  dewfpga sim --wave https://nosey-dewdrop.github.io/dewfpga/errors/waveform-too-large/</code></pre>
+<pre><code>ERROR [waveform-too-large]: dump.vcd is 300 MB, more than a browser page holds (256 MB). Fix: record less (a shorter run, SIM_TIME=2us dewfpga sim) or fewer signals ($dumpvars(1, tb) records only the testbench&#39;s own), or open it in Surfer:  dewfpga sim --wave https://dewfpga.noseydewdrop.com/errors/waveform-too-large/</code></pre>
 <h2 id="why-does-it-happen">Why does it happen?</h2>
 <p>The waveform page carries the whole .vcd. dewfpga sim stops its own recording at 64 MB; a testbench that calls <code>$dumpvars</code> itself and runs for a long time (a counter to 50 million) writes much more.</p>
 <h2 id="what-is-the-fix">What is the fix?</h2>

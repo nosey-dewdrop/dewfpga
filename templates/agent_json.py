@@ -39,7 +39,7 @@ EXIT_FOR_CODE = {
 }
 EXIT_FALLBACK = 1          # child failed, no ERROR line parsed: a failure we cannot name (cause "child-exit")
 EXIT_TIMEOUT, EXIT_INTERNAL, EXIT_USAGE = 124, 70, 2
-SITE = "https://nosey-dewdrop.github.io/dewfpga/errors/"
+SITE = "https://dewfpga.noseydewdrop.com/errors/"
 # Multi-driver errors join source locations with " and ": retain the first location; the full line remains in log.tail.
 # the file may hold spaces: the #12 CLI with DEWFPGA_ABSPATH=1 prefixes $PWD (same shape as its abspath())
 MSG = re.compile(r"^(?:(?P<file>[^\s:][^:\n]*):(?P<line>\d{1,9})(?: and [^\s:][^:\n]*:\d{1,9})*: )?(?P<severity>ERROR|warning|note) \[(?P<code>[a-z0-9-]+)\]: "

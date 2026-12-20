@@ -10,7 +10,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://nosey-dewdrop.github.io/dewfpga/"
+SITE = "https://dewfpga.noseydewdrop.com/"
 ENTRY = re.compile(r"^## ([a-z0-9][a-z0-9-]*)\s*$")
 META = re.compile(r"^(step|source|title|summary|date):\s*(.*)$")
 

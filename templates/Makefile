@@ -60,7 +60,7 @@ SLANG   ?= $(FPGA)/yosys-slang/build/slang.so
 # (no file:line when the problem is not in the student's code: the toolchain, the board, the XDC as a whole).
 # The code is the page's folder under $(URL); the tools' own lines (yosys, iverilog, nextpnr) are printed as they
 # are, and the line the product adds after them carries the code. fmt() builds it in every awk program below.
-URL     := https://nosey-dewdrop.github.io/dewfpga/errors/
+URL     := https://dewfpga.noseydewdrop.com/errors/
 FMT_AWK = function fmt(k, c, at, t, f) { return (at=="" ? "" : at ": ") k " [" c "]: " t (f=="" ? "" : " Fix: " f) " $(URL)" c "/" }
 
 SHELL := bash

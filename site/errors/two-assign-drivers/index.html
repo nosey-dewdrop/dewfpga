@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>design.sv:2 and design.sv:3: ERROR [two-assign-drivers]: led is written by two continuous assigns (design.sv:2 and design.sv:3): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive led from one assign (select with a mux:  assign led = sel ? b : a;). (fix, macOS)</title>
 <meta name="description" content="A signal with two assign lines; two drivers on one wire. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/errors/two-assign-drivers/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/errors/two-assign-drivers/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="design.sv:2 and design.sv:3: ERROR [two-assign-drivers]: led is written by two continuous assigns (design.sv:2 and design.sv:3): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive led from one assign (select with a mux:  assign led = sel ? b : a;). (fix, macOS)">
 <meta property="og:description" content="A signal with two assign lines; two drivers on one wire. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/errors/two-assign-drivers/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/errors/two-assign-drivers/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="design.sv:2 and design.sv:3: ERROR [two-assign-drivers]: led is written by two continuous assigns (design.sv:2 and design.sv:3): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive led from one assign (select with a mux:  assign led = sel ? b : a;). (fix, macOS)">
 <meta name="twitter:description" content="A signal with two assign lines; two drivers on one wire. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"design.sv:2 and design.sv:3: ERROR [two-assign-drivers]: led is written by two continuous assigns (design.sv:2 and design.sv:3): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive led from one assign (select with a mux:  assign led = sel ? b : a;).","url":"https://nosey-dewdrop.github.io/dewfpga/errors/two-assign-drivers/","author":{"@type":"Person","name":"Damla Su Bilge"},"datePublished":"2026-09-27","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"design.sv:2 and design.sv:3: ERROR [two-assign-drivers]: led is written by two continuous assigns (design.sv:2 and design.sv:3): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive led from one assign (select with a mux:  assign led = sel ? b : a;).","url":"https://dewfpga.noseydewdrop.com/errors/two-assign-drivers/","author":{"@type":"Person","name":"Damla Su Bilge"},"datePublished":"2026-09-27","inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -36,7 +36,7 @@
 <main class="wrap">
   <p class="eyebrow"><a href="/dewfpga/errors/">errors</a> · <span class="step">bit</span>dewfpga bit, yosys</p>
   <h1 class="mono">design.sv:2 and design.sv:3: ERROR [two-assign-drivers]: led is written by two continuous assigns (design.sv:2 and design.sv:3): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive led from one assign (select with a mux:  assign led = sel ? b : a;).</h1>
-<pre><code>design.sv:2 and design.sv:3: ERROR [two-assign-drivers]: led is written by two continuous assigns (design.sv:2 and design.sv:3): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive led from one assign (select with a mux:  assign led = sel ? b : a;). https://nosey-dewdrop.github.io/dewfpga/errors/two-assign-drivers/</code></pre>
+<pre><code>design.sv:2 and design.sv:3: ERROR [two-assign-drivers]: led is written by two continuous assigns (design.sv:2 and design.sv:3): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive led from one assign (select with a mux:  assign led = sel ? b : a;). https://dewfpga.noseydewdrop.com/errors/two-assign-drivers/</code></pre>
 <h2 id="why-does-it-happen">Why does it happen?</h2>
 <p>Every <code>assign</code> is a permanent driver. Two of them on one wire fight; on the chip a wire has one driver, so yosys resolves the conflict to a constant with a warning, and the netlist no longer matches the RTL. The second line of the message names both assigns.</p>
 <h2 id="what-is-the-fix">What is the fix?</h2>

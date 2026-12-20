@@ -21,7 +21,7 @@ T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
  nav, footer, .mute { display: none; }
 </style>
 CSS
-  sed -n '/<main class="wrap docs">/,/<\/main>/p' site/docs/index.html | sed '1d;$d' | sed 's#href="/dewfpga/#href="https://nosey-dewdrop.github.io/dewfpga/#g'
+  sed -n '/<main class="wrap docs">/,/<\/main>/p' site/docs/index.html | sed '1d;$d' | sed 's#href="/dewfpga/#href="https://dewfpga.noseydewdrop.com/#g'
 } > "$T/print.html"
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="$T/out.pdf" "file://$T/print.html" 2>/dev/null
 cp "$T/out.pdf" site/docs/CS223_Mac_Setup.pdf

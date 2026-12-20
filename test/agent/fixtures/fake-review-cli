@@ -1,6 +1,6 @@
 #!/bin/bash
 # fake dewfpga for the review counterexamples; FAKE_MODE picks one behaviour
-U=https://nosey-dewdrop.github.io/dewfpga/errors
+U=https://dewfpga.noseydewdrop.com/errors
 case "$FAKE_MODE" in
   space)    # the #12 CLI with DEWFPGA_ABSPATH=1 prefixes $PWD; a folder name with a space is legal there
     echo "$PWD/a.sv:3: ERROR [undefined-name]: x is not declared. Fix: declare it. $U/undefined-name/" >&2; exit 1 ;;

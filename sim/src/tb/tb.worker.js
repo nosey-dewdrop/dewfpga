@@ -37,7 +37,7 @@ self.onmessage = async ({ data }) => {
     const rc2 = vv.callMain(['-n', '/work/out.vvp']);
     const reportedErrors = out.filter(s => /^(ERROR|FATAL):/.test(s));
     const code = rc2 !== 0 ? 'sim-exit' : reportedErrors.length ? 'testbench-error' : null;
-    if (code) log.push(`ERROR [${code}]: ${rc2 !== 0 ? `simulation exited with status ${rc2}` : `testbench reported ${reportedErrors.length} error(s)`}. Fix: read the first ERROR/FATAL line in the output and correct that check. https://nosey-dewdrop.github.io/dewfpga/errors/${code}/`);
+    if (code) log.push(`ERROR [${code}]: ${rc2 !== 0 ? `simulation exited with status ${rc2}` : `testbench reported ${reportedErrors.length} error(s)`}. Fix: read the first ERROR/FATAL line in the output and correct that check. https://dewfpga.noseydewdrop.com/errors/${code}/`);
     // $dumpfile("anything.vcd") may land in / or /work depending on how it was written
     let vcd = null;
     for (const dir of ['/work', '/']) {

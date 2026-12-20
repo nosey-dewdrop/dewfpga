@@ -2,7 +2,7 @@
 
 This folder is a Digilent Basys3 (XC7A35T) design built with `dewfpga` on an Apple Silicon Mac, no Vivado:
 SystemVerilog (`.sv`/`.v`); a testbench and an `.xdc` only when the user wants them. Guide and error pages:
-https://nosey-dewdrop.github.io/dewfpga/ (machine index: https://nosey-dewdrop.github.io/dewfpga/llms.txt).
+https://dewfpga.noseydewdrop.com/ (machine index: https://dewfpga.noseydewdrop.com/llms.txt).
 
 ## One .sv is enough: never ask for a Makefile, an .xdc or a build script
 
@@ -24,7 +24,7 @@ dewfpga flash            # program the board over USB: ONLY when the user asks f
 
 `--json` prints exactly one JSON object (`schema` `dewfpga/result@1`) on stdout and nothing else;
 `--timeout=<s>` caps the wall clock. Without `--json`, the same commands print text, one message per
-problem in one format: `file:line: ERROR [code]: message Fix: ... https://nosey-dewdrop.github.io/dewfpga/errors/<code>/`.
+problem in one format: `file:line: ERROR [code]: message Fix: ... https://dewfpga.noseydewdrop.com/errors/<code>/`.
 
 | exit | meaning (JSON mode) |
 |---|---|

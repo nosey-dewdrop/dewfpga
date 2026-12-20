@@ -53,7 +53,7 @@ out.valid_dead = L.sessionValid({access_token: 'a'.repeat(40), expires_at: now -
 out.valid_soon = L.sessionValid({access_token: 'a'.repeat(40), expires_at: now + 5}, now);
 out.valid_short = L.sessionValid({access_token: 'short', expires_at: now + 600}, now);
 out.valid_null = L.sessionValid(null, now);
-globalThis.DEWFPGA_MAIL = {supabaseUrl: 'https://x.supabase.co/', anonKey: 'anonkey', siteUrl: 'https://nosey-dewdrop.github.io/dewfpga'};
+globalThis.DEWFPGA_MAIL = {supabaseUrl: 'https://x.supabase.co/', anonKey: 'anonkey', siteUrl: 'https://dewfpga.noseydewdrop.com'};
 const c = L.config();
 out.cfg_url = c.url;
 out.cfg_ok = L.configured(c);
@@ -172,7 +172,7 @@ check('confirm page + mail.js say 48 hours (dewfpga_confirm window), never 7 day
 check('newsletter: link valid 48 hours', 'valid for 48 hours' in html['newsletter'])
 check('no fixed OTP numbers: no "one hour" / "60 seconds" promises', not re.search(r'one hour|60 seconds|within an hour', allhtml + mailjs, re.I))
 check('no automatic deletion schedule promised', 'no automatic schedule' in html['newsletter'] and 'no automatic schedule' in html['unsubscribe'] and not re.search(r'automatically (deleted|removed)', allhtml, re.I))
-check('google fonts disclosed on both indexable pages', all('Google Fonts' in html[k] for k in ('newsletter', 'account')))
+check('the hosting is named on both indexable pages', all('Vercel' in html[k] for k in ('newsletter', 'account')))
 check('no IP-retention claim invented', not re.search(r'IP address[^.]*(kept|stored|retained) for', allhtml, re.I) and 'store no IP address' in html['newsletter'])
 check('account: logout is scope=local and copy says this session only', '/auth/v1/logout?scope=local' in mailjs and 'Ends this session only' in html['account'] and 'does not sign out other devices' in html['account'])
 check('account: magic link requests create_user: true (new-user signup intended)', 'create_user: true' in mailjs and 'create_user: false' not in mailjs)
@@ -227,7 +227,7 @@ with tempfile.TemporaryDirectory() as td:
     sm = staged / 'sitemap.xml'
     x = sm.read_text(encoding='utf-8')
     check('closed newsletter page is not in the sitemap', '/dewfpga/newsletter/</loc>' not in x)
-    x = x.replace('</urlset>', '  <url>\n    <loc>https://nosey-dewdrop.github.io/dewfpga/newsletter/</loc>\n  </url>\n</urlset>')
+    x = x.replace('</urlset>', '  <url>\n    <loc>https://dewfpga.noseydewdrop.com/newsletter/</loc>\n  </url>\n</urlset>')
     sm.write_text(x, encoding='utf-8')
     r2 = subprocess.run([sys.executable, str(REPO / 'test' / 'site-check.py'), '--site', str(staged)],
                         capture_output=True, text=True, cwd=str(REPO))

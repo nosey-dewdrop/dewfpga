@@ -2931,7 +2931,7 @@ this update changed words, not verdicts; Vivado-supported probes passing all fou
 **The shape.** One line per problem: the student's file and line, the kind, the code, what is wrong, the
 fix in one sentence, the page.
 ```
-design.sv:4: ERROR [undeclared-name]: summ is not declared anywhere and nothing drives it: yosys made it a 1-bit wire stuck at x and built the design without it (dewfpga sim refuses this code). Fix: declare it, or check the spelling (a typo of a declared name). https://nosey-dewdrop.github.io/dewfpga/errors/undeclared-name/
+design.sv:4: ERROR [undeclared-name]: summ is not declared anywhere and nothing drives it: yosys made it a 1-bit wire stuck at x and built the design without it (dewfpga sim refuses this code). Fix: declare it, or check the spelling (a typo of a declared name). https://dewfpga.noseydewdrop.com/errors/undeclared-name/
 ```
 A problem with no place in the student's code starts with the kind (`ERROR [board-not-found]: ...`).
 yosys', iverilog's, nextpnr's and yosys-slang's own lines stay as they are, above the product's line; when
@@ -2948,7 +2948,7 @@ ERROR: design.sv:3:17: reading net state during design initialization unsupporte
 after:
 ```
 ERROR: Failed to get a constant init value for \num: \sw
-design.sv:3: ERROR [initial-from-signal]: `num = sw` here is a start value, not a wire: it reads sw once, at time 0 (IEEE 1800-2017 6.8), and the chip has no power-up value that follows a signal, so yosys stops. Fix: for a wire write  assign num = sw;  for a register give num a constant start value (logic [15:0] num = '0;) and load sw with the clock (if (btnC) num <= sw;). https://nosey-dewdrop.github.io/dewfpga/errors/initial-from-signal/
+design.sv:3: ERROR [initial-from-signal]: `num = sw` here is a start value, not a wire: it reads sw once, at time 0 (IEEE 1800-2017 6.8), and the chip has no power-up value that follows a signal, so yosys stops. Fix: for a wire write  assign num = sw;  for a register give num a constant start value (logic [15:0] num = '0;) and load sw with the clock (if (btnC) num <= sw;). https://dewfpga.noseydewdrop.com/errors/initial-from-signal/
 ```
 `31b_negedge_set`'s pnr line said `337:slice$1535.C': 358.68 MHz`; it says `clk 358.68 MHz`. `04_dual_edge`
 got "a signal is written from two always blocks with different edges"; it gets `design.sv:3: ERROR
@@ -3176,7 +3176,7 @@ Test count: two flash checks before, seven checks in the block after: +5 without
    openFPGALoader's own lines. After, the same fake board:
    `FAIL flash on the board: openFPGALoader programs it (its Done line)` followed by
    `unable to open ftdi device: -3 (device not found)` / `JTAG init failed with: unable to open ftdi device` /
-   `ERROR [board-not-found]: board not found: the Mac sees no Basys3 on USB (openFPGALoader: unable to open ftdi device). Fix: plug the USB into the PROG port, switch the power ON, and try another cable or port. https://nosey-dewdrop.github.io/dewfpga/errors/board-not-found/`,
+   `ERROR [board-not-found]: board not found: the Mac sees no Basys3 on USB (openFPGALoader: unable to open ftdi device). Fix: plug the USB into the PROG port, switch the power ON, and try another cable or port. https://dewfpga.noseydewdrop.com/errors/board-not-found/`,
    the same three lines under the second FAIL; the renamed copy shows its `ERROR [board-missing]: ...` line under
    its FAIL; a bit-check refusal made to fail (its "frames differ" wording renamed in a copy) shows
    `ERROR [bit-check]: .../p/blink.bit does not hold the frames of .../ui/ui.fasm: 111 of 5408 frames disagree, first 3: 0x00000a00 word 24: ...`.
@@ -4072,7 +4072,7 @@ Vivado (UG901 v2023.2 Ch.10 p.279: a unique case is parallel_case and full_case)
 logic and OR their values when two match. Now the source scan that runs before the tools stops both `dewfpga sim`
 and `dewfpga bit` the same way, with the two items, the value they share and the fix on the line:
 ```
-design.sv:5: ERROR [unique-case-overlap]: the items 4'b10?? (design.sv:4) and 4'b??11 (design.sv:5) of this unique casez both match 4'b1011, and unique promises that only one item can match: the simulation takes the first item (iverilog ignores unique), and the hardware, built as parallel logic the way Vivado builds a unique case (UG901 Ch.10, parallel_case), ORs the two items' values, so the board would not do what the simulation showed. Fix: make the items disjoint (4'b10?? and 4'b0?11), write priority casez when the first match should win, or drop unique. https://nosey-dewdrop.github.io/dewfpga/errors/unique-case-overlap/
+design.sv:5: ERROR [unique-case-overlap]: the items 4'b10?? (design.sv:4) and 4'b??11 (design.sv:5) of this unique casez both match 4'b1011, and unique promises that only one item can match: the simulation takes the first item (iverilog ignores unique), and the hardware, built as parallel logic the way Vivado builds a unique case (UG901 Ch.10, parallel_case), ORs the two items' values, so the board would not do what the simulation showed. Fix: make the items disjoint (4'b10?? and 4'b0?11), write priority casez when the first match should win, or drop unique. https://dewfpga.noseydewdrop.com/errors/unique-case-overlap/
 ```
 The rule: a `unique` or `unique0` `case`, `casez` or `casex` whose every label is an integer literal, or a
 `localparam` of the module whose value is one, is checked pairwise for a value two items both match (a `?` or
@@ -4090,7 +4090,7 @@ gate and the data arrive through LUTs of different delay. The latch is what the 
 readers build it right (one LDCE, as Vivado does, UG901 Ch.5), so the build goes on, and now warns once per
 `always_latch`, with its gate:
 ```
-design.sv:4: warning [latch-hazard]: always_latch builds a latch for led (an LDCE cell, as Vivado builds it, UG901 Ch.5 Latches), and a latch has no clock: when its gate (s < sw) closes in the same instant its data changes, the board keeps the old value or takes the new one depending on which wire is faster, where the simulation always keeps the old one; dewfpga sim cannot show that race. Fix: if a register was meant, write always_ff @(posedge clk) with the gate as its enable:  if (s < sw) led <= ...;  keep always_latch only when the gate is held steady while the data changes. https://nosey-dewdrop.github.io/dewfpga/errors/latch-hazard/
+design.sv:4: warning [latch-hazard]: always_latch builds a latch for led (an LDCE cell, as Vivado builds it, UG901 Ch.5 Latches), and a latch has no clock: when its gate (s < sw) closes in the same instant its data changes, the board keeps the old value or takes the new one depending on which wire is faster, where the simulation always keeps the old one; dewfpga sim cannot show that race. Fix: if a register was meant, write always_ff @(posedge clk) with the gate as its enable:  if (s < sw) led <= ...;  keep always_latch only when the gate is held steady while the data changes. https://dewfpga.noseydewdrop.com/errors/latch-hazard/
 ```
 The warning reads the `$dlatch` cells after `proc` (yosys' own `Latch inferred` line is hidden for an
 `always_latch`, yosys-slang prints none) and names the first `if (` of the block; comments are blanked before
@@ -4180,7 +4180,7 @@ Two families #31's generator left to this update. The first is the oldest gap in
 `design.sv` that writes `cfg_pkg::MAGIC`. Before, the CLI handed the tools only the files that hold a module, so
 `pkg.sv` was never read, and `dewfpga sim` and `dewfpga bit` both stopped before the tools with
 ```
-design.sv:2: ERROR [package-file-not-given]: cfg_pkg::MAGIC names the package cfg_pkg, which is declared in pkg.sv, and the tools are not given that file (dewfpga hands them the files that hold a module: design.sv): iverilog stops at a syntax error there; yosys would drop the import and build every name of cfg_pkg as an undriven 1-bit wire: x on the board. Fix: add   `include "pkg.sv"   as the first line of design.sv; or move the package into design.sv, above the module. https://nosey-dewdrop.github.io/dewfpga/errors/package-file-not-given/
+design.sv:2: ERROR [package-file-not-given]: cfg_pkg::MAGIC names the package cfg_pkg, which is declared in pkg.sv, and the tools are not given that file (dewfpga hands them the files that hold a module: design.sv): iverilog stops at a syntax error there; yosys would drop the import and build every name of cfg_pkg as an undriven 1-bit wire: x on the board. Fix: add   `include "pkg.sv"   as the first line of design.sv; or move the package into design.sv, above the module. https://dewfpga.noseydewdrop.com/errors/package-file-not-given/
 ```
 and the README said "Standalone package/interface/typedef-only files remain a CLI limitation". Now the same folder
 simulates and builds without a line added to it:
@@ -4205,7 +4205,7 @@ and iverilog stops at its first line). A file the testbench `includes is not tak
 the build never reads the testbench; the simulation, which reads both, refuses the second copy with the line to
 delete:
 ```
-tb.sv:1: ERROR [included-twice]: tb.sv `includes pkg.sv, and the simulator reads pkg.sv with the design already (dewfpga hands every .sv and .v of the folder to the simulator, a package file first: pkg.sv design.sv): read a second time, package cfg_pkg is declared twice and iverilog stops at its first line ('syntax error', 'I give up'). Fix: delete the `include "pkg.sv" line from tb.sv; cfg_pkg reaches the testbench through the design, which iverilog reads first. https://nosey-dewdrop.github.io/dewfpga/errors/included-twice/
+tb.sv:1: ERROR [included-twice]: tb.sv `includes pkg.sv, and the simulator reads pkg.sv with the design already (dewfpga hands every .sv and .v of the folder to the simulator, a package file first: pkg.sv design.sv): read a second time, package cfg_pkg is declared twice and iverilog stops at its first line ('syntax error', 'I give up'). Fix: delete the `include "pkg.sv" line from tb.sv; cfg_pkg reaches the testbench through the design, which iverilog reads first. https://dewfpga.noseydewdrop.com/errors/included-twice/
 ```
 yosys-slang, the second reader, now reads the files as one compilation unit (`--single-unit`), as yosys' own
 reader and Vivado (UG901 Ch.10 Compilation Units, p.269-271) do: a typedef at file scope in `types.sv` is visible
@@ -4226,7 +4226,7 @@ printed iverilog's two warnings (`design.sv:7: warning: Port 1 (sub_in) of modul
 one line of the product's, the same at `sim` and at `bit`, with the instance, the port, the two widths, what the
 simulation did with the difference, and the fix:
 ```
-design.sv:7: ERROR [implicit-port-width]: the .* connection of u (module sub) joins the port sub_out, 8 bits wide with N = 8, to the signal sub_out declared 4 bits wide: an implicit connection (.* or .sub_out) takes the port and the signal exactly as declared, with no padding or cutting (IEEE 1800-2017 23.3.2.3), so neither reader builds it, where dewfpga sim (iverilog) widened the signal to the port, so the port's 4 high bits reach nothing (its line: Padding 4 high bits of the port) and ran. Fix: declare sub_out with the port's width (logic [7:0] sub_out;), or connect it by name, .sub_out(sub_out), which pads or cuts to the port's width as the simulation did. https://nosey-dewdrop.github.io/dewfpga/errors/implicit-port-width/
+design.sv:7: ERROR [implicit-port-width]: the .* connection of u (module sub) joins the port sub_out, 8 bits wide with N = 8, to the signal sub_out declared 4 bits wide: an implicit connection (.* or .sub_out) takes the port and the signal exactly as declared, with no padding or cutting (IEEE 1800-2017 23.3.2.3), so neither reader builds it, where dewfpga sim (iverilog) widened the signal to the port, so the port's 4 high bits reach nothing (its line: Padding 4 high bits of the port) and ran. Fix: declare sub_out with the port's width (logic [7:0] sub_out;), or connect it by name, .sub_out(sub_out), which pads or cuts to the port's width as the simulation did. https://dewfpga.noseydewdrop.com/errors/implicit-port-width/
 ```
 The simulation finds the case in iverilog's own padding warning and refuses with the build's line, so a student
 never sees a simulation pass that no bitstream can be built from. What the simulation did is said per port
@@ -4449,7 +4449,7 @@ Two different wrongs: the simulation did not know where the board starts, and th
 state at all. Now `dewfpga sim` prints
 ```
 iverilog -g2012 -o top_sim design.sv tb.sv
-note [sim-starts-as-board]: 1 register without a start value starts as the board does, not at x: state at 0 (its reset value). Vivado's simulator shows x there until the first reset; a start value in the declaration (state_t state = IDLE;) is honoured by every tool (UG901 v2022.2 Ch.4 p.79). https://nosey-dewdrop.github.io/dewfpga/errors/sim-starts-as-board/
+note [sim-starts-as-board]: 1 register without a start value starts as the board does, not at x: state at 0 (its reset value). Vivado's simulator shows x there until the first reset; a start value in the declaration (state_t state = IDLE;) is honoured by every tool (UG901 v2022.2 Ch.4 p.79). https://dewfpga.noseydewdrop.com/errors/sim-starts-as-board/
 PASS
 ```
 and `dewfpga bit` prints `pnr ok: 3 LUT, 2 FF, clk 624.22 MHz (PASS at 100.00 MHz)`: the register keeps the
@@ -4488,7 +4488,7 @@ attribute is replaced too, with a note at its line, because left in place it kep
 `INIT(1'h0)`, the netlist's testbench `FAIL: after first edge no reset led=0000000000000000 expected all on
 (RUN)`; after,
 ```
-design.sv:3: note [fsm-encoding-kept]: (* fsm_encoding = "one_hot" *) on state is not applied: the netlist keeps the 2-bit codes the declaration gives state, so its power-up (every flip-flop at 0, as the board starts a register without a start value) is the state with code 0, the one dewfpga sim starts in; re-encoded, the flip-flops would start in no state until the first reset (the netlist and the board would sit dark where the simulation moved on). Vivado applies the attribute (UG901 FSM_ENCODING), and the guide does not say what its re-encoded register holds before the first reset. Fix: none needed for this board, and the attribute may stay for Vivado; to start state in a state other than the one with code 0, give it a start value in its declaration (state_t state = RUN;), which every tool honours. https://nosey-dewdrop.github.io/dewfpga/errors/fsm-encoding-kept/
+design.sv:3: note [fsm-encoding-kept]: (* fsm_encoding = "one_hot" *) on state is not applied: the netlist keeps the 2-bit codes the declaration gives state, so its power-up (every flip-flop at 0, as the board starts a register without a start value) is the state with code 0, the one dewfpga sim starts in; re-encoded, the flip-flops would start in no state until the first reset (the netlist and the board would sit dark where the simulation moved on). Vivado applies the attribute (UG901 FSM_ENCODING), and the guide does not say what its re-encoded register holds before the first reset. Fix: none needed for this board, and the attribute may stay for Vivado; to start state in a state other than the one with code 0, give it a start value in its declaration (state_t state = RUN;), which every tool honours. https://dewfpga.noseydewdrop.com/errors/fsm-encoding-kept/
 pnr ok: 3 LUT, 2 FF, clk 624.22 MHz (PASS at 100.00 MHz)   (full log: top.log)
 ```
 2 FDRE, and the netlist's testbench `PASS`. The note is for a register only: `state_t state, next;` puts the

@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>ERROR [unknown-option]: unknown option: --x; dewfpga bit takes a module or a file name, nothing else. Fix: dewfpga bit [top]  (dewfpga --help lists the commands). (fix, macOS)</title>
 <meta name="description" content="A word starting with - after the command, or an argument after install: the commands take a module or file name at most, install takes nothing. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/errors/unknown-option/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/errors/unknown-option/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ERROR [unknown-option]: unknown option: --x; dewfpga bit takes a module or a file name, nothing else. Fix: dewfpga bit [top]  (dewfpga --help lists the commands). (fix, macOS)">
 <meta property="og:description" content="A word starting with - after the command, or an argument after install: the commands take a module or file name at most, install takes nothing. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/errors/unknown-option/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/errors/unknown-option/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ERROR [unknown-option]: unknown option: --x; dewfpga bit takes a module or a file name, nothing else. Fix: dewfpga bit [top]  (dewfpga --help lists the commands). (fix, macOS)">
 <meta name="twitter:description" content="A word starting with - after the command, or an argument after install: the commands take a module or file name at most, install takes nothing. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ERROR [unknown-option]: unknown option: --x; dewfpga bit takes a module or a file name, nothing else. Fix: dewfpga bit [top]  (dewfpga --help lists the commands).","url":"https://nosey-dewdrop.github.io/dewfpga/errors/unknown-option/","author":{"@type":"Person","name":"Damla Su Bilge"},"datePublished":"2026-09-27","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ERROR [unknown-option]: unknown option: --x; dewfpga bit takes a module or a file name, nothing else. Fix: dewfpga bit [top]  (dewfpga --help lists the commands).","url":"https://dewfpga.noseydewdrop.com/errors/unknown-option/","author":{"@type":"Person","name":"Damla Su Bilge"},"datePublished":"2026-09-27","inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -37,8 +37,8 @@
   <p class="eyebrow"><a href="/dewfpga/errors/">errors</a> · <span class="step">check</span>dewfpga bit / sim / flash / install, before anything runs</p>
   <h1 class="mono">ERROR [unknown-option]: unknown option: --x; dewfpga bit takes a module or a file name, nothing else. Fix: dewfpga bit [top]  (dewfpga --help lists the commands).</h1>
 <p>You typed <code>dewfpga bit --x</code>, or <code>dewfpga install something</code>.</p>
-<pre><code>ERROR [unknown-option]: unknown option: --x; dewfpga bit takes a module or a file name, nothing else. Fix: dewfpga bit [top]  (dewfpga --help lists the commands). https://nosey-dewdrop.github.io/dewfpga/errors/unknown-option/
-ERROR [unknown-option]: dewfpga install takes no arguments. Fix: dewfpga install  (FPGA_HOME=/elsewhere dewfpga install to relocate). https://nosey-dewdrop.github.io/dewfpga/errors/unknown-option/</code></pre>
+<pre><code>ERROR [unknown-option]: unknown option: --x; dewfpga bit takes a module or a file name, nothing else. Fix: dewfpga bit [top]  (dewfpga --help lists the commands). https://dewfpga.noseydewdrop.com/errors/unknown-option/
+ERROR [unknown-option]: dewfpga install takes no arguments. Fix: dewfpga install  (FPGA_HOME=/elsewhere dewfpga install to relocate). https://dewfpga.noseydewdrop.com/errors/unknown-option/</code></pre>
 <h2 id="why-does-it-happen">Why does it happen?</h2>
 <p><code>sim</code>, <code>bit</code>, <code>flash</code> and <code>clean</code> take one optional argument, the top module (<code>dewfpga bit counter</code>) or its file (<code>dewfpga bit counter.sv</code>); there are no flags. <code>install</code> takes none; where the tools go is set with the environment variable <code>FPGA_HOME</code>.</p>
 <h2 id="what-is-the-fix">What is the fix?</h2>

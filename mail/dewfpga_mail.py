@@ -531,7 +531,7 @@ def make_mailer(args, env=os.environ):
         print("note: DEWFPGA_MAIL_LIVE=1 without --live; staying in dry-run", file=sys.stderr)
     return Mailer(NullRpc(), DryRunTransport(),
                   env.get("MAIL_FROM", "dewfpga <dry-run@localhost.invalid>"),
-                  env.get("SITE_URL", "https://nosey-dewdrop.github.io/dewfpga")), "dry-run"
+                  env.get("SITE_URL", "https://dewfpga.noseydewdrop.com")), "dry-run"
 
 
 def main(argv, env=os.environ):

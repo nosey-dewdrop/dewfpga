@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>#5 Every message in one shape, with its code and its page: dewfpga patch notes</title>
 <meta name="description" content="In numbers. Over the 35 probes whose messages this update owns (a KEEP=1 run of each, before and after, rtl.log and bit.log): lines the product prints as an ERROR, a warning or a note, 68 before, 70…">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/patch-notes/5/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/patch-notes/5/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="#5 Every message in one shape, with its code and its page: dewfpga patch notes">
 <meta property="og:description" content="In numbers. Over the 35 probes whose messages this update owns (a KEEP=1 run of each, before and after, rtl.log and bit.log): lines the product prints as an ERROR, a warning or a note, 68 before, 70…">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/patch-notes/5/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/patch-notes/5/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="#5 Every message in one shape, with its code and its page: dewfpga patch notes">
 <meta name="twitter:description" content="In numbers. Over the 35 probes whose messages this update owns (a KEEP=1 run of each, before and after, rtl.log and bit.log): lines the product prints as an ERROR, a warning or a note, 68 before, 70…">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"#5 · Every message in one shape, with its code and its page","url":"https://nosey-dewdrop.github.io/dewfpga/patch-notes/5/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"#5 · Every message in one shape, with its code and its page","url":"https://dewfpga.noseydewdrop.com/patch-notes/5/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -38,7 +38,7 @@
   <h1>#5 · Every message in one shape, with its code and its page</h1>
 <p><strong>In numbers.</strong> Over the 35 probes whose messages this update owns (a <code>KEEP=1</code> run of each, before and after, <code>rtl.log</code> and <code>bit.log</code>): lines the product prints as an ERROR, a warning or a note, 68 before, 70 after; of them, carrying a code in brackets, 0 → 59, and 36 of the 59 start with the student's <code>file:line</code> (the rest are the toolchain, the XDC as a whole, timing, or the two notes <code>read-with-slang</code> and <code>no-create-clock</code>). The 11 uncoded lines after are the tools' own lines, kept above the coded one (yosys' <code>Multiple edge sensitive events</code>, nextpnr's <code>Unable to place cell</code>, yosys' <code>Failed to get a constant init value</code>). The catalog: 10 pages → 78, one per code, generated from <code>docs/errors.md</code>. The four stage columns of <code>expect.tsv</code> are byte-identical before and after (md5 of the columns, both trees): this update changed words, not verdicts; Vivado-supported probes passing all four stages 59/111 → 59/111. <code>test/run.sh</code>: 213 passed before, 213 passed, 0 failed after (14 min 41 s; two rows were requoted after the run and re-run alone, CI runs the whole suite on the commit).</p>
 <p><strong>The shape.</strong> One line per problem: the student's file and line, the kind, the code, what is wrong, the fix in one sentence, the page.</p>
-<pre><code>design.sv:4: ERROR [undeclared-name]: summ is not declared anywhere and nothing drives it: yosys made it a 1-bit wire stuck at x and built the design without it (dewfpga sim refuses this code). Fix: declare it, or check the spelling (a typo of a declared name). https://nosey-dewdrop.github.io/dewfpga/errors/undeclared-name/</code></pre>
+<pre><code>design.sv:4: ERROR [undeclared-name]: summ is not declared anywhere and nothing drives it: yosys made it a 1-bit wire stuck at x and built the design without it (dewfpga sim refuses this code). Fix: declare it, or check the spelling (a typo of a declared name). https://dewfpga.noseydewdrop.com/errors/undeclared-name/</code></pre>
 <p>A problem with no place in the student's code starts with the kind (<code>ERROR [board-not-found]: ...</code>). yosys', iverilog's, nextpnr's and yosys-slang's own lines stay as they are, above the product's line; when the product already made a coded ERROR, slang's diagnostic is shown as a plain <code>yosys-slang: ...</code> line, not a second ERROR. Warnings and notes carry a code too (<code>warning [latch]</code>, <code>note [unnamed-instance]</code>). The code is the page's folder under <code>/errors/</code>; the ten pages that existed keep their slugs.</p>
 <p><strong>What the student sees.</strong> <code>77_initial_from_signal</code> (<code>initial num = sw;</code>), <code>dewfpga bit</code>, before:</p>
 <pre><code>yosys&#39; reader:
@@ -46,7 +46,7 @@
 ERROR: design.sv:3:17: reading net state during design initialization unsupported (yosys-slang)</code></pre>
 <p>after:</p>
 <pre><code>ERROR: Failed to get a constant init value for \num: \sw
-design.sv:3: ERROR [initial-from-signal]: `num = sw` here is a start value, not a wire: it reads sw once, at time 0 (IEEE 1800-2017 6.8), and the chip has no power-up value that follows a signal, so yosys stops. Fix: for a wire write  assign num = sw;  for a register give num a constant start value (logic [15:0] num = &#39;0;) and load sw with the clock (if (btnC) num &lt;= sw;). https://nosey-dewdrop.github.io/dewfpga/errors/initial-from-signal/</code></pre>
+design.sv:3: ERROR [initial-from-signal]: `num = sw` here is a start value, not a wire: it reads sw once, at time 0 (IEEE 1800-2017 6.8), and the chip has no power-up value that follows a signal, so yosys stops. Fix: for a wire write  assign num = sw;  for a register give num a constant start value (logic [15:0] num = &#39;0;) and load sw with the clock (if (btnC) num &lt;= sw;). https://dewfpga.noseydewdrop.com/errors/initial-from-signal/</code></pre>
 <p><code>31b_negedge_set</code>'s pnr line said <code>337:slice$1535.C': 358.68 MHz</code>; it says <code>clk 358.68 MHz</code>. <code>04_dual_edge</code> got "a signal is written from two always blocks with different edges"; it gets <code>design.sv:3: ERROR [dual-edge]: this always block is sensitive to both edges of clk (@(posedge clk or negedge clk)), so cnt would change on every edge: no flip-flop on the chip does that ... Fix: clock the block on one edge</code>. <code>33c</code> (a tri-state buffer on an output port) got nextpnr's <code>no Bels remaining of type '$_TBUF_'</code> and "the design does not fit"; it gets <code>design.sv:4: ERROR [internal-tristate]</code> naming the z lines and saying that Vivado converts such a driver to logic and this chain cannot yet.</p>
 <p><strong>What changed.</strong></p>
 <ul>

@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>design.sv:3 and design.sv:7: ERROR [multiple-drivers]: q is written from more than one place (design.sv:3 and design.sv:7): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive q from one always block or one assign; give each other writer its own signal. (fix, macOS)</title>
 <meta name="description" content="A signal written from more than one place that the checker could not sort into always blocks and assigns; two drivers on one wire. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/errors/multiple-drivers/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/errors/multiple-drivers/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="design.sv:3 and design.sv:7: ERROR [multiple-drivers]: q is written from more than one place (design.sv:3 and design.sv:7): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive q from one always block or one assign; give each other writer its own signal. (fix, macOS)">
 <meta property="og:description" content="A signal written from more than one place that the checker could not sort into always blocks and assigns; two drivers on one wire. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/errors/multiple-drivers/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/errors/multiple-drivers/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="design.sv:3 and design.sv:7: ERROR [multiple-drivers]: q is written from more than one place (design.sv:3 and design.sv:7): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive q from one always block or one assign; give each other writer its own signal. (fix, macOS)">
 <meta name="twitter:description" content="A signal written from more than one place that the checker could not sort into always blocks and assigns; two drivers on one wire. How to fix it when building the open-source FPGA chain for a Basys3 on an Apple Silicon Mac.">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"design.sv:3 and design.sv:7: ERROR [multiple-drivers]: q is written from more than one place (design.sv:3 and design.sv:7): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive q from one always block or one assign; give each other writer its own signal.","url":"https://nosey-dewdrop.github.io/dewfpga/errors/multiple-drivers/","author":{"@type":"Person","name":"Damla Su Bilge"},"datePublished":"2026-09-27","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"design.sv:3 and design.sv:7: ERROR [multiple-drivers]: q is written from more than one place (design.sv:3 and design.sv:7): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive q from one always block or one assign; give each other writer its own signal.","url":"https://dewfpga.noseydewdrop.com/errors/multiple-drivers/","author":{"@type":"Person","name":"Damla Su Bilge"},"datePublished":"2026-09-27","inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -36,7 +36,7 @@
 <main class="wrap">
   <p class="eyebrow"><a href="/dewfpga/errors/">errors</a> · <span class="step">bit</span>dewfpga bit, yosys</p>
   <h1 class="mono">design.sv:3 and design.sv:7: ERROR [multiple-drivers]: q is written from more than one place (design.sv:3 and design.sv:7): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive q from one always block or one assign; give each other writer its own signal.</h1>
-<pre><code>design.sv:3 and design.sv:7: ERROR [multiple-drivers]: q is written from more than one place (design.sv:3 and design.sv:7): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive q from one always block or one assign; give each other writer its own signal. https://nosey-dewdrop.github.io/dewfpga/errors/multiple-drivers/</code></pre>
+<pre><code>design.sv:3 and design.sv:7: ERROR [multiple-drivers]: q is written from more than one place (design.sv:3 and design.sv:7): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive q from one always block or one assign; give each other writer its own signal. https://dewfpga.noseydewdrop.com/errors/multiple-drivers/</code></pre>
 <h2 id="why-does-it-happen">Why does it happen?</h2>
 <p>yosys found two drivers on the signal (its "multiple conflicting drivers" warning) and resolved them to a constant. When the two writers are two always blocks, an always block and an assign, or two assigns, dewfpga names that case (<a href="../two-always-drivers/">two-always-drivers</a>, <a href="../always-and-assign/">always-and-assign</a>, <a href="../two-assign-drivers/">two-assign-drivers</a>); this is the general message, printed when the writers are something else (a task, an instance port and an assign) or when the scan could not read them. The lines are the ones yosys named.</p>
 <h2 id="what-is-the-fix">What is the fix?</h2>

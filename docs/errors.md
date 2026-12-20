@@ -262,7 +262,7 @@ date: 2026-09-19
 With the CLI the XDC check names the line before nextpnr runs:
 
 ```
-blink.xdc:42: ERROR [no-iostandard-property]: led[15] has a PACKAGE_PIN but no IOSTANDARD in the XDC: every pin needs both, and nextpnr stops without one. Fix: add the line  set_property IOSTANDARD LVCMOS33 [get_ports {led[15]}] https://nosey-dewdrop.github.io/dewfpga/errors/no-iostandard-property/
+blink.xdc:42: ERROR [no-iostandard-property]: led[15] has a PACKAGE_PIN but no IOSTANDARD in the XDC: every pin needs both, and nextpnr stops without one. Fix: add the line  set_property IOSTANDARD LVCMOS33 [get_ports {led[15]}] https://dewfpga.noseydewdrop.com/errors/no-iostandard-property/
 ```
 
 nextpnr alone, without the check, prints the lines below.
@@ -300,7 +300,7 @@ date: 2026-09-19
 The CLI supplies the inherited direction in a temporary compiler copy and prints a note; the build goes on and your saved source stays unchanged:
 
 ```
-design.sv:3: note [port-neither-input-nor-output]: wrote the port direction in:  output logic dp,   (in the copy the tools read, your file stays as you wrote it; the standard and Yosys need it; Vivado accepts both) https://nosey-dewdrop.github.io/dewfpga/errors/port-neither-input-nor-output/
+design.sv:3: note [port-neither-input-nor-output]: wrote the port direction in:  output logic dp,   (in the copy the tools read, your file stays as you wrote it; the standard and Yosys need it; Vivado accepts both) https://dewfpga.noseydewdrop.com/errors/port-neither-input-nor-output/
 ```
 
 Yosys alone, without the CLI, stops with the lines below.
@@ -342,7 +342,7 @@ The build went through, then `dewfpga flash` (or `make flash`) stops with these 
 ```
 unable to open ftdi device: -3 (device not found)
 JTAG init failed with: unable to open ftdi device
-ERROR [board-not-found]: board not found by openFPGALoader: it could not open the Basys3 USB interface. Fix: check power and the PROG data cable; if macOS lists the Digilent device, check whether this process can access USB. A failed open does not prove the board is unplugged. https://nosey-dewdrop.github.io/dewfpga/errors/board-not-found/
+ERROR [board-not-found]: board not found by openFPGALoader: it could not open the Basys3 USB interface. Fix: check power and the PROG data cable; if macOS lists the Digilent device, check whether this process can access USB. A failed open does not prove the board is unplugged. https://dewfpga.noseydewdrop.com/errors/board-not-found/
 ```
 
 ## Why does it happen?
@@ -381,7 +381,7 @@ date: 2026-09-27
 You typed `dewfpga nope` (a typo, or a make target such as `dewfpga synth`). The CLI prints the line and the help below it.
 
 ```
-ERROR [unknown-command]: unknown command: nope. Fix: one of the commands below. https://nosey-dewdrop.github.io/dewfpga/errors/unknown-command/
+ERROR [unknown-command]: unknown command: nope. Fix: one of the commands below. https://dewfpga.noseydewdrop.com/errors/unknown-command/
 dewfpga: Basys3 on macOS without Vivado.
   dewfpga install                 install the toolchain into ~/fpga (safe to re-run)
 ```
@@ -408,8 +408,8 @@ date: 2026-09-27
 You typed `dewfpga bit --x`, or `dewfpga install something`.
 
 ```
-ERROR [unknown-option]: unknown option: --x; dewfpga bit takes a module or a file name, nothing else. Fix: dewfpga bit [top]  (dewfpga --help lists the commands). https://nosey-dewdrop.github.io/dewfpga/errors/unknown-option/
-ERROR [unknown-option]: dewfpga install takes no arguments. Fix: dewfpga install  (FPGA_HOME=/elsewhere dewfpga install to relocate). https://nosey-dewdrop.github.io/dewfpga/errors/unknown-option/
+ERROR [unknown-option]: unknown option: --x; dewfpga bit takes a module or a file name, nothing else. Fix: dewfpga bit [top]  (dewfpga --help lists the commands). https://dewfpga.noseydewdrop.com/errors/unknown-option/
+ERROR [unknown-option]: dewfpga install takes no arguments. Fix: dewfpga install  (FPGA_HOME=/elsewhere dewfpga install to relocate). https://dewfpga.noseydewdrop.com/errors/unknown-option/
 ```
 
 ## Why does it happen?
@@ -434,7 +434,7 @@ date: 2026-09-27
 You ran `dewfpga bit` in a folder without a design (your home folder, or the folder above the lab).
 
 ```
-ERROR [no-source-file]: no .sv or .v file in /Users/you/lab4. Fix: cd into the folder with your design, or start one:  dewfpga new blink https://nosey-dewdrop.github.io/dewfpga/errors/no-source-file/
+ERROR [no-source-file]: no .sv or .v file in /Users/you/lab4. Fix: cd into the folder with your design, or start one:  dewfpga new blink https://dewfpga.noseydewdrop.com/errors/no-source-file/
 ```
 
 ## Why does it happen?
@@ -459,7 +459,7 @@ date: 2026-09-27
 You ran `dewfpga bit lab4/counter.sv` from the folder above.
 
 ```
-ERROR [run-inside-the-folder]: w/blink is a path, and dewfpga works on the .sv files in the current folder. Fix: run it inside the folder that holds the .sv files:  cd "w" && dewfpga bit blink https://nosey-dewdrop.github.io/dewfpga/errors/run-inside-the-folder/
+ERROR [run-inside-the-folder]: w/blink is a path, and dewfpga works on the .sv files in the current folder. Fix: run it inside the folder that holds the .sv files:  cd "w" && dewfpga bit blink https://dewfpga.noseydewdrop.com/errors/run-inside-the-folder/
 ```
 
 ## Why does it happen?
@@ -482,7 +482,7 @@ summary: A .sv, .v or .xdc file name with a space in it; yosys, iverilog and nex
 date: 2026-09-27
 
 ```
-ERROR [file-name-with-space]: 'my blink.sv': file names with spaces are not supported by the tools. Fix: rename it (e.g. my_blink.sv). https://nosey-dewdrop.github.io/dewfpga/errors/file-name-with-space/
+ERROR [file-name-with-space]: 'my blink.sv': file names with spaces are not supported by the tools. Fix: rename it (e.g. my_blink.sv). https://dewfpga.noseydewdrop.com/errors/file-name-with-space/
 ```
 
 ## Why does it happen?
@@ -505,7 +505,7 @@ date: 2026-09-27
 The line prints the two paths it checked: where the CLI is, and where the tools are.
 
 ```
-ERROR [path-with-space]: a path with a space (/Users/you/My Projects/dewfpga / /Users/you/fpga): the FPGA tools cannot handle that. Fix: move the folder to a path without spaces, or set FPGA_HOME to one. https://nosey-dewdrop.github.io/dewfpga/errors/path-with-space/
+ERROR [path-with-space]: a path with a space (/Users/you/My Projects/dewfpga / /Users/you/fpga): the FPGA tools cannot handle that. Fix: move the folder to a path without spaces, or set FPGA_HOME to one. https://dewfpga.noseydewdrop.com/errors/path-with-space/
 ```
 
 ## Why does it happen?
@@ -528,7 +528,7 @@ summary: The file starts with the three invisible bytes EF BB BF that Notepad an
 date: 2026-09-27
 
 ```
-blink.sv:1: ERROR [utf8-bom]: blink.sv starts with a byte-order mark (saved as 'UTF-8 with BOM'), and yosys stops at its first token. Fix: save it as plain UTF-8, or remove it:  LC_ALL=C sed -i '' $'1s/^\xEF\xBB\xBF//' blink.sv https://nosey-dewdrop.github.io/dewfpga/errors/utf8-bom/
+blink.sv:1: ERROR [utf8-bom]: blink.sv starts with a byte-order mark (saved as 'UTF-8 with BOM'), and yosys stops at its first token. Fix: save it as plain UTF-8, or remove it:  LC_ALL=C sed -i '' $'1s/^\xEF\xBB\xBF//' blink.sv https://dewfpga.noseydewdrop.com/errors/utf8-bom/
 ```
 
 ## Why does it happen?
@@ -551,7 +551,7 @@ summary: The folder dewfpga new was told to create is already there; it never ov
 date: 2026-09-27
 
 ```
-ERROR [folder-exists]: w already exists, and dewfpga new does not overwrite. Fix: pick another name, or cd w and work there. https://nosey-dewdrop.github.io/dewfpga/errors/folder-exists/
+ERROR [folder-exists]: w already exists, and dewfpga new does not overwrite. Fix: pick another name, or cd w and work there. https://dewfpga.noseydewdrop.com/errors/folder-exists/
 ```
 
 ## Why does it happen?
@@ -574,7 +574,7 @@ date: 2026-09-27
 `dewfpga sim` works without it; `dewfpga bit` stops here, before synthesis. The line names the ports without a board name and prints the full path of the template.
 
 ```
-ERROR [no-xdc-file]: no .xdc pin file in this folder, and these ports of adder have no board name: a b y. Ports named like the board's (clk sw led btnC btnU btnD btnL btnR seg dp an) need no .xdc. Fix: rename those ports, or copy /Users/you/.dewfpga/templates/Basys3_Master.xdc here and uncomment the pins you use. https://nosey-dewdrop.github.io/dewfpga/errors/no-xdc-file/
+ERROR [no-xdc-file]: no .xdc pin file in this folder, and these ports of adder have no board name: a b y. Ports named like the board's (clk sw led btnC btnU btnD btnL btnR seg dp an) need no .xdc. Fix: rename those ports, or copy /Users/you/.dewfpga/templates/Basys3_Master.xdc here and uncomment the pins you use. https://dewfpga.noseydewdrop.com/errors/no-xdc-file/
 ```
 
 ## Why does it happen?
@@ -596,7 +596,7 @@ summary: Several .xdc files in the folder and none named after the top module; t
 date: 2026-09-27
 
 ```
-ERROR [two-xdc-files]: 2 .xdc files here (a.xdc b.xdc) and none is named blink.xdc, so nothing says which one holds the pins. Fix: keep one, or name it blink.xdc. https://nosey-dewdrop.github.io/dewfpga/errors/two-xdc-files/
+ERROR [two-xdc-files]: 2 .xdc files here (a.xdc b.xdc) and none is named blink.xdc, so nothing says which one holds the pins. Fix: keep one, or name it blink.xdc. https://dewfpga.noseydewdrop.com/errors/two-xdc-files/
 ```
 
 ## Why does it happen?
@@ -617,7 +617,7 @@ summary: No module without ports instantiates the top module, so there is nothin
 date: 2026-09-27
 
 ```
-ERROR [no-testbench]: no testbench for blink in this folder: a testbench is a module without ports that instantiates blink and ends with $finish; blink_tb.sv is the usual name. Fix: write one next to the design; 'dewfpga new blink' gives an example (blink/blink_tb.sv). https://nosey-dewdrop.github.io/dewfpga/errors/no-testbench/
+ERROR [no-testbench]: no testbench for blink in this folder: a testbench is a module without ports that instantiates blink and ends with $finish; blink_tb.sv is the usual name. Fix: write one next to the design; 'dewfpga new blink' gives an example (blink/blink_tb.sv). https://dewfpga.noseydewdrop.com/errors/no-testbench/
 ```
 
 ## Why does it happen?
@@ -640,7 +640,7 @@ summary: The source scan ended without a top module and without a reason; naming
 date: 2026-09-27
 
 ```
-ERROR [no-top-module]: could not find a top module in blink.sv blink_tb.sv. Fix: name it:  dewfpga bit <module> https://nosey-dewdrop.github.io/dewfpga/errors/no-top-module/
+ERROR [no-top-module]: could not find a top module in blink.sv blink_tb.sv. Fix: name it:  dewfpga bit <module> https://dewfpga.noseydewdrop.com/errors/no-top-module/
 ```
 
 ## Why does it happen?
@@ -665,8 +665,8 @@ date: 2026-09-27
 ```
   ✗ nextpnr-xilinx   MISSING
   ✗ chipdb           MISSING
-ERROR [toolchain-not-installed]: something is missing (the ✗ rows above), so dewfpga bit and flash cannot run. Fix: dewfpga install  (safe to re-run; it only builds what is missing). https://nosey-dewdrop.github.io/dewfpga/errors/toolchain-not-installed/
-ERROR [toolchain-not-installed]: toolchain not installed: no nextpnr-xilinx or chipdb in /Users/you/fpga. Fix: dewfpga install   (status: dewfpga check). https://nosey-dewdrop.github.io/dewfpga/errors/toolchain-not-installed/
+ERROR [toolchain-not-installed]: something is missing (the ✗ rows above), so dewfpga bit and flash cannot run. Fix: dewfpga install  (safe to re-run; it only builds what is missing). https://dewfpga.noseydewdrop.com/errors/toolchain-not-installed/
+ERROR [toolchain-not-installed]: toolchain not installed: no nextpnr-xilinx or chipdb in /Users/you/fpga. Fix: dewfpga install   (status: dewfpga check). https://dewfpga.noseydewdrop.com/errors/toolchain-not-installed/
 ```
 
 ## Why does it happen?
@@ -692,7 +692,7 @@ date: 2026-09-27
 
 ```
   ✗ yosys-slang      /Users/you/fpga/yosys-slang/build/slang.so does not load in Yosys 0.69
-ERROR [yosys-slang-does-not-load]: /Users/you/fpga/yosys-slang/build/slang.so was built for another yosys (brew upgrade yosys leaves it behind), so the SystemVerilog yosys' own reader refuses would not build. Fix: dewfpga install  (it rebuilds the reader, about 4 min). https://nosey-dewdrop.github.io/dewfpga/errors/yosys-slang-does-not-load/
+ERROR [yosys-slang-does-not-load]: /Users/you/fpga/yosys-slang/build/slang.so was built for another yosys (brew upgrade yosys leaves it behind), so the SystemVerilog yosys' own reader refuses would not build. Fix: dewfpga install  (it rebuilds the reader, about 4 min). https://dewfpga.noseydewdrop.com/errors/yosys-slang-does-not-load/
 ```
 
 ## Why does it happen?
@@ -713,7 +713,7 @@ summary: FPGA_HOME points at your home folder or /; uninstall deletes what insta
 date: 2026-09-27
 
 ```
-ERROR [fpga-home-unsafe]: FPGA_HOME is /Users/you; refusing to delete that. Fix: remove the six entries by hand: nextpnr-xilinx yosys-slang prjxray chipdb venv install.log https://nosey-dewdrop.github.io/dewfpga/errors/fpga-home-unsafe/
+ERROR [fpga-home-unsafe]: FPGA_HOME is /Users/you; refusing to delete that. Fix: remove the six entries by hand: nextpnr-xilinx yosys-slang prjxray chipdb venv install.log https://dewfpga.noseydewdrop.com/errors/fpga-home-unsafe/
 ```
 
 ## Why does it happen?
@@ -736,7 +736,7 @@ summary: Not an error: uninstall found none of the six entries install.sh writes
 date: 2026-09-27
 
 ```
-note [no-install-found]: nothing to remove: no dewfpga install found in /Users/you/fpga (FPGA_HOME=/elsewhere dewfpga uninstall for one installed elsewhere). https://nosey-dewdrop.github.io/dewfpga/errors/no-install-found/
+note [no-install-found]: nothing to remove: no dewfpga install found in /Users/you/fpga (FPGA_HOME=/elsewhere dewfpga uninstall for one installed elsewhere). https://dewfpga.noseydewdrop.com/errors/no-install-found/
 ```
 
 ## Why does it happen?
@@ -761,8 +761,8 @@ date: 2026-10-15
 The course's ready seven-segment module comes as a Vivado netlist. Its constant decimal-point output is written as an explicit port, and its declaration names the net inside it. The build writes both lines in the form yosys reads, in the copy the tools read; your file stays as it is.
 
 ```
-SevSeg_4digit.sv:42: note [explicit-port]: wrote the port as a plain name:  a, b, c, d, e, f, g, dp,   (in the copy the tools read, your file stays as you wrote it; the standard and Yosys need it; Vivado accepts both) https://nosey-dewdrop.github.io/dewfpga/errors/explicit-port/
-SevSeg_4digit.sv:58: note [explicit-port]: declared the port and connected its net:  output dp; assign dp = \<const0> ;   (in the copy the tools read, your file stays as you wrote it; the standard and Yosys need it; Vivado accepts both) https://nosey-dewdrop.github.io/dewfpga/errors/explicit-port/
+SevSeg_4digit.sv:42: note [explicit-port]: wrote the port as a plain name:  a, b, c, d, e, f, g, dp,   (in the copy the tools read, your file stays as you wrote it; the standard and Yosys need it; Vivado accepts both) https://dewfpga.noseydewdrop.com/errors/explicit-port/
+SevSeg_4digit.sv:58: note [explicit-port]: declared the port and connected its net:  output dp; assign dp = \<const0> ;   (in the copy the tools read, your file stays as you wrote it; the standard and Yosys need it; Vivado accepts both) https://dewfpga.noseydewdrop.com/errors/explicit-port/
 ```
 
 ## Why does it happen?
@@ -783,7 +783,7 @@ date: 2026-10-14
 Every command that reads the sources stops before the tools run.
 
 ```
-lab1_top.sv:27: ERROR [module-without-endmodule]: module lab1_top (lab1_top.sv:21) has no endmodule: line 27 reads endmodulek. Fix: write endmodule on line 27. https://nosey-dewdrop.github.io/dewfpga/errors/module-without-endmodule/
+lab1_top.sv:27: ERROR [module-without-endmodule]: module lab1_top (lab1_top.sv:21) has no endmodule: line 27 reads endmodulek. Fix: write endmodule on line 27. https://dewfpga.noseydewdrop.com/errors/module-without-endmodule/
 ```
 
 ## Why does it happen?
@@ -804,7 +804,7 @@ date: 2026-09-27
 Both `dewfpga sim` and `dewfpga bit` stop before make; each names its own command in the fix.
 
 ```
-counter.sv:4: ERROR [two-tops]: 2 modules could be the top (nothing instantiates them): counter (counter.sv:4), top (counter.sv:8). Fix: name it:  dewfpga bit counter https://nosey-dewdrop.github.io/dewfpga/errors/two-tops/
+counter.sv:4: ERROR [two-tops]: 2 modules could be the top (nothing instantiates them): counter (counter.sv:4), top (counter.sv:8). Fix: name it:  dewfpga bit counter https://dewfpga.noseydewdrop.com/errors/two-tops/
 ```
 
 ## Why does it happen?
@@ -827,13 +827,13 @@ summary: The module named on the command line has no ports, so it is a testbench
 date: 2026-09-27
 
 ```
-blink_tb.sv:6: ERROR [top-is-a-testbench]: blink_tb is a testbench (it has no ports), not a design. Fix: name a design module instead:  dewfpga bit blink. https://nosey-dewdrop.github.io/dewfpga/errors/top-is-a-testbench/
+blink_tb.sv:6: ERROR [top-is-a-testbench]: blink_tb is a testbench (it has no ports), not a design. Fix: name a design module instead:  dewfpga bit blink. https://dewfpga.noseydewdrop.com/errors/top-is-a-testbench/
 ```
 
 `dewfpga run` on a testbench file says the same, with the design's file:
 
 ```
-decoder2to4_tb.sv:1: ERROR [top-is-a-testbench]: decoder2to4_tb.sv holds a testbench (decoder2to4_tb, a module without ports), and Run builds a design for the board: a testbench has no pins to put on it. Fix: run the design it tests:  dewfpga run decoder2to4.sv   (its simulation:  dewfpga sim decoder2to4_tb). https://nosey-dewdrop.github.io/dewfpga/errors/top-is-a-testbench/
+decoder2to4_tb.sv:1: ERROR [top-is-a-testbench]: decoder2to4_tb.sv holds a testbench (decoder2to4_tb, a module without ports), and Run builds a design for the board: a testbench has no pins to put on it. Fix: run the design it tests:  dewfpga run decoder2to4.sv   (its simulation:  dewfpga sim decoder2to4_tb). https://dewfpga.noseydewdrop.com/errors/top-is-a-testbench/
 ```
 
 ## Why does it happen?
@@ -862,7 +862,7 @@ summary: The name on the command line is neither a module nor a file of this fol
 date: 2026-09-27
 
 ```
-ERROR [no-such-module]: no module named nope in blink.sv blink_tb.sv; the modules here: blink. Fix: name one of them, or the file that holds it:  dewfpga bit blink https://nosey-dewdrop.github.io/dewfpga/errors/no-such-module/
+ERROR [no-such-module]: no module named nope in blink.sv blink_tb.sv; the modules here: blink. Fix: name one of them, or the file that holds it:  dewfpga bit blink https://dewfpga.noseydewdrop.com/errors/no-such-module/
 ```
 
 ## Why does it happen?
@@ -885,7 +885,7 @@ summary: Every module in the folder has no ports; there is nothing to build.
 date: 2026-09-27
 
 ```
-ERROR [no-design-module]: no design module in blink_tb.sv (only testbenches). Fix: a design is a module with ports; put it in a .sv file in this folder, or start one:  dewfpga new blink https://nosey-dewdrop.github.io/dewfpga/errors/no-design-module/
+ERROR [no-design-module]: no design module in blink_tb.sv (only testbenches). Fix: a design is a module with ports; put it in a .sv file in this folder, or start one:  dewfpga new blink https://dewfpga.noseydewdrop.com/errors/no-design-module/
 ```
 
 ## Why does it happen?
@@ -908,7 +908,7 @@ summary: Two files in the folder declare the same module; the tools would take t
 date: 2026-09-27
 
 ```
-design.sv:1: ERROR [module-defined-twice]: module top is defined twice: design.sv:1 and design_old.sv:2; the last one read would win silently. Fix: keep one, or move the backup out of this folder. https://nosey-dewdrop.github.io/dewfpga/errors/module-defined-twice/
+design.sv:1: ERROR [module-defined-twice]: module top is defined twice: design.sv:1 and design_old.sv:2; the last one read would win silently. Fix: keep one, or move the backup out of this folder. https://dewfpga.noseydewdrop.com/errors/module-defined-twice/
 ```
 
 ## Why does it happen?
@@ -929,7 +929,7 @@ summary: A $finish or $stop inside a module with ports; there is no hardware for
 date: 2026-09-27
 
 ```
-design.sv:6: ERROR [finish-in-design]: $finish in a design module (top): Vivado ignores it (UG901 Table 21: $finish Ignored) and yosys stops on it. Fix: remove it, move the check to the testbench, or wrap it in `ifndef SYNTHESIS ... `endif. https://nosey-dewdrop.github.io/dewfpga/errors/finish-in-design/
+design.sv:6: ERROR [finish-in-design]: $finish in a design module (top): Vivado ignores it (UG901 Table 21: $finish Ignored) and yosys stops on it. Fix: remove it, move the check to the testbench, or wrap it in `ifndef SYNTHESIS ... `endif. https://dewfpga.noseydewdrop.com/errors/finish-in-design/
 ```
 
 ## Why does it happen?
@@ -954,7 +954,7 @@ summary: `logic [3:0] sum = sw[3:0] + sw[7:4];` sets a power-up value from a sig
 date: 2026-09-27
 
 ```
-design.sv:2: ERROR [decl-init-reads-signal]: `sum = sw[3:0] + sw[7:4]` in a declaration is a start value, not a wire: it reads sw once, at time 0 (IEEE 1800-2017 6.8; yosys makes it the power-up value, so the board never follows sw). Fix: write  assign sum = sw[3:0] + sw[7:4];  and declare sum without the = part. https://nosey-dewdrop.github.io/dewfpga/errors/decl-init-reads-signal/
+design.sv:2: ERROR [decl-init-reads-signal]: `sum = sw[3:0] + sw[7:4]` in a declaration is a start value, not a wire: it reads sw once, at time 0 (IEEE 1800-2017 6.8; yosys makes it the power-up value, so the board never follows sw). Fix: write  assign sum = sw[3:0] + sw[7:4];  and declare sum without the = part. https://dewfpga.noseydewdrop.com/errors/decl-init-reads-signal/
 ```
 
 ## Why does it happen?
@@ -980,8 +980,8 @@ date: 2026-09-27
 Not an error: the build goes on using a temporary compiler copy. The CLI prints the normalized line without editing your saved source. A construct that cannot be normalized safely is still reported as an error.
 
 ```
-design.sv:5: note [unnamed-instance]: named the instance:  inv u_inv(sw[0], led[0]);   (in the copy the tools read, your file stays as you wrote it; the standard and Yosys need it; Vivado accepts both) https://nosey-dewdrop.github.io/dewfpga/errors/unnamed-instance/
-design.sv:5: ERROR [unnamed-instance]: `inv(` is an instance without a name: Vivado lets that pass; the standard and Yosys do not. Fix: write  inv u_inv( https://nosey-dewdrop.github.io/dewfpga/errors/unnamed-instance/
+design.sv:5: note [unnamed-instance]: named the instance:  inv u_inv(sw[0], led[0]);   (in the copy the tools read, your file stays as you wrote it; the standard and Yosys need it; Vivado accepts both) https://dewfpga.noseydewdrop.com/errors/unnamed-instance/
+design.sv:5: ERROR [unnamed-instance]: `inv(` is an instance without a name: Vivado lets that pass; the standard and Yosys do not. Fix: write  inv u_inv( https://dewfpga.noseydewdrop.com/errors/unnamed-instance/
 ```
 
 ## Why does it happen?
@@ -1004,7 +1004,7 @@ summary: A .v file whose header says it is a Vivado post-synthesis simulation ne
 date: 2026-09-27
 
 ```
-leftover_func_synth.v:2: ERROR [vivado-netlist-in-folder]: leftover_func_synth.v is a netlist Vivado wrote after synthesis, not source code (its header says so, and Yosys cannot read it); Vivado writes these under .sim/ and .runs/. Fix: delete it from this folder and keep your own .sv files. https://nosey-dewdrop.github.io/dewfpga/errors/vivado-netlist-in-folder/
+leftover_func_synth.v:2: ERROR [vivado-netlist-in-folder]: leftover_func_synth.v is a netlist Vivado wrote after synthesis, not source code (its header says so, and Yosys cannot read it); Vivado writes these under .sim/ and .runs/. Fix: delete it from this folder and keep your own .sv files. https://dewfpga.noseydewdrop.com/errors/vivado-netlist-in-folder/
 ```
 
 ## Why does it happen?
@@ -1027,9 +1027,9 @@ date: 2026-09-27
 One line per cause: a single port gets its own line, several ports with the same cause one line that names them all. The file:line is the commented-out XDC line (the first one), or the port's declaration when no XDC line names it. Examples:
 
 ```
-blink.xdc:42: ERROR [port-without-pin]: led[15] has no pin in the XDC: the line that names it starts with # (commented out), so it does not count. Fix: remove the # at the start of that line (the same name, the index the design uses: led[15]). https://nosey-dewdrop.github.io/dewfpga/errors/port-without-pin/
-blink.sv:10: ERROR [port-without-pin]: led[15] has no pin in the XDC: no line names it (the XDC has lines for led with other indices, none for led[15]). Fix: add a line for led[15] to the XDC (copy a led line, change the index and the pin), or make the port narrower. https://nosey-dewdrop.github.io/dewfpga/errors/port-without-pin/
-adder.sv:1: ERROR [port-without-pin]: 8 ports of adder have no pin in the XDC: no line names them (Digilent's Basys3_Master.xdc, the Basys3's pin file, names the board's ports clk, sw, led, btnC btnU btnL btnR btnD, seg, dp, an): a[0], a[1], b[0], b[1], cin, cout, s[0], s[1]. Fix: rename the ports in the module to names the XDC has, or change the names inside [get_ports ...] on their lines of the XDC (a line that starts with # is commented out and does not count). https://nosey-dewdrop.github.io/dewfpga/errors/port-without-pin/
+blink.xdc:42: ERROR [port-without-pin]: led[15] has no pin in the XDC: the line that names it starts with # (commented out), so it does not count. Fix: remove the # at the start of that line (the same name, the index the design uses: led[15]). https://dewfpga.noseydewdrop.com/errors/port-without-pin/
+blink.sv:10: ERROR [port-without-pin]: led[15] has no pin in the XDC: no line names it (the XDC has lines for led with other indices, none for led[15]). Fix: add a line for led[15] to the XDC (copy a led line, change the index and the pin), or make the port narrower. https://dewfpga.noseydewdrop.com/errors/port-without-pin/
+adder.sv:1: ERROR [port-without-pin]: 8 ports of adder have no pin in the XDC: no line names them (Digilent's Basys3_Master.xdc, the Basys3's pin file, names the board's ports clk, sw, led, btnC btnU btnL btnR btnD, seg, dp, an): a[0], a[1], b[0], b[1], cin, cout, s[0], s[1]. Fix: rename the ports in the module to names the XDC has, or change the names inside [get_ports ...] on their lines of the XDC (a line that starts with # is commented out and does not count). https://dewfpga.noseydewdrop.com/errors/port-without-pin/
 ```
 
 ## Why does it happen?
@@ -1056,8 +1056,8 @@ date: 2026-10-04
 Two texts: a pin the chip does not have, and a pin written in small letters (nextpnr reads `W5`, not `w5`):
 
 ```
-blink.xdc:5: ERROR [no-such-pin]: ZZ99 is not an I/O pin of the Basys3's chip (xc7a35tcpg236; a pin is a letter and a number, in capitals: W5, U16, V17), so clk would have no pin and nextpnr would stop here. Fix: write the pin clk is wired to on this line (the course's Basys3_Master.xdc puts clk on W5): copy its line from Basys3_Master.xdc, or take the pin from the board's schematic. https://nosey-dewdrop.github.io/dewfpga/errors/no-such-pin/
-blink.xdc:5: ERROR [no-such-pin]: w5 is written in small letters, and the chip's pin names are capitals (W5): nextpnr reads w5 as a pin the chip does not have, so clk would have no pin. Fix: write  PACKAGE_PIN W5  on this line. https://nosey-dewdrop.github.io/dewfpga/errors/no-such-pin/
+blink.xdc:5: ERROR [no-such-pin]: ZZ99 is not an I/O pin of the Basys3's chip (xc7a35tcpg236; a pin is a letter and a number, in capitals: W5, U16, V17), so clk would have no pin and nextpnr would stop here. Fix: write the pin clk is wired to on this line (the course's Basys3_Master.xdc puts clk on W5): copy its line from Basys3_Master.xdc, or take the pin from the board's schematic. https://dewfpga.noseydewdrop.com/errors/no-such-pin/
+blink.xdc:5: ERROR [no-such-pin]: w5 is written in small letters, and the chip's pin names are capitals (W5): nextpnr reads w5 as a pin the chip does not have, so clk would have no pin. Fix: write  PACKAGE_PIN W5  on this line. https://dewfpga.noseydewdrop.com/errors/no-such-pin/
 ```
 
 nextpnr alone stopped with this line, with no file and no line number, and the previous `blink.bit` stayed in the folder as if it were the result:
@@ -1090,7 +1090,7 @@ summary: Two ports of the design have the same PACKAGE_PIN in the XDC: a copied 
 date: 2026-10-04
 
 ```
-blink.xdc:27: ERROR [pin-used-twice]: pin U16 is given to 2 ports, clk (blink.xdc:5) and led[0] (blink.xdc:27): one pin takes one port, so nextpnr would stop here. Fix: give each port its own pin: copy their lines from the course's Basys3_Master.xdc (clk is on W5, led[0] is on U16). https://nosey-dewdrop.github.io/dewfpga/errors/pin-used-twice/
+blink.xdc:27: ERROR [pin-used-twice]: pin U16 is given to 2 ports, clk (blink.xdc:5) and led[0] (blink.xdc:27): one pin takes one port, so nextpnr would stop here. Fix: give each port its own pin: copy their lines from the course's Basys3_Master.xdc (clk is on W5, led[0] is on U16). https://dewfpga.noseydewdrop.com/errors/pin-used-twice/
 ```
 
 nextpnr alone prints a warning and then stops, naming a site instead of a line:
@@ -1123,7 +1123,7 @@ date: 2026-09-27
 A warning: the build goes on. If a port gets its pin only through that form, [port-without-pin](/dewfpga/errors/port-without-pin/) follows.
 
 ```
-blink.xdc:43: warning [xdc-get-ports-form]: `get_ports {led[*]}` is a wildcard: Vivado expands it, and this check does not read that form yet, so the ports it names count as unpinned here. Fix: write one line per port with its full name, as the course's Basys3_Master.xdc does:  set_property -dict { PACKAGE_PIN V17  IOSTANDARD LVCMOS33 } [get_ports {sw[0]}] https://nosey-dewdrop.github.io/dewfpga/errors/xdc-get-ports-form/
+blink.xdc:43: warning [xdc-get-ports-form]: `get_ports {led[*]}` is a wildcard: Vivado expands it, and this check does not read that form yet, so the ports it names count as unpinned here. Fix: write one line per port with its full name, as the course's Basys3_Master.xdc does:  set_property -dict { PACKAGE_PIN V17  IOSTANDARD LVCMOS33 } [get_ports {sw[0]}] https://dewfpga.noseydewdrop.com/errors/xdc-get-ports-form/
 ```
 
 ## Why does it happen?
@@ -1146,7 +1146,7 @@ date: 2026-09-27
 A warning: the build goes on, that line ignored.
 
 ```
-blink.xdc:43: warning [xdc-port-case]: the XDC names 'LED[3]' but the design's port is spelled led (same name, different case), so this line is an unused pin. Fix: make the two spellings the same. https://nosey-dewdrop.github.io/dewfpga/errors/xdc-port-case/
+blink.xdc:43: warning [xdc-port-case]: the XDC names 'LED[3]' but the design's port is spelled led (same name, different case), so this line is an unused pin. Fix: make the two spellings the same. https://dewfpga.noseydewdrop.com/errors/xdc-port-case/
 ```
 
 ## Why does it happen?
@@ -1173,7 +1173,7 @@ iverilog -g2012 -o top_sim design.sv tb.sv
 design.sv:4: error: Unable to bind wire/reg/memory `summ' in `tb.dut'
 design.sv:4: error: Unable to elaborate r-value: summ
 2 error(s) during elaboration.
-design.sv:4: ERROR [iverilog-refused]: iverilog cannot compile this code (its message is above). Fix: fix the first line it names; the errors after the first often follow from it. https://nosey-dewdrop.github.io/dewfpga/errors/iverilog-refused/
+design.sv:4: ERROR [iverilog-refused]: iverilog cannot compile this code (its message is above). Fix: fix the first line it names; the errors after the first often follow from it. https://dewfpga.noseydewdrop.com/errors/iverilog-refused/
 ```
 
 ## Why does it happen?
@@ -1203,7 +1203,7 @@ date: 2026-10-04
 iverilog -g2012 -o top_sim design.sv tb.sv
 design.sv:3: syntax error
 design.sv:3: Syntax in assignment statement l-value.
-design.sv:3: note [sim-from-build]: iverilog cannot compile this design (its lines are above), so the simulation runs on the design as the build reads it: read by yosys' own reader, written back as Verilog (top_sim.elab) and compiled with the testbench and yosys' models of the Xilinx cells. What differs: a # delay in the design is gone, an `ifdef SYNTHESIS branch is taken, and a signal the testbench reaches by its hierarchical name (dut.state) may be renamed or gone. https://nosey-dewdrop.github.io/dewfpga/errors/sim-from-build/
+design.sv:3: note [sim-from-build]: iverilog cannot compile this design (its lines are above), so the simulation runs on the design as the build reads it: read by yosys' own reader, written back as Verilog (top_sim.elab) and compiled with the testbench and yosys' models of the Xilinx cells. What differs: a # delay in the design is gone, an `ifdef SYNTHESIS branch is taken, and a signal the testbench reaches by its hierarchical name (dut.state) may be renamed or gone. https://dewfpga.noseydewdrop.com/errors/sim-from-build/
 iverilog -g2012 -l /opt/homebrew/share/yosys/xilinx/cells_sim.v -o top_sim top_sim.elab tb.sv
 PASS
 tb.sv:12: $finish called at 8 (1s)
@@ -1222,8 +1222,8 @@ iverilog -g2012 -o top_sim design.sv tb.sv
 design.sv:2: sorry: Reference ports not supported yet.
 design.sv:2: error: Function tb.dut.inc port x is not an input port.
 2 error(s) during elaboration.
-design.sv:2: ERROR [ref-argument]: function inc takes an argument by reference (ref logic [3:0] x): yosys does not read ref, and yosys-slang drops it, so the variable it is called with would never change on the board. Fix: pass the value in and return it (function automatic logic [3:0] inc(input logic [3:0] x); ... return x + 1;  and  v = inc(v);). https://nosey-dewdrop.github.io/dewfpga/errors/ref-argument/
-design.sv:2: ERROR [iverilog-refused]: iverilog cannot compile this code (its message is above), and the build refuses the design too (its lines are above). Fix: fix the first line it names; the errors after the first often follow from it. https://nosey-dewdrop.github.io/dewfpga/errors/iverilog-refused/
+design.sv:2: ERROR [ref-argument]: function inc takes an argument by reference (ref logic [3:0] x): yosys does not read ref, and yosys-slang drops it, so the variable it is called with would never change on the board. Fix: pass the value in and return it (function automatic logic [3:0] inc(input logic [3:0] x); ... return x + 1;  and  v = inc(v);). https://dewfpga.noseydewdrop.com/errors/ref-argument/
+design.sv:2: ERROR [iverilog-refused]: iverilog cannot compile this code (its message is above), and the build refuses the design too (its lines are above). Fix: fix the first line it names; the errors after the first often follow from it. https://dewfpga.noseydewdrop.com/errors/iverilog-refused/
 ```
 
 An error in the testbench is iverilog's verdict alone, as before: the second path is for the design.
@@ -1258,7 +1258,7 @@ date: 2026-10-06
 iverilog -g2012 -o top_sim top.sv top_tb.sv
 top.sv:3: syntax error
 top.sv:3: Syntax in assignment statement l-value.
-top_tb.sv:3: ERROR [sim-from-build-parameters]: iverilog cannot compile the design (its lines are above), and the testbench sets parameters of top with #(...): the simulation of the design as the build reads it keeps top's parameters at their defaults, as the bitstream does, so the testbench's values would not apply and its checks would test another design. Fix: rewrite the line iverilog names above so that iverilog compiles the design itself (the page lists what to write instead of each construct), or test top with its defaults (no #(...) in the testbench). https://nosey-dewdrop.github.io/dewfpga/errors/sim-from-build-parameters/
+top_tb.sv:3: ERROR [sim-from-build-parameters]: iverilog cannot compile the design (its lines are above), and the testbench sets parameters of top with #(...): the simulation of the design as the build reads it keeps top's parameters at their defaults, as the bitstream does, so the testbench's values would not apply and its checks would test another design. Fix: rewrite the line iverilog names above so that iverilog compiles the design itself (the page lists what to write instead of each construct), or test top with its defaults (no #(...) in the testbench). https://dewfpga.noseydewdrop.com/errors/sim-from-build-parameters/
 ```
 
 ## Why does it happen?
@@ -1284,7 +1284,7 @@ date: 2026-10-08
 
 ```
 iverilog -g2012 -o top_sim design.sv tb.sv
-note [sim-starts-as-board]: 3 registers without a start value start as the board does, not at x: a at 4'b0101 and b at 4'b1010 (their reset values), c at 0 (no reset). Vivado's simulator shows x there until the first reset; a start value in the declaration (logic [3:0] c = 0;) is honoured by every tool (UG901 v2022.2 Ch.4 p.79). https://nosey-dewdrop.github.io/dewfpga/errors/sim-starts-as-board/
+note [sim-starts-as-board]: 3 registers without a start value start as the board does, not at x: a at 4'b0101 and b at 4'b1010 (their reset values), c at 0 (no reset). Vivado's simulator shows x there until the first reset; a start value in the declaration (logic [3:0] c = 0;) is honoured by every tool (UG901 v2022.2 Ch.4 p.79). https://dewfpga.noseydewdrop.com/errors/sim-starts-as-board/
 PASS
 tb.sv:15: $finish called at 21 (1s)
 ```
@@ -1321,7 +1321,7 @@ A memory gets the same through an `initial` loop (`initial for (int i = 0; i < 4
 Only a memory with no value at all is started. A table that `$readmemh` fills in part (`$readmemh("rom.hex", rom, 0, 3)` on a 16-word `rom`, or a file shorter than the table) keeps `x` in the words it did not load, and the note says so after the started names:
 
 ```
-note [sim-starts-as-board]: 1 register without a start value starts as the board does, not at x: q at 0 (no reset). Vivado's simulator shows x there until the first reset; a start value in the declaration (logic [7:0] q = 0;) is honoured by every tool (UG901 v2022.2 Ch.4 p.79). rom: 12 of its 16 words were given no value and stay x; the build treats such a word as a free choice (the netlist and the board read some value there, not 0), so load every word, or fill the table first (initial begin for (int i = 0; i < 16; i++) rom[i] = 0; $readmemh(...); end). https://nosey-dewdrop.github.io/dewfpga/errors/sim-starts-as-board/
+note [sim-starts-as-board]: 1 register without a start value starts as the board does, not at x: q at 0 (no reset). Vivado's simulator shows x there until the first reset; a start value in the declaration (logic [7:0] q = 0;) is honoured by every tool (UG901 v2022.2 Ch.4 p.79). rom: 12 of its 16 words were given no value and stay x; the build treats such a word as a free choice (the netlist and the board read some value there, not 0), so load every word, or fill the table first (initial begin for (int i = 0; i < 16; i++) rom[i] = 0; $readmemh(...); end). https://dewfpga.noseydewdrop.com/errors/sim-starts-as-board/
 ```
 
 Measured on that design: yosys folds the 16-word table into one LUT with the 12 unloaded words as don't-care, and the netlist reads `CC` (the value of the loaded word 2) at `rom[10]`, not 0; the first version of #35 started those words at 0 and said the board does the same, which the netlist it built contradicted. Now `rom[10]` reads `x` in the simulation, as it did before #35 (nobody gave it a value), and the note names the gap and the fix. A design whose only memory is such a table and whose registers all have start values gets no note: the simulation is iverilog's alone.
@@ -1334,7 +1334,7 @@ summary: The testbench never called $finish, or needs longer than the timeout; t
 date: 2026-09-27
 
 ```
-ERROR [sim-timeout]: the simulation did not finish in 120 s: the testbench never reached $finish (a free-running clock never stops on its own). Fix: end the testbench with $finish; SIM_TIMEOUT=600 dewfpga sim waits longer. https://nosey-dewdrop.github.io/dewfpga/errors/sim-timeout/
+ERROR [sim-timeout]: the simulation did not finish in 120 s: the testbench never reached $finish (a free-running clock never stops on its own). Fix: end the testbench with $finish; SIM_TIMEOUT=600 dewfpga sim waits longer. https://dewfpga.noseydewdrop.com/errors/sim-timeout/
 ```
 
 ## Why does it happen?
@@ -1357,7 +1357,7 @@ summary: A testbench with a free-running clock and no $finish runs 1000 ns, as i
 date: 2026-11-04
 
 ```
-note [sim-run-time]: the simulation stopped at 1000 ns, where Vivado's Run Simulation stops: tb_counter has a clock that never stops and no $finish, or SIM_TIME says so. SIM_TIME=10us dewfpga sim runs it longer; $finish at the end of the testbench stops it when it is done. https://nosey-dewdrop.github.io/dewfpga/errors/sim-run-time/
+note [sim-run-time]: the simulation stopped at 1000 ns, where Vivado's Run Simulation stops: tb_counter has a clock that never stops and no $finish, or SIM_TIME says so. SIM_TIME=10us dewfpga sim runs it longer; $finish at the end of the testbench stops it when it is done. https://dewfpga.noseydewdrop.com/errors/sim-run-time/
 ```
 
 ## Why does it happen?
@@ -1382,7 +1382,7 @@ summary: The folder has more than one testbench and more than one design top; na
 date: 2026-11-04
 
 ```
-tb/lab2_tb.sv:3: ERROR [two-testbenches]: 6 testbenches here and nothing says which one to run: tb_mux2 (tb/lab2_tb.sv:3), tb_mux4 (tb/lab2_tb.sv:18), tb_mux8 (tb/lab2_tb.sv:33). Fix: name the one to run:  dewfpga sim tb_mux2 https://nosey-dewdrop.github.io/dewfpga/errors/two-testbenches/
+tb/lab2_tb.sv:3: ERROR [two-testbenches]: 6 testbenches here and nothing says which one to run: tb_mux2 (tb/lab2_tb.sv:3), tb_mux4 (tb/lab2_tb.sv:18), tb_mux8 (tb/lab2_tb.sv:33). Fix: name the one to run:  dewfpga sim tb_mux2 https://dewfpga.noseydewdrop.com/errors/two-testbenches/
 ```
 
 ## Why does it happen?
@@ -1407,7 +1407,7 @@ summary: The testbench does not instantiate any design module of the folder, so 
 date: 2026-11-04
 
 ```
-andgate_tb.sv:1: ERROR [testbench-without-design]: andgate_tb instantiates no design module of these files, so it has nothing to test: run as it is, it shows only its own signals (x where nothing drives them) and passes whatever the design does. Fix: instantiate andgate in it (andgate dut(.sw(sw), .led(led));). https://nosey-dewdrop.github.io/dewfpga/errors/testbench-without-design/
+andgate_tb.sv:1: ERROR [testbench-without-design]: andgate_tb instantiates no design module of these files, so it has nothing to test: run as it is, it shows only its own signals (x where nothing drives them) and passes whatever the design does. Fix: instantiate andgate in it (andgate dut(.sw(sw), .led(led));). https://dewfpga.noseydewdrop.com/errors/testbench-without-design/
 ```
 
 ## Why does it happen?
@@ -1426,7 +1426,7 @@ summary: SIM_TIME must be a number with an optional unit (ns, us, ms, s, ps).
 date: 2026-11-04
 
 ```
-ERROR [bad-sim-time]: SIM_TIME=ten is not a time. Fix: a number with a unit, as Vivado's run takes it:  SIM_TIME=10us dewfpga sim  (ns, us, ms; a bare number is ns). https://nosey-dewdrop.github.io/dewfpga/errors/bad-sim-time/
+ERROR [bad-sim-time]: SIM_TIME=ten is not a time. Fix: a number with a unit, as Vivado's run takes it:  SIM_TIME=10us dewfpga sim  (ns, us, ms; a bare number is ns). https://dewfpga.noseydewdrop.com/errors/bad-sim-time/
 ```
 
 ## Why does it happen?
@@ -1447,7 +1447,7 @@ summary: dewfpga wave was given a .vcd that is not there, or the simulation wrot
 date: 2026-11-04
 
 ```
-ERROR [no-waveform]: tb_mux8.vcd does not exist. Fix: run the simulation first:  dewfpga sim https://nosey-dewdrop.github.io/dewfpga/errors/no-waveform/
+ERROR [no-waveform]: tb_mux8.vcd does not exist. Fix: run the simulation first:  dewfpga sim https://dewfpga.noseydewdrop.com/errors/no-waveform/
 ```
 
 ## Why does it happen?
@@ -1470,7 +1470,7 @@ summary: The .vcd is too large for the browser page; record a shorter run or few
 date: 2026-11-04
 
 ```
-ERROR [waveform-too-large]: dump.vcd is 300 MB, more than a browser page holds (256 MB). Fix: record less (a shorter run, SIM_TIME=2us dewfpga sim) or fewer signals ($dumpvars(1, tb) records only the testbench's own), or open it in Surfer:  dewfpga sim --wave https://nosey-dewdrop.github.io/dewfpga/errors/waveform-too-large/
+ERROR [waveform-too-large]: dump.vcd is 300 MB, more than a browser page holds (256 MB). Fix: record less (a shorter run, SIM_TIME=2us dewfpga sim) or fewer signals ($dumpvars(1, tb) records only the testbench's own), or open it in Surfer:  dewfpga sim --wave https://dewfpga.noseydewdrop.com/errors/waveform-too-large/
 ```
 
 ## Why does it happen?
@@ -1508,7 +1508,7 @@ summary: dewfpga sim --wave opens the waveform in Surfer, and Surfer is not on t
 date: 2026-11-04
 
 ```
-ERROR [wave-viewer-missing]: Surfer is not installed, so the waveform cannot open in it. Fix: brew install surfer, or open it in the browser:  dewfpga sim tb_mux2 --wave=browser https://nosey-dewdrop.github.io/dewfpga/errors/wave-viewer-missing/
+ERROR [wave-viewer-missing]: Surfer is not installed, so the waveform cannot open in it. Fix: brew install surfer, or open it in the browser:  dewfpga sim tb_mux2 --wave=browser https://dewfpga.noseydewdrop.com/errors/wave-viewer-missing/
 ```
 
 ## Why does it happen?
@@ -1537,7 +1537,7 @@ summary: The file given as the waveform is not a VCD the viewers can read, or it
 date: 2026-11-04
 
 ```
-ERROR [waveform-unreadable]: wave.vcd has no $enddefinitions in its first 4 MB: not a VCD, or its declarations are too long. Fix: open a .vcd that a simulation wrote whole:  dewfpga sim --wave https://nosey-dewdrop.github.io/dewfpga/errors/waveform-unreadable/
+ERROR [waveform-unreadable]: wave.vcd has no $enddefinitions in its first 4 MB: not a VCD, or its declarations are too long. Fix: open a .vcd that a simulation wrote whole:  dewfpga sim --wave https://dewfpga.noseydewdrop.com/errors/waveform-unreadable/
 ```
 
 ## Why does it happen?
@@ -1562,7 +1562,7 @@ date: 2026-09-27
 ```
 FATAL: blink_tb.sv:35: stopped on purpose
        Time: 200000  Scope: blink_tb
-ERROR [sim-exit]: the simulator stopped with exit 1 (its message is above: a $fatal, or a testbench that ends without $finish). Fix: read the line above this one and fix what it names; make the testbench end with $finish. https://nosey-dewdrop.github.io/dewfpga/errors/sim-exit/
+ERROR [sim-exit]: the simulator stopped with exit 1 (its message is above: a $fatal, or a testbench that ends without $finish). Fix: read the line above this one and fix what it names; make the testbench end with $finish. https://dewfpga.noseydewdrop.com/errors/sim-exit/
 ```
 
 ## Why does it happen?
@@ -1589,7 +1589,7 @@ The file:line is the testbench's first `$error`.
 ```
 ERROR: blink_tb.sv:17: led[0] should follow sw[0]
 FAIL: 2 of 3 checks
-blink_tb.sv:17: ERROR [testbench-error]: the testbench reported 2 errors (its ERROR: lines above, from $error): the design does not do what the testbench expects. Fix: read the first ERROR: line, it names the check that failed; fix the design there, or the testbench if its expectation is wrong. https://nosey-dewdrop.github.io/dewfpga/errors/testbench-error/
+blink_tb.sv:17: ERROR [testbench-error]: the testbench reported 2 errors (its ERROR: lines above, from $error): the design does not do what the testbench expects. Fix: read the first ERROR: line, it names the check that failed; fix the design there, or the testbench if its expectation is wrong. https://dewfpga.noseydewdrop.com/errors/testbench-error/
 ```
 
 ## Why does it happen?
@@ -1612,7 +1612,7 @@ summary: A typedef of a two-dimensional packed array used to declare a parameter
 date: 2026-09-27
 
 ```
-design.sv:4: ERROR [packed-typedef-2d]: SEG is declared with the type tab_t, a packed array with two dimensions (design.sv:3): yosys keeps a value of such a typedef as one flat vector, so SEG[i] picks one bit instead of one row, and the table would be built wrong. Fix: write the dimensions on the declaration itself:  logic [3:0][6:0] SEG;  a parameter yosys refuses in that form, so keep it flat and take a row with +:  (localparam logic [N*W-1:0] SEG = {...}; SEG[i*W +: W]). https://nosey-dewdrop.github.io/dewfpga/errors/packed-typedef-2d/
+design.sv:4: ERROR [packed-typedef-2d]: SEG is declared with the type tab_t, a packed array with two dimensions (design.sv:3): yosys keeps a value of such a typedef as one flat vector, so SEG[i] picks one bit instead of one row, and the table would be built wrong. Fix: write the dimensions on the declaration itself:  logic [3:0][6:0] SEG;  a parameter yosys refuses in that form, so keep it flat and take a row with +:  (localparam logic [N*W-1:0] SEG = {...}; SEG[i*W +: W]). https://dewfpga.noseydewdrop.com/errors/packed-typedef-2d/
 ```
 
 ## Why does it happen?
@@ -1638,7 +1638,7 @@ date: 2026-09-27
 `dewfpga sim` stops before it too, iverilog saying `sorry: Reference ports not supported yet.`
 
 ```
-design.sv:2: ERROR [ref-argument]: function inc takes an argument by reference (ref logic [3:0] x): yosys does not read ref, and yosys-slang drops it, so the variable it is called with would never change on the board. Fix: pass the value in and return it (function automatic logic [3:0] inc(input logic [3:0] x); ... return x + 1;  and  v = inc(v);). https://nosey-dewdrop.github.io/dewfpga/errors/ref-argument/
+design.sv:2: ERROR [ref-argument]: function inc takes an argument by reference (ref logic [3:0] x): yosys does not read ref, and yosys-slang drops it, so the variable it is called with would never change on the board. Fix: pass the value in and return it (function automatic logic [3:0] inc(input logic [3:0] x); ... return x + 1;  and  v = inc(v);). https://dewfpga.noseydewdrop.com/errors/ref-argument/
 ```
 
 ## Why does it happen?
@@ -1663,7 +1663,7 @@ summary: The package lives in a file the tools are not given: a .svh or .vh that
 date: 2026-09-27
 
 ```
-design.sv:2: ERROR [package-file-not-given]: cfg_pkg::MAGIC names the package cfg_pkg, which is declared in pkg.svh, and the tools are not given that file (they read what dewfpga collected, every .sv and .v of the folder or of the project: design.sv; a .svh or .vh reaches them only through an `include, a file outside the folder or the project not at all): iverilog stops at a syntax error there; yosys would drop the import and build every name of cfg_pkg as an undriven 1-bit wire: x on the board. Fix: add   `include "pkg.svh"   as the first line of design.sv; or move the package into design.sv, above the module. https://nosey-dewdrop.github.io/dewfpga/errors/package-file-not-given/
+design.sv:2: ERROR [package-file-not-given]: cfg_pkg::MAGIC names the package cfg_pkg, which is declared in pkg.svh, and the tools are not given that file (they read what dewfpga collected, every .sv and .v of the folder or of the project: design.sv; a .svh or .vh reaches them only through an `include, a file outside the folder or the project not at all): iverilog stops at a syntax error there; yosys would drop the import and build every name of cfg_pkg as an undriven 1-bit wire: x on the board. Fix: add   `include "pkg.svh"   as the first line of design.sv; or move the package into design.sv, above the module. https://dewfpga.noseydewdrop.com/errors/package-file-not-given/
 ```
 
 ## Why does it happen?
@@ -1686,7 +1686,7 @@ summary: The testbench `includes a file the simulation reads with the design alr
 date: 2026-10-07
 
 ```
-tb.sv:1: ERROR [included-twice]: tb.sv `includes pkg.sv, and the simulator reads pkg.sv with the design already (dewfpga hands every .sv and .v of the folder to the simulator, a package file first: pkg.sv design.sv): read a second time, package cfg_pkg is declared twice and iverilog stops at its first line ('syntax error', 'I give up'). Fix: delete the `include "pkg.sv" line from tb.sv; cfg_pkg reaches the testbench through the design, which iverilog reads first. https://nosey-dewdrop.github.io/dewfpga/errors/included-twice/
+tb.sv:1: ERROR [included-twice]: tb.sv `includes pkg.sv, and the simulator reads pkg.sv with the design already (dewfpga hands every .sv and .v of the folder to the simulator, a package file first: pkg.sv design.sv): read a second time, package cfg_pkg is declared twice and iverilog stops at its first line ('syntax error', 'I give up'). Fix: delete the `include "pkg.sv" line from tb.sv; cfg_pkg reaches the testbench through the design, which iverilog reads first. https://dewfpga.noseydewdrop.com/errors/included-twice/
 ```
 
 ## Why does it happen?
@@ -1705,7 +1705,7 @@ summary: An import or pkg::NAME names a package no file in the folder declares.
 date: 2026-09-27
 
 ```
-design.sv:2: ERROR [package-not-found]: `import cfg_pkg::*` names the package cfg_pkg, and no file in this folder declares it (package cfg_pkg; ... endpackage). Fix: check the spelling, or add the file that declares it and `include it as the first line of design.sv. https://nosey-dewdrop.github.io/dewfpga/errors/package-not-found/
+design.sv:2: ERROR [package-not-found]: `import cfg_pkg::*` names the package cfg_pkg, and no file in this folder declares it (package cfg_pkg; ... endpackage). Fix: check the spelling, or add the file that declares it and `include it as the first line of design.sv. https://dewfpga.noseydewdrop.com/errors/package-not-found/
 ```
 
 ## Why does it happen?
@@ -1728,7 +1728,7 @@ summary: $isunknown in synthesizable code; a chip has no x, and yosys folds the 
 date: 2026-09-27
 
 ```
-design.sv:2: ERROR [isunknown-in-design]: $isunknown in a design: on the board a signal is never x, so it is 0 there (and dewfpga sim shows 0); yosys folds it to the constant 1 instead, so the bitstream would not do what the simulation showed. Fix: remove it from the design; $isunknown belongs in the testbench. https://nosey-dewdrop.github.io/dewfpga/errors/isunknown-in-design/
+design.sv:2: ERROR [isunknown-in-design]: $isunknown in a design: on the board a signal is never x, so it is 0 there (and dewfpga sim shows 0); yosys folds it to the constant 1 instead, so the bitstream would not do what the simulation showed. Fix: remove it from the design; $isunknown belongs in the testbench. https://dewfpga.noseydewdrop.com/errors/isunknown-in-design/
 ```
 
 ## Why does it happen?
@@ -1753,7 +1753,7 @@ date: 2026-09-27
 A warning: the build goes on, with a latch (an LDCE cell) as Vivado would build. When the block's first branch point is a case, the message says "a case without default" and "no item assigns it", and the fix names "a default: item".
 
 ```
-design.sv:3: warning [latch]: latch inferred for q (an if without else in always_comb): q keeps its value when no branch assigns it; Vivado builds the latch too, with the same warning (UG901 Ch.5 Latches). Fix: if you meant a register, write always_ff with a clock; if a latch, always_latch; if neither, give q a value on every path (an else branch, or a default at the top of the block). https://nosey-dewdrop.github.io/dewfpga/errors/latch/
+design.sv:3: warning [latch]: latch inferred for q (an if without else in always_comb): q keeps its value when no branch assigns it; Vivado builds the latch too, with the same warning (UG901 Ch.5 Latches). Fix: if you meant a register, write always_ff with a clock; if a latch, always_latch; if neither, give q a value on every path (an else branch, or a default at the top of the block). https://dewfpga.noseydewdrop.com/errors/latch/
 ```
 
 ## Why does it happen?
@@ -1777,7 +1777,7 @@ summary: A latch the reader turned into a combinational loop instead of a latch 
 date: 2026-09-27
 
 ```
-design.sv:3: ERROR [latch-loop]: latch inferred for q (an if without else in always_comb), and yosys built it as a LUT feedback loop, not a latch, so the board would not do what the simulation showed; Vivado builds an LDCE latch here, with a warning (UG901 Ch.5 Latches). Fix: give q a value on every path (an else branch, or a default at the top of the block); if you meant a latch, write always_latch instead of always_comb (both readers build that as a latch). https://nosey-dewdrop.github.io/dewfpga/errors/latch-loop/
+design.sv:3: ERROR [latch-loop]: latch inferred for q (an if without else in always_comb), and yosys built it as a LUT feedback loop, not a latch, so the board would not do what the simulation showed; Vivado builds an LDCE latch here, with a warning (UG901 Ch.5 Latches). Fix: give q a value on every path (an else branch, or a default at the top of the block); if you meant a latch, write always_latch instead of always_comb (both readers build that as a latch). https://dewfpga.noseydewdrop.com/errors/latch-loop/
 ```
 
 ## Why does it happen?
@@ -1802,7 +1802,7 @@ date: 2026-10-07
 `dewfpga sim` or `dewfpga bit` on a design whose `unique casez` has two items that overlap:
 
 ```
-design.sv:5: ERROR [unique-case-overlap]: the items 4'b10?? (design.sv:4) and 4'b??11 (design.sv:5) of this unique casez both match 4'b1011, and unique promises that only one item can match: the simulation takes the first item (iverilog ignores unique), and the hardware, built as parallel logic the way Vivado builds a unique case (UG901 Ch.10, parallel_case), ORs the two items' values, so the board would not do what the simulation showed. Fix: make the items disjoint (4'b10?? and 4'b0?11), write priority casez when the first match should win, or drop unique. https://nosey-dewdrop.github.io/dewfpga/errors/unique-case-overlap/
+design.sv:5: ERROR [unique-case-overlap]: the items 4'b10?? (design.sv:4) and 4'b??11 (design.sv:5) of this unique casez both match 4'b1011, and unique promises that only one item can match: the simulation takes the first item (iverilog ignores unique), and the hardware, built as parallel logic the way Vivado builds a unique case (UG901 Ch.10, parallel_case), ORs the two items' values, so the board would not do what the simulation showed. Fix: make the items disjoint (4'b10?? and 4'b0?11), write priority casez when the first match should win, or drop unique. https://dewfpga.noseydewdrop.com/errors/unique-case-overlap/
 ```
 
 The design that printed it:
@@ -1852,7 +1852,7 @@ date: 2026-10-07
 A warning: the build goes on, with the latch (an LDCE cell) as Vivado would build it. `dewfpga bit` on a design whose `always_latch` gate and data both depend on `sw`:
 
 ```
-design.sv:4: warning [latch-hazard]: always_latch builds a latch for led (an LDCE cell, as Vivado builds it, UG901 Ch.5 Latches), and a latch has no clock: when its gate (s < sw) closes in the same instant its data changes, the board keeps the old value or takes the new one depending on which wire is faster, where the simulation always keeps the old one; dewfpga sim cannot show that race. Fix: if a register was meant, write always_ff @(posedge clk) with the gate as its enable:  if (s < sw) led <= ...;  keep always_latch only when the gate is held steady while the data changes. https://nosey-dewdrop.github.io/dewfpga/errors/latch-hazard/
+design.sv:4: warning [latch-hazard]: always_latch builds a latch for led (an LDCE cell, as Vivado builds it, UG901 Ch.5 Latches), and a latch has no clock: when its gate (s < sw) closes in the same instant its data changes, the board keeps the old value or takes the new one depending on which wire is faster, where the simulation always keeps the old one; dewfpga sim cannot show that race. Fix: if a register was meant, write always_ff @(posedge clk) with the gate as its enable:  if (s < sw) led <= ...;  keep always_latch only when the gate is held steady while the data changes. https://dewfpga.noseydewdrop.com/errors/latch-hazard/
 ```
 
 The design that printed it, seed 7 of test/fuzz cut down to six lines:
@@ -1898,7 +1898,7 @@ design.sv:7:        : Padding 4 high bits of the port.
 design.sv:7: warning: Port 2 (sub_out) of module sub expects 8 bit(s), given 4.
 design.sv:7:        : Padding 4 high bits of the port.
 ERROR: Width mismatch between wire (4 bits) and port (8 bits) for implicit port connection `sub_out' of cell top.u ($paramod\sub\N=s32'00000000000000000000000000001000).
-design.sv:7: ERROR [implicit-port-width]: the .* connection of u (module sub) joins the port sub_out, 8 bits wide with N = 8, to the signal sub_out declared 4 bits wide: an implicit connection (.* or .sub_out) takes the port and the signal exactly as declared, with no padding or cutting (IEEE 1800-2017 23.3.2.3), so neither reader builds it, where dewfpga sim (iverilog) widened the signal to the port, so the port's 4 high bits reach nothing (its line: Padding 4 high bits of the port) and ran. Fix: declare sub_out with the port's width (logic [7:0] sub_out;), or connect it by name, .sub_out(sub_out), which pads or cuts to the port's width as the simulation did. https://nosey-dewdrop.github.io/dewfpga/errors/implicit-port-width/
+design.sv:7: ERROR [implicit-port-width]: the .* connection of u (module sub) joins the port sub_out, 8 bits wide with N = 8, to the signal sub_out declared 4 bits wide: an implicit connection (.* or .sub_out) takes the port and the signal exactly as declared, with no padding or cutting (IEEE 1800-2017 23.3.2.3), so neither reader builds it, where dewfpga sim (iverilog) widened the signal to the port, so the port's 4 high bits reach nothing (its line: Padding 4 high bits of the port) and ran. Fix: declare sub_out with the port's width (logic [7:0] sub_out;), or connect it by name, .sub_out(sub_out), which pads or cuts to the port's width as the simulation did. https://dewfpga.noseydewdrop.com/errors/implicit-port-width/
 ```
 
 The design that printed it (test/sv/102_dotstar_param_width): a submodule whose ports are `N` bits wide, instantiated with `N = 8` and connected with `.*` to signals declared 4 bits wide.
@@ -1951,9 +1951,9 @@ date: 2026-09-27
 Two shapes, two texts. The second comes from yosys' own line above it. When the first if tests the reset at the level its edge leaves (posedge rst with if (!rst)), the code is [async-reset-polarity](/dewfpga/errors/async-reset-polarity/) instead.
 
 ```
-design.sv:3: ERROR [async-reset-nonconst]: this always_ff has an asynchronous reset (posedge clk or posedge btnC), so on btnC's edge every signal it writes must get a constant; here q is loaded from sw. yosys emulates that with FFs and a mux, so the board would not do what the simulation showed. Fix: reset to a constant, and load sw with the clock, behind an input of your own (load):  if (btnC) q <= 0; else if (load) q <= sw; else q <= q + 1; https://nosey-dewdrop.github.io/dewfpga/errors/async-reset-nonconst/
+design.sv:3: ERROR [async-reset-nonconst]: this always_ff has an asynchronous reset (posedge clk or posedge btnC), so on btnC's edge every signal it writes must get a constant; here q is loaded from sw. yosys emulates that with FFs and a mux, so the board would not do what the simulation showed. Fix: reset to a constant, and load sw with the clock, behind an input of your own (load):  if (btnC) q <= 0; else if (load) q <= sw; else q <= q + 1; https://dewfpga.noseydewdrop.com/errors/async-reset-nonconst/
 ERROR: Async reset \btnC yields non-constant value 4'mmmm for signal \d.
-design.sv:3: ERROR [async-reset-nonconst]: this always_ff has an asynchronous reset (posedge btnC), so on btnC's edge every signal it writes must get a constant, and d does not: it is written after the if (btnC) ... else ..., or from a signal, so on the reset edge it would load a value no flip-flop on the chip can load. Fix: make the reset if the whole block, with a constant for every signal in its first branch:  if (btnC) begin q <= 0; d <= 0; end else begin q <= ...; d <= ...; end https://nosey-dewdrop.github.io/dewfpga/errors/async-reset-nonconst/
+design.sv:3: ERROR [async-reset-nonconst]: this always_ff has an asynchronous reset (posedge btnC), so on btnC's edge every signal it writes must get a constant, and d does not: it is written after the if (btnC) ... else ..., or from a signal, so on the reset edge it would load a value no flip-flop on the chip can load. Fix: make the reset if the whole block, with a constant for every signal in its first branch:  if (btnC) begin q <= 0; d <= 0; end else begin q <= ...; d <= ...; end https://dewfpga.noseydewdrop.com/errors/async-reset-nonconst/
 ```
 
 ## Why does it happen?
@@ -1979,7 +1979,7 @@ date: 2026-09-27
 Under the CLI's line, yosys-slang's own: it refuses the same block.
 
 ```
-design.sv:3: ERROR [async-reset-polarity]: this always_ff is sensitive to posedge btnC, but its first if tests !btnC, so the reset branch runs while btnC is low and on btnC's rising edge the block takes the else branch, which loads q from sw: no flip-flop on the chip loads a signal on its reset edge (yosys emulates it with FFs and a mux, so the board would not do what the simulation showed). Fix: test btnC at the level its edge leaves it:  if (btnC) q <= 0; else ...;  or keep if (!btnC) and write negedge btnC in the sensitivity list. https://nosey-dewdrop.github.io/dewfpga/errors/async-reset-polarity/
+design.sv:3: ERROR [async-reset-polarity]: this always_ff is sensitive to posedge btnC, but its first if tests !btnC, so the reset branch runs while btnC is low and on btnC's rising edge the block takes the else branch, which loads q from sw: no flip-flop on the chip loads a signal on its reset edge (yosys emulates it with FFs and a mux, so the board would not do what the simulation showed). Fix: test btnC at the level its edge leaves it:  if (btnC) q <= 0; else ...;  or keep if (!btnC) and write negedge btnC in the sensitivity list. https://dewfpga.noseydewdrop.com/errors/async-reset-polarity/
 yosys-slang: design.sv:4:9: error: polarity of condition doesn't match edge sensitivity
         if (!btnC) q <= 4'd0;
             ^~~~~
@@ -2010,7 +2010,7 @@ yosys' own line comes first; the CLI reads which block it was and names the caus
 
 ```
 ERROR: Multiple edge sensitive events found for this signal!
-design.sv:3: ERROR [async-reset-not-alone]: this always block is sensitive to two edges (@(posedge clk, posedge btnC)), so one of them is an asynchronous reset, but its first if does not test that reset alone (a reset ORed with a synchronous clear: if (rst || clear)), so neither reader can tell the reset from the clock. Fix: test the reset alone first and put the synchronous clear in the else:  if (btnC) q <= 0; else if (clear) q <= 0; else q <= q + 1; https://nosey-dewdrop.github.io/dewfpga/errors/async-reset-not-alone/
+design.sv:3: ERROR [async-reset-not-alone]: this always block is sensitive to two edges (@(posedge clk, posedge btnC)), so one of them is an asynchronous reset, but its first if does not test that reset alone (a reset ORed with a synchronous clear: if (rst || clear)), so neither reader can tell the reset from the clock. Fix: test the reset alone first and put the synchronous clear in the else:  if (btnC) q <= 0; else if (clear) q <= 0; else q <= q + 1; https://dewfpga.noseydewdrop.com/errors/async-reset-not-alone/
 ```
 
 ## Why does it happen?
@@ -2034,7 +2034,7 @@ date: 2026-09-27
 
 ```
 ERROR: Multiple edge sensitive events found for this signal!
-design.sv:3: ERROR [dual-edge]: this always block is sensitive to both edges of clk (@(posedge clk or negedge clk)), so cnt would change on every edge: no flip-flop on the chip does that, and neither reader builds it. Fix: clock the block on one edge (always_ff @(posedge clk)); for twice the rate use a faster clock (the Basys3's is 100 MHz) or count on both phases with two registers. https://nosey-dewdrop.github.io/dewfpga/errors/dual-edge/
+design.sv:3: ERROR [dual-edge]: this always block is sensitive to both edges of clk (@(posedge clk or negedge clk)), so cnt would change on every edge: no flip-flop on the chip does that, and neither reader builds it. Fix: clock the block on one edge (always_ff @(posedge clk)); for twice the rate use a faster clock (the Basys3's is 100 MHz) or count on both phases with two registers. https://dewfpga.noseydewdrop.com/errors/dual-edge/
 ```
 
 ## Why does it happen?
@@ -2056,7 +2056,7 @@ date: 2026-09-27
 
 ```
 ERROR: Failed to get a constant init value for \num: \sw
-design.sv:3: ERROR [initial-from-signal]: `num = sw` here is a start value, not a wire: it reads sw once, at time 0 (IEEE 1800-2017 6.8), and the chip has no power-up value that follows a signal, so yosys stops. Fix: for a wire write  assign num = sw;  for a register give num a constant start value (logic [15:0] num = '0;) and load sw with the clock (if (btnC) num <= sw;). https://nosey-dewdrop.github.io/dewfpga/errors/initial-from-signal/
+design.sv:3: ERROR [initial-from-signal]: `num = sw` here is a start value, not a wire: it reads sw once, at time 0 (IEEE 1800-2017 6.8), and the chip has no power-up value that follows a signal, so yosys stops. Fix: for a wire write  assign num = sw;  for a register give num a constant start value (logic [15:0] num = '0;) and load sw with the clock (if (btnC) num <= sw;). https://dewfpga.noseydewdrop.com/errors/initial-from-signal/
 ```
 
 ## Why does it happen?
@@ -2082,7 +2082,7 @@ yosys' own warnings name only cells; the CLI reads the cells' source lines from 
 Warning: multiple conflicting drivers for top.\cnt [3]:
     port Q[3] of cell $driver$cnt_1 ($dff)
     port Q[3] of cell $driver$cnt ($dff)
-design.sv:3 and design.sv:4: ERROR [two-always-drivers]: cnt is written from two always blocks (design.sv:3 and design.sv:4): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive cnt from one always block (merge the two, or give each block its own signal). https://nosey-dewdrop.github.io/dewfpga/errors/two-always-drivers/
+design.sv:3 and design.sv:4: ERROR [two-always-drivers]: cnt is written from two always blocks (design.sv:3 and design.sv:4): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive cnt from one always block (merge the two, or give each block its own signal). https://dewfpga.noseydewdrop.com/errors/two-always-drivers/
 ```
 
 ## Why does it happen?
@@ -2105,7 +2105,7 @@ summary: A signal assigned both in an always block and with assign; two drivers 
 date: 2026-09-27
 
 ```
-design.sv:4 and design.sv:6: ERROR [always-and-assign]: q is written by an always block (design.sv:4) and by a continuous assign (design.sv:6): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive q from one of them. https://nosey-dewdrop.github.io/dewfpga/errors/always-and-assign/
+design.sv:4 and design.sv:6: ERROR [always-and-assign]: q is written by an always block (design.sv:4) and by a continuous assign (design.sv:6): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive q from one of them. https://dewfpga.noseydewdrop.com/errors/always-and-assign/
 ```
 
 ## Why does it happen?
@@ -2128,7 +2128,7 @@ summary: A signal with two assign lines; two drivers on one wire.
 date: 2026-09-27
 
 ```
-design.sv:2 and design.sv:3: ERROR [two-assign-drivers]: led is written by two continuous assigns (design.sv:2 and design.sv:3): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive led from one assign (select with a mux:  assign led = sel ? b : a;). https://nosey-dewdrop.github.io/dewfpga/errors/two-assign-drivers/
+design.sv:2 and design.sv:3: ERROR [two-assign-drivers]: led is written by two continuous assigns (design.sv:2 and design.sv:3): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive led from one assign (select with a mux:  assign led = sel ? b : a;). https://dewfpga.noseydewdrop.com/errors/two-assign-drivers/
 ```
 
 ## Why does it happen?
@@ -2151,7 +2151,7 @@ summary: A signal written from more than one place that the checker could not so
 date: 2026-09-27
 
 ```
-design.sv:3 and design.sv:7: ERROR [multiple-drivers]: q is written from more than one place (design.sv:3 and design.sv:7): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive q from one always block or one assign; give each other writer its own signal. https://nosey-dewdrop.github.io/dewfpga/errors/multiple-drivers/
+design.sv:3 and design.sv:7: ERROR [multiple-drivers]: q is written from more than one place (design.sv:3 and design.sv:7): yosys resolved the conflict to a constant, so the board would not do what the simulation showed. Fix: drive q from one always block or one assign; give each other writer its own signal. https://dewfpga.noseydewdrop.com/errors/multiple-drivers/
 ```
 
 ## Why does it happen?
@@ -2170,7 +2170,7 @@ summary: A name used but never declared; yosys' reader makes an implicit 1-bit w
 date: 2026-09-27
 
 ```
-design.sv:4: ERROR [undeclared-name]: summ is not declared anywhere and nothing drives it: yosys made it a 1-bit wire stuck at x and built the design without it (dewfpga sim refuses this code). Fix: declare it, or check the spelling (a typo of a declared name). https://nosey-dewdrop.github.io/dewfpga/errors/undeclared-name/
+design.sv:4: ERROR [undeclared-name]: summ is not declared anywhere and nothing drives it: yosys made it a 1-bit wire stuck at x and built the design without it (dewfpga sim refuses this code). Fix: declare it, or check the spelling (a typo of a declared name). https://dewfpga.noseydewdrop.com/errors/undeclared-name/
 yosys-slang: design.sv:4:21: error: use of undeclared identifier 'summ'; did you mean 'sum'?
 ```
 
@@ -2181,7 +2181,7 @@ Verilog's implicit nets: an undeclared name on a port connection or the right of
 A second cause: the name is a typedef at file scope (outside any module or package) in a file the readers have not read when they reach the use. Both readers read every `.sv` and `.v` of the folder as one compilation unit, the files that hold no module (a package, an interface, typedefs alone in their file) first, then the files that hold a module, as Vivado reads the files of one library (UG901 Ch.10, Compilation Units). A `.svh` or `.vh` reaches them only through an `` `include ``. The message then names the file that declares the typedef and whether it is read too late or not at all:
 
 ```
-iface.sv:2: ERROR [undeclared-name]: nib_t is a typedef declared in types.svh at file scope (outside any module or package), and no file `includes types.svh, so the readers never see it (a .svh or .vh reaches them only through an `include); Vivado reads the files of one library as one compilation unit, in the order they are added (UG901 Ch.10 Compilation Units), and so do both readers here. Fix: add   `include "types.svh"   as the first line of iface.sv; or put the typedef in a package (package types_pkg; typedef ...; endpackage) and write  import types_pkg::*;  where it is used. https://nosey-dewdrop.github.io/dewfpga/errors/undeclared-name/
+iface.sv:2: ERROR [undeclared-name]: nib_t is a typedef declared in types.svh at file scope (outside any module or package), and no file `includes types.svh, so the readers never see it (a .svh or .vh reaches them only through an `include); Vivado reads the files of one library as one compilation unit, in the order they are added (UG901 Ch.10 Compilation Units), and so do both readers here. Fix: add   `include "types.svh"   as the first line of iface.sv; or put the typedef in a package (package types_pkg; typedef ...; endpackage) and write  import types_pkg::*;  where it is used. https://dewfpga.noseydewdrop.com/errors/undeclared-name/
 ```
 
 ## What is the fix?
@@ -2202,7 +2202,7 @@ summary: A signal reached through an instance name (u_cnt.count); yosys' own rea
 date: 2026-09-27
 
 ```
-design.sv:7: ERROR [hierarchical-name]: u_cnt.count is a hierarchical name (a signal inside another instance). yosys does not resolve it (it made a 1-bit wire with no driver, so the board would not do what the simulation showed); Vivado resolves hierarchical names (UG901 Ch.9 Table 20). Fix: bring that signal out through an output port of its module and connect it here. https://nosey-dewdrop.github.io/dewfpga/errors/hierarchical-name/
+design.sv:7: ERROR [hierarchical-name]: u_cnt.count is a hierarchical name (a signal inside another instance). yosys does not resolve it (it made a 1-bit wire with no driver, so the board would not do what the simulation showed); Vivado resolves hierarchical names (UG901 Ch.9 Table 20). Fix: bring that signal out through an output port of its module and connect it here. https://dewfpga.noseydewdrop.com/errors/hierarchical-name/
 ```
 
 ## Why does it happen?
@@ -2225,7 +2225,7 @@ summary: A member of an interface instance read in the module that declares the 
 date: 2026-09-27
 
 ```
-design.sv:9: ERROR [interface-member]: bus.data is a member of the interface instance bus, used in the module that instantiates it. yosys does not resolve it (it made a 1-bit wire with no driver, so the board would not do what the simulation showed); an interface used this way is not supported yet (#4). Fix: pass the interface to a module through an interface port, or keep those signals as plain logic in the module. https://nosey-dewdrop.github.io/dewfpga/errors/interface-member/
+design.sv:9: ERROR [interface-member]: bus.data is a member of the interface instance bus, used in the module that instantiates it. yosys does not resolve it (it made a 1-bit wire with no driver, so the board would not do what the simulation showed); an interface used this way is not supported yet (#4). Fix: pass the interface to a module through an interface port, or keep those signals as plain logic in the module. https://dewfpga.noseydewdrop.com/errors/interface-member/
 ```
 
 ## Why does it happen?
@@ -2247,7 +2247,7 @@ date: 2026-09-27
 
 ```
 ERROR: Module `\counter' referenced in module `\top' in cell `\u_cnt' is not part of the design.
-design.sv:5: ERROR [module-not-found]: the module counter is instantiated here, and no file the build was given declares it (dewfpga reads the files that hold a module: design.sv). Fix: put the file that declares counter in this folder, or check the spelling of the module name. https://nosey-dewdrop.github.io/dewfpga/errors/module-not-found/
+design.sv:5: ERROR [module-not-found]: the module counter is instantiated here, and no file the build was given declares it (dewfpga reads the files that hold a module: design.sv). Fix: put the file that declares counter in this folder, or check the spelling of the module name. https://dewfpga.noseydewdrop.com/errors/module-not-found/
 ```
 
 ## Why does it happen?
@@ -2270,7 +2270,7 @@ date: 2026-09-27
 ```
 yosys' reader:
   design.sv:5: ERROR: Can't resolve function name `\s.first'.
-design.sv:5: ERROR [enum-method-next-prev]: s.next() is an enum method that steps through the values (next/prev): yosys does not build enum methods, and yosys-slang builds first()/last() only; Vivado builds next/prev (UG901 Ch.10 Table 27). Fix: write the step out as a case on s, in the order the enum lists its values (with IDLE, RUN, DONE: case (s) IDLE: s <= RUN; RUN: s <= DONE; DONE: s <= IDLE; endcase). https://nosey-dewdrop.github.io/dewfpga/errors/enum-method-next-prev/
+design.sv:5: ERROR [enum-method-next-prev]: s.next() is an enum method that steps through the values (next/prev): yosys does not build enum methods, and yosys-slang builds first()/last() only; Vivado builds next/prev (UG901 Ch.10 Table 27). Fix: write the step out as a case on s, in the order the enum lists its values (with IDLE, RUN, DONE: case (s) IDLE: s <= RUN; RUN: s <= DONE; DONE: s <= IDLE; endcase). https://dewfpga.noseydewdrop.com/errors/enum-method-next-prev/
 ```
 
 ## Why does it happen?
@@ -2293,7 +2293,7 @@ date: 2026-09-27
 ```
 yosys' reader:
   blink.v:8: ERROR: syntax error, unexpected TOK_ID, expecting ')' or ',' or '='
-blink.v:8: ERROR [slang-refused]: use of undeclared identifier 'logic' (yosys-slang, the second reader; yosys' own reader refused this code too, its line is above). Fix: the caret below marks the construct; the page lists the usual ones and what to write instead. https://nosey-dewdrop.github.io/dewfpga/errors/slang-refused/
+blink.v:8: ERROR [slang-refused]: use of undeclared identifier 'logic' (yosys-slang, the second reader; yosys' own reader refused this code too, its line is above). Fix: the caret below marks the construct; the page lists the usual ones and what to write instead. https://dewfpga.noseydewdrop.com/errors/slang-refused/
         input  logic        clk,      // W5: 100 MHz on-board oscillator
                ^~~~~
 ```
@@ -2318,7 +2318,7 @@ summary: yosys-slang stops on a construct it has no implementation for, without 
 date: 2026-09-27
 
 ```
-ERROR [slang-unimplemented]: yosys-slang cannot build a construct of this design yet (ERROR: Feature unimplemented at slang_frontend.cc:776, see AST and code line dump above), and yosys' own reader refused the code too (its line is above). Fix: take the design apart until the build goes through, and report that construct (github.com/nosey-dewdrop/dewfpga/issues). https://nosey-dewdrop.github.io/dewfpga/errors/slang-unimplemented/
+ERROR [slang-unimplemented]: yosys-slang cannot build a construct of this design yet (ERROR: Feature unimplemented at slang_frontend.cc:776, see AST and code line dump above), and yosys' own reader refused the code too (its line is above). Fix: take the design apart until the build goes through, and report that construct (github.com/nosey-dewdrop/dewfpga/issues). https://dewfpga.noseydewdrop.com/errors/slang-unimplemented/
 ```
 
 ## Why does it happen?
@@ -2341,7 +2341,7 @@ summary: yosys died with a signal instead of an error message; a real literal in
 date: 2026-09-27
 
 ```
-design.sv:2: ERROR [yosys-crashed]: yosys' own reader crashed (Segmentation fault: 11) without a message, and this line holds a real number (1e1): a real value in a parameter (localparam MAX = 1e1) is a known cause. Fix: write the value as an integer (10, 50_000_000). https://nosey-dewdrop.github.io/dewfpga/errors/yosys-crashed/
+design.sv:2: ERROR [yosys-crashed]: yosys' own reader crashed (Segmentation fault: 11) without a message, and this line holds a real number (1e1): a real value in a parameter (localparam MAX = 1e1) is a known cause. Fix: write the value as an integer (10, 50_000_000). https://dewfpga.noseydewdrop.com/errors/yosys-crashed/
 yosys-slang: ERROR: Feature unimplemented at slang_frontend.cc:776, see AST and code line dump above
 ```
 
@@ -2365,7 +2365,7 @@ date: 2026-09-27
 Printed after the error of yosys' own reader, when the plugin is not there.
 
 ```
-note [second-reader-missing]: yosys' own reader refused this code, and yosys-slang, the second reader (it reads the SystemVerilog Vivado accepts: interfaces, unpacked arrays, foreach, break, enum methods first/last ...), is not installed: /Users/you/fpga/yosys-slang/build/slang.so not found. Fix: run  dewfpga install  (it builds that reader, ~3 min), then build again. https://nosey-dewdrop.github.io/dewfpga/errors/second-reader-missing/
+note [second-reader-missing]: yosys' own reader refused this code, and yosys-slang, the second reader (it reads the SystemVerilog Vivado accepts: interfaces, unpacked arrays, foreach, break, enum methods first/last ...), is not installed: /Users/you/fpga/yosys-slang/build/slang.so not found. Fix: run  dewfpga install  (it builds that reader, ~3 min), then build again. https://dewfpga.noseydewdrop.com/errors/second-reader-missing/
 ```
 
 ## Why does it happen?
@@ -2386,7 +2386,7 @@ summary: Not an error: yosys' own reader refused the code, yosys-slang read it, 
 date: 2026-09-27
 
 ```
-note [read-with-slang]: top read with yosys-slang, the second reader (yosys' own reader refused this code; the build is the same from here). https://nosey-dewdrop.github.io/dewfpga/errors/read-with-slang/
+note [read-with-slang]: top read with yosys-slang, the second reader (yosys' own reader refused this code; the build is the same from here). https://dewfpga.noseydewdrop.com/errors/read-with-slang/
 ```
 
 ## Why does it happen?
@@ -2409,8 +2409,8 @@ date: 2026-09-27
 ```
 yosys' reader:
   blink.v:8: ERROR: syntax error, unexpected TOK_ID, expecting ')' or ',' or '='
-note [v-is-verilog-2005]: a .v file is read as Verilog-2005 by both readers, as Vivado reads it (UG901 Ch.10): SystemVerilog (logic, always_ff, always_comb, enum ...) belongs in a .sv file. Fix: if your .v file holds SystemVerilog, rename it to .sv. https://nosey-dewdrop.github.io/dewfpga/errors/v-is-verilog-2005/
-blink.v:8: ERROR [slang-refused]: use of undeclared identifier 'logic' (yosys-slang, the second reader; yosys' own reader refused this code too, its line is above). Fix: the caret below marks the construct; the page lists the usual ones and what to write instead. https://nosey-dewdrop.github.io/dewfpga/errors/slang-refused/
+note [v-is-verilog-2005]: a .v file is read as Verilog-2005 by both readers, as Vivado reads it (UG901 Ch.10): SystemVerilog (logic, always_ff, always_comb, enum ...) belongs in a .sv file. Fix: if your .v file holds SystemVerilog, rename it to .sv. https://dewfpga.noseydewdrop.com/errors/v-is-verilog-2005/
+blink.v:8: ERROR [slang-refused]: use of undeclared identifier 'logic' (yosys-slang, the second reader; yosys' own reader refused this code too, its line is above). Fix: the caret below marks the construct; the page lists the usual ones and what to write instead. https://dewfpga.noseydewdrop.com/errors/slang-refused/
 ```
 
 ## Why does it happen?
@@ -2433,9 +2433,9 @@ date: 2026-10-08
 `dewfpga bit` on a three-state machine whose register carries the attribute (`(* fsm_encoding = "one_hot" *) logic [1:0] state;` on line 3, `IDLE = 0`, `RUN = 1`, `DONE = 2`, a synchronous reset to IDLE, no start value):
 
 ```
-design.sv:3: note [fsm-encoding-kept]: (* fsm_encoding = "one_hot" *) on state is not applied: the netlist keeps the 2-bit codes the declaration gives state, so its power-up (every flip-flop at 0, as the board starts a register without a start value) is the state with code 0, the one dewfpga sim starts in; re-encoded, the flip-flops would start in no state until the first reset (the netlist and the board would sit dark where the simulation moved on). Vivado applies the attribute (UG901 FSM_ENCODING), and the guide does not say what its re-encoded register holds before the first reset. Fix: none needed for this board, and the attribute may stay for Vivado; to start state in a state other than the one with code 0, give it a start value in its declaration (state_t state = RUN;), which every tool honours. https://nosey-dewdrop.github.io/dewfpga/errors/fsm-encoding-kept/
+design.sv:3: note [fsm-encoding-kept]: (* fsm_encoding = "one_hot" *) on state is not applied: the netlist keeps the 2-bit codes the declaration gives state, so its power-up (every flip-flop at 0, as the board starts a register without a start value) is the state with code 0, the one dewfpga sim starts in; re-encoded, the flip-flops would start in no state until the first reset (the netlist and the board would sit dark where the simulation moved on). Vivado applies the attribute (UG901 FSM_ENCODING), and the guide does not say what its re-encoded register holds before the first reset. Fix: none needed for this board, and the attribute may stay for Vivado; to start state in a state other than the one with code 0, give it a start value in its declaration (state_t state = RUN;), which every tool honours. https://dewfpga.noseydewdrop.com/errors/fsm-encoding-kept/
 xdc ok: 34 ports, all mapped, 71 unused pins in the XDC ignored.
-note [no-create-clock]: no create_clock in Basys3_Master.xdc; timing is checked against the Basys3's 100 MHz oscillator (--freq 100). https://nosey-dewdrop.github.io/dewfpga/errors/no-create-clock/
+note [no-create-clock]: no create_clock in Basys3_Master.xdc; timing is checked against the Basys3's 100 MHz oscillator (--freq 100). https://dewfpga.noseydewdrop.com/errors/no-create-clock/
 pnr ok: 3 LUT, 2 FF, clk 624.22 MHz (PASS at 100.00 MHz)   (full log: top.log)
 top.bit  2.2 MB
 ```
@@ -2470,7 +2470,7 @@ summary: Not an error: the XDC has no create_clock line, so every clock is check
 date: 2026-09-27
 
 ```
-note [no-create-clock]: no create_clock in Basys3_Master.xdc; timing is checked against the Basys3's 100 MHz oscillator (--freq 100). https://nosey-dewdrop.github.io/dewfpga/errors/no-create-clock/
+note [no-create-clock]: no create_clock in Basys3_Master.xdc; timing is checked against the Basys3's 100 MHz oscillator (--freq 100). https://dewfpga.noseydewdrop.com/errors/no-create-clock/
 ```
 
 ## Why does it happen?
@@ -2496,7 +2496,7 @@ nextpnr's own line first (`no Bels remaining of type '$_TBUF_'`, which reads lik
 
 ```
 ERROR: Unable to place cell '$auto$simplemap.cc:331:simplemap_tribuf$1519', no Bels remaining of type '$_TBUF_'
-design.sv:2: ERROR [internal-tristate]: a tri-state driver (a z, at design.sv:2) on a signal that is not an inout pin of the top module: the chip has tri-state buffers on its pins only. Vivado converts such a driver to logic (UG901 Ch.5 Tristates); yosys keeps it as a $_TBUF_ cell, and nextpnr has nothing to place it on. Not a size problem. Fix: select with a mux instead:  assign bus = sel ? b : a;  and keep z for an inout pin only. https://nosey-dewdrop.github.io/dewfpga/errors/internal-tristate/
+design.sv:2: ERROR [internal-tristate]: a tri-state driver (a z, at design.sv:2) on a signal that is not an inout pin of the top module: the chip has tri-state buffers on its pins only. Vivado converts such a driver to logic (UG901 Ch.5 Tristates); yosys keeps it as a $_TBUF_ cell, and nextpnr has nothing to place it on. Not a size problem. Fix: select with a mux instead:  assign bus = sel ? b : a;  and keep z for an inout pin only. https://dewfpga.noseydewdrop.com/errors/internal-tristate/
 ```
 
 ## Why does it happen?
@@ -2522,7 +2522,7 @@ A warning, not an error: the bitstream is built. yosys' own lines first (`multip
 Warning: multiple conflicting drivers for top.\bus [0]:
     port Y[0] of cell $1 ($tribuf)
     port Y[0] of cell $0 ($tribuf)
-design.sv:3 and design.sv:4: warning [tristate-to-logic]: bus has two tri-state drivers (a z, at design.sv:3 and design.sv:4) and is not an inout pin of the top module: the chip has tri-state buffers on its pins only, so yosys built the two drivers as logic, as Vivado does (UG901 Ch.5 Tristates). On the board bus is never z: with no driver on it shows one driver's value, with both on the other's, where the simulation shows z and x. Fix: select with a mux instead, so the simulation shows what the board does:  assign bus = sel ? b : a;  and keep z for an inout pin only. https://nosey-dewdrop.github.io/dewfpga/errors/tristate-to-logic/
+design.sv:3 and design.sv:4: warning [tristate-to-logic]: bus has two tri-state drivers (a z, at design.sv:3 and design.sv:4) and is not an inout pin of the top module: the chip has tri-state buffers on its pins only, so yosys built the two drivers as logic, as Vivado does (UG901 Ch.5 Tristates). On the board bus is never z: with no driver on it shows one driver's value, with both on the other's, where the simulation shows z and x. Fix: select with a mux instead, so the simulation shows what the board does:  assign bus = sel ? b : a;  and keep z for an inout pin only. https://dewfpga.noseydewdrop.com/errors/tristate-to-logic/
 ```
 
 ## Why does it happen?
@@ -2544,7 +2544,7 @@ date: 2026-09-27
 
 ```
 ERROR: Unable to place cell '$auto$hierarchy.cc:1470:execute$1744', no Bels remaining of type '$and'
-design.sv:2: ERROR [wired-net]: a wor/wand net (declared at design.sv:2 and design.sv:3) with two drivers: yosys keeps the wired OR/AND as a $and cell, and nextpnr has nothing to place it on. Not a size problem. Fix: write the resolution yourself, in one assign:  assign any = sw[3:0] | sw[7:4];  (wand: &), and declare the net as logic. https://nosey-dewdrop.github.io/dewfpga/errors/wired-net/
+design.sv:2: ERROR [wired-net]: a wor/wand net (declared at design.sv:2 and design.sv:3) with two drivers: yosys keeps the wired OR/AND as a $and cell, and nextpnr has nothing to place it on. Not a size problem. Fix: write the resolution yourself, in one assign:  assign any = sw[3:0] | sw[7:4];  (wand: &), and declare the net as logic. https://dewfpga.noseydewdrop.com/errors/wired-net/
 ```
 
 ## Why does it happen?
@@ -2567,7 +2567,7 @@ date: 2026-09-27
 
 ```
 ERROR: Unable to place cell '$pow$design.sv:3$1', no Bels remaining of type '$pow'
-design.sv:3: ERROR [power-operator]: ** with a base that is a signal (sw ** 2): yosys builds ** only for a constant base and exponent, or 2 ** n, and leaves this one as a $pow cell nextpnr has nothing to place on. Not a size problem. Fix: write the multiplication out (sw * sw), a table (case), or 1 << n for a power of two. https://nosey-dewdrop.github.io/dewfpga/errors/power-operator/
+design.sv:3: ERROR [power-operator]: ** with a base that is a signal (sw ** 2): yosys builds ** only for a constant base and exponent, or 2 ** n, and leaves this one as a $pow cell nextpnr has nothing to place on. Not a size problem. Fix: write the multiplication out (sw * sw), a table (case), or 1 << n for a power of two. https://dewfpga.noseydewdrop.com/errors/power-operator/
 ```
 
 ## Why does it happen?
@@ -2589,7 +2589,7 @@ date: 2026-09-27
 
 ```
 ERROR: Unable to place cell 'u_blink', no Bels remaining of type 'blinker'
-design.sv:2: ERROR [empty-module]: the module blinker (design.sv:2), instantiated as u_blink, has no body (no assign, no always), so yosys kept it as a black box, and nextpnr has no cell of that type to place. Not a size problem. Fix: write the body of blinker, or comment the instance u_blink out until it is written. https://nosey-dewdrop.github.io/dewfpga/errors/empty-module/
+design.sv:2: ERROR [empty-module]: the module blinker (design.sv:2), instantiated as u_blink, has no body (no assign, no always), so yosys kept it as a black box, and nextpnr has no cell of that type to place. Not a size problem. Fix: write the body of blinker, or comment the instance u_blink out until it is written. https://dewfpga.noseydewdrop.com/errors/empty-module/
 ```
 
 ## Why does it happen?
@@ -2613,7 +2613,7 @@ date: 2026-09-27
 
 ```
 ERROR: Unable to place cell '$abc$1234$auto$blifparse.cc:396:parse_blif$5678', no Bels remaining of type 'SLICE_LUTX'
-ERROR [design-too-big]: the design does not fit the XC7A35T (no SLICE_LUTX left: 20800 LUTs, 41600 FFs; a memory is built from LUTs as distributed RAM, unless (* ram_style = "block" *) asks for a block RAM). The counts are in top.log. Fix: make it smaller: fewer bits, a smaller memory, one divider or multiplier shared over several cycles. https://nosey-dewdrop.github.io/dewfpga/errors/design-too-big/
+ERROR [design-too-big]: the design does not fit the XC7A35T (no SLICE_LUTX left: 20800 LUTs, 41600 FFs; a memory is built from LUTs as distributed RAM, unless (* ram_style = "block" *) asks for a block RAM). The counts are in top.log. Fix: make it smaller: fewer bits, a smaller memory, one divider or multiplier shared over several cycles. https://dewfpga.noseydewdrop.com/errors/design-too-big/
 ```
 
 ## Why does it happen?
@@ -2638,8 +2638,8 @@ date: 2026-09-27
 The period the fix suggests is computed from the failing clock's number (33.61 MHz needs 29.8 ns, so 30.000), and it comes with what it costs: the Basys3 pin still gives 100 MHz. A clock made inside the design (a divider's output) is checked at 100 MHz too, and then the fix names it instead.
 
 ```
-ERROR [timing-not-met]: timing not met: clk 33.61 MHz (FAIL at 100.00 MHz). The longest path between two registers takes more than one period of that clock, so the design cannot run at it, and no bitstream is written; top.log has the critical path report (the registers and the logic between them). Fix: make the path shorter (a divide or a modulo in one cycle is the usual cause: register the intermediate results), or give it the time it needs: create_clock -period 30.000 [get_ports clk] (33.3 MHz) makes the check pass, and the Basys3 pin gives 100 MHz whatever the XDC says (its oscillator, Basys3 reference manual), so those registers must then take a new value only every 3 clocks or more (a clock enable from a counter: if (tick) ...). https://nosey-dewdrop.github.io/dewfpga/errors/timing-not-met/
-ERROR [timing-not-met]: timing not met: clk 498.01 MHz (PASS at 100.00 MHz), slow 35.39 MHz (FAIL at 100.00 MHz). The longest path between two registers takes more than one period of that clock, so the design cannot run at it, and no bitstream is written; top.log has the critical path report (the registers and the logic between them). Fix: make the path shorter (a divide or a modulo in one cycle is the usual cause: register the intermediate results); slow is a clock made inside the design and is checked at the same 100 MHz, so clock those registers on the port clock with a clock enable (if (tick) ...) instead of on slow. https://nosey-dewdrop.github.io/dewfpga/errors/timing-not-met/
+ERROR [timing-not-met]: timing not met: clk 33.61 MHz (FAIL at 100.00 MHz). The longest path between two registers takes more than one period of that clock, so the design cannot run at it, and no bitstream is written; top.log has the critical path report (the registers and the logic between them). Fix: make the path shorter (a divide or a modulo in one cycle is the usual cause: register the intermediate results), or give it the time it needs: create_clock -period 30.000 [get_ports clk] (33.3 MHz) makes the check pass, and the Basys3 pin gives 100 MHz whatever the XDC says (its oscillator, Basys3 reference manual), so those registers must then take a new value only every 3 clocks or more (a clock enable from a counter: if (tick) ...). https://dewfpga.noseydewdrop.com/errors/timing-not-met/
+ERROR [timing-not-met]: timing not met: clk 498.01 MHz (PASS at 100.00 MHz), slow 35.39 MHz (FAIL at 100.00 MHz). The longest path between two registers takes more than one period of that clock, so the design cannot run at it, and no bitstream is written; top.log has the critical path report (the registers and the logic between them). Fix: make the path shorter (a divide or a modulo in one cycle is the usual cause: register the intermediate results); slow is a clock made inside the design and is checked at the same 100 MHz, so clock those registers on the port clock with a clock enable (if (tick) ...) instead of on slow. https://dewfpga.noseydewdrop.com/errors/timing-not-met/
 ```
 
 ## Why does it happen?
@@ -2662,7 +2662,7 @@ summary: The place-and-route output file is empty, usually from a build interrup
 date: 2026-09-27
 
 ```
-ERROR [empty-fasm]: top.fasm has no FASM features (an empty or corrupt place-and-route output, usually a build interrupted half way). Fix: run  dewfpga clean  and build again. https://nosey-dewdrop.github.io/dewfpga/errors/empty-fasm/
+ERROR [empty-fasm]: top.fasm has no FASM features (an empty or corrupt place-and-route output, usually a build interrupted half way). Fix: run  dewfpga clean  and build again. https://dewfpga.noseydewdrop.com/errors/empty-fasm/
 ```
 
 ## Why does it happen?
@@ -2683,7 +2683,7 @@ summary: The board was found, and programming still failed; openFPGALoader's own
 date: 2026-09-27
 
 ```
-ERROR [openfpgaloader-failed]: openFPGALoader stopped with exit 1 (its message is above). Fix: read the lines above; a board that answers but refuses the bitstream usually needs the power switched off and on. https://nosey-dewdrop.github.io/dewfpga/errors/openfpgaloader-failed/
+ERROR [openfpgaloader-failed]: openFPGALoader stopped with exit 1 (its message is above). Fix: read the lines above; a board that answers but refuses the bitstream usually needs the power switched off and on. https://dewfpga.noseydewdrop.com/errors/openfpgaloader-failed/
 ```
 
 ## Why does it happen?

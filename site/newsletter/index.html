@@ -8,18 +8,18 @@
 <title>dewfpga patch notes by mail</title>
 <meta name="description" content="One mail per dewfpga patch note. Double opt-in, unsubscribe without signing in, a factual list of what is stored and for how long.">
 <meta name="referrer" content="no-referrer">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/newsletter/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/newsletter/">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="dewfpga patch notes by mail">
 <meta property="og:description" content="One mail per dewfpga patch note. Double opt-in, unsubscribe without signing in, a factual list of what is stored and for how long.">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/newsletter/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/newsletter/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="dewfpga patch notes by mail">
 <meta name="twitter:description" content="One mail per dewfpga patch note. Double opt-in, unsubscribe without signing in, a factual list of what is stored and for how long.">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
@@ -29,22 +29,22 @@
 /* page-local form styles; s.css has none. Scoped under main.wrap so nothing else moves. */
 main.wrap form.mf{display:grid;gap:.6rem;max-width:34rem;margin:1rem 0 1.4rem}
 main.wrap form.mf label{display:block;font-size:.95rem}
-main.wrap form.mf label.chk{display:grid;grid-template-columns:1.4rem 1fr;gap:.5rem;align-items:start;color:var(--fg)}
-main.wrap form.mf input[type=email]{width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;color:var(--fg);
-  background:var(--code);border:1px solid var(--line);border-radius:7px}
+main.wrap form.mf label.chk{display:grid;grid-template-columns:1.4rem 1fr;gap:.5rem;align-items:start;color:var(--ink)}
+main.wrap form.mf input[type=email]{width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;color:var(--ink);
+  background:var(--bg);border:1px solid var(--frame);border-radius:0}
 main.wrap form.mf input[type=email]:focus{border-color:var(--accent);outline:none}
 main.wrap form.mf input[type=checkbox]{width:1.1rem;height:1.1rem;margin:.15rem 0 0;accent-color:var(--accent)}
-main.wrap button.act{font:inherit;font-weight:600;padding:.5rem 1rem;border-radius:7px;cursor:pointer;
+main.wrap button.act{font:inherit;font-weight:600;padding:.5rem 1rem;border-radius:0;cursor:pointer;
   color:var(--accent);background:var(--bg);border:1px solid var(--accent);justify-self:start}
 main.wrap button.act:hover:not(:disabled){background:var(--accent);color:var(--bg)}
-main.wrap button.act.danger{color:#f2a07e;border-color:#f2a07e}
-main.wrap button.act.danger:hover:not(:disabled){background:#f2a07e;color:var(--bg)}
+main.wrap button.act.danger{color:var(--seg);border-color:var(--seg)}
+main.wrap button.act.danger:hover:not(:disabled){background:var(--seg);color:var(--bg)}
 main.wrap button:disabled,main.wrap input:disabled{opacity:.5;cursor:not-allowed}
-main.wrap .status{min-height:1.4em;font-size:.95rem;color:var(--mute);margin:.4rem 0 1rem;white-space:pre-line}
+main.wrap .status{min-height:1.4em;font-size:.95rem;color:var(--grey);margin:.4rem 0 1rem;white-space:pre-line}
 main.wrap .status.ok{color:var(--accent)}
-main.wrap .status.warn{color:#e9c46a}
-main.wrap .status.err{color:#f2a07e}
-main.wrap .box{border:1px solid var(--line);border-radius:9px;padding:.9rem 1.1rem;margin:1rem 0}
+main.wrap .status.warn{color:var(--prompt)}
+main.wrap .status.err{color:var(--seg)}
+main.wrap .box{border:1px solid var(--line);border-radius:0;padding:.9rem 1.1rem;margin:1rem 0}
 main.wrap [hidden]{display:none}
 </style>
 </head>
@@ -90,7 +90,7 @@ main.wrap [hidden]{display:none}
 <tr><td>time of unsubscribe</td><td>to stop sending and to let the cleanup remove the row</td><td>at the earliest 30 days, when the cleanup runs</td></tr>
 <tr><td>a per-mail ledger row (recipient hash, provider message id, time)</td><td>to control repeated attempts and the application's sending allocation</td><td>operator maintenance; it holds a hash, not the address</td></tr>
 </table>
-<p class="mute small">dewfpga's own tables store no IP address, browser, opens or clicks, and the mails carry no tracking pixel. The hosting of this page (GitHub Pages) and the Supabase project keep their own request logs under their own terms; this page does not control them. Newsletter mail is delivered by Resend from the operator's account. The shared stylesheet of this site loads fonts from Google Fonts, so opening the page requests them from Google.</p>
+<p class="mute small">dewfpga's own tables store no IP address, browser, opens or clicks, and the mails carry no tracking pixel. The hosting of this page (Vercel, and GitHub Pages for the copy there) and the Supabase project keep their own request logs under their own terms; this page does not control them. Newsletter mail is delivered by Resend from the operator's account.</p>
 
 <h2>Does this need an account?</h2>
 <p>No. The newsletter works without signing in. If you are signed in on the account page in the same tab when you confirm, the subscription is attached to that account so it shows up in the account export and goes away with the account. A subscription made without signing in stays separate; manage it with the unsubscribe link in any mail.</p>

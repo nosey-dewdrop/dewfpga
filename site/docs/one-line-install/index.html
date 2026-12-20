@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>How do you install it in one line? CS223 on a Mac without Vivado, section 2</title>
 <meta name="description" content="3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling), 1.4…">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/docs/one-line-install/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/docs/one-line-install/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How do you install it in one line? CS223 on a Mac without Vivado, section 2">
 <meta property="og:description" content="3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling), 1.4…">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/docs/one-line-install/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/docs/one-line-install/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How do you install it in one line? CS223 on a Mac without Vivado, section 2">
 <meta name="twitter:description" content="3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling), 1.4…">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How do you install it in one line?","url":"https://nosey-dewdrop.github.io/dewfpga/docs/one-line-install/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How do you install it in one line?","url":"https://dewfpga.noseydewdrop.com/docs/one-line-install/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -36,14 +36,14 @@
 <main class="wrap docs">
   <p class="eyebrow"><a href="/dewfpga/docs/">the guide</a> · <span class="step">2</span>How do you run CS223 labs on a Mac without Vivado?</p>
   <h1>How do you install it in one line?</h1>
-<pre class="bash"><code>curl -fsSL https://nosey-dewdrop.github.io/dewfpga/install | bash</code></pre>
-<p>3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling), 1.4 GB downloaded, about 0.3 GB kept on disk (237 MB measured on 7 October; the optional agent SDK adds 51 MB), about 1 GB while it builds, the installer asks for 2 GB free; on slow wifi it takes longer, and it prints progress the whole time. It never asks for a password. It puts the <code>dewfpga</code> command into <code>~/.dewfpga</code> (its sha256 is compared with <code>nosey-dewdrop.github.io/dewfpga/dewfpga.tgz.sha256</code>, so a broken download stops here), links it into Homebrew's bin, installs Yosys, openFPGALoader, Icarus Verilog and the build tools of section 3.1 through Homebrew, and builds nextpnr-xilinx, prjxray and the yosys-slang plugin (section 3.6) into <code>~/fpga</code> at the three commits in section 9. Nothing touches your system Python. The last lines it prints:</p>
+<pre class="bash"><code>curl -fsSL https://dewfpga.noseydewdrop.com/install | bash</code></pre>
+<p>3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling), 1.4 GB downloaded, about 0.3 GB kept on disk (237 MB measured on 7 October; the optional agent SDK adds 51 MB), about 1 GB while it builds, the installer asks for 2 GB free; on slow wifi it takes longer, and it prints progress the whole time. It never asks for a password. It puts the <code>dewfpga</code> command into <code>~/.dewfpga</code> (its sha256 is compared with <code>dewfpga.noseydewdrop.com/dewfpga.tgz.sha256</code>, so a broken download stops here), links it into Homebrew's bin, installs Yosys, openFPGALoader, Icarus Verilog and the build tools of section 3.1 through Homebrew, and builds nextpnr-xilinx, prjxray and the yosys-slang plugin (section 3.6) into <code>~/fpga</code> at the three commits in section 9. Nothing touches your system Python. The last lines it prints:</p>
 <pre><code>all good.
 
 Total: 217 s. Log: /Users/you/fpga/install.log
 Next:  dewfpga new blink &amp;&amp; cd blink &amp;&amp; dewfpga flash</code></pre>
 <p>To read the script before running it:</p>
-<pre class="bash"><code>curl -fsSL https://nosey-dewdrop.github.io/dewfpga/install -o install.sh
+<pre class="bash"><code>curl -fsSL https://dewfpga.noseydewdrop.com/install -o install.sh
 code install.sh      # read it, then:
 bash install.sh</code></pre>
 <p>Check that every piece is there:</p>
@@ -86,7 +86,7 @@ Done
 Shift IR 35
 ir: 1 isc_done 1 isc_ena 0 init 1 done 1</code></pre>
 <p><code>done 1</code> means the chip accepted the design. Flip switch 0 up (SW0, the rightmost of the 16 switches): LED 15 (LD15, leftmost) lights and LED 0 (LD0, rightmost, just above SW0) blinks once a second. The design lives in SRAM, so a power cycle clears it; flash again.</p>
-<p>If it prints <code>ERROR: board not found. Is the USB (PROG port) plugged in and the power switch ON?</code> instead, the Mac does not see the board: power switch, PROG port, a charge-only cable, the adapter, or the JP2 jumper. The <a href="https://nosey-dewdrop.github.io/dewfpga/errors/board-not-found/">board not found</a> page goes through them in order.</p>
+<p>If it prints <code>ERROR: board not found. Is the USB (PROG port) plugged in and the power switch ON?</code> instead, the Mac does not see the board: power switch, PROG port, a charge-only cable, the adapter, or the JP2 jumper. The <a href="https://dewfpga.noseydewdrop.com/errors/board-not-found/">board not found</a> page goes through them in order.</p>
 <p>The rules <code>dewfpga</code> follows in a folder:</p>
 <ul>
 <li>Every <code>.sv</code> and <code>.v</code> in the folder is handed to the tools, so submodules can live in their own files, and a file can be named anything: <code>lab5.sv</code> may hold <code>module top_design</code>. A file that holds no module (a package, an interface, or typedefs at file scope, alone in their file) is read before the files that hold a module, each after the files that declare a name it uses (a package before the files that name it, a typedef file before the interface that uses the type; alphabetical order would hand <code>iface.sv</code> before <code>types.sv</code> and iverilog would stop at the first <code>nib_t</code>), and the files are one compilation unit for both readers, as Vivado reads the files of one library (UG901 Ch.10, Compilation Units). A file that another file <code>includes is read through the </code>include only (handing it too would declare the package twice). A testbench has no ports and instantiates the design. <code>$finish</code> or <code>$stop</code> in a design module is an error; keep them in the testbench.</li>

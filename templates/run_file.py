@@ -35,7 +35,7 @@ class Args(argparse.ArgumentParser):
         what = f"unknown option: {m.group(1)}" if m else message.replace("the following arguments are required: file", "dewfpga run needs the file to run")
         sim = " To simulate a testbench, run it in its folder:  dewfpga sim <testbench>." if m and "--sim" in m.group(1).split() else ""
         print(f"ERROR [unknown-option]: {what}. Fix: dewfpga run <file.sv> [--build-only] [--top NAME] [--xdc FILE]  (dewfpga run --help says what each does)."
-              + sim + " https://nosey-dewdrop.github.io/dewfpga/errors/unknown-option/", file=sys.stderr)
+              + sim + " https://dewfpga.noseydewdrop.com/errors/unknown-option/", file=sys.stderr)
         sys.exit(2)
 
 

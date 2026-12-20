@@ -889,7 +889,7 @@ def main(argv=None):
         line = match.group(1) if match else "1"
         print("%s:%s: ERROR [%s]: %s. Fix: review the indicated file and its backup; "
               "dewfpga vscode --print shows the configuration to add manually. "
-              "https://nosey-dewdrop.github.io/dewfpga/errors/%s/" %
+              "https://dewfpga.noseydewdrop.com/errors/%s/" %
               (os.path.join(os.path.abspath(d), "tasks.json"), line, code, error, code), file=sys.stderr)
     for d in targets:
         try:

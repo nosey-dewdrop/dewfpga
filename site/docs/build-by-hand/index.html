@@ -7,21 +7,21 @@
 <link rel="author" href="https://noseydewdrop.com">
 <title>How do you build the chain by hand? CS223 on a Mac without Vivado, section 3</title>
 <meta name="description" content="These are the commands the installer runs, at the same pinned commits. Vivado does five jobs for a lab; six free tools do them here, two of them for the bitstream:">
-<link rel="canonical" href="https://nosey-dewdrop.github.io/dewfpga/docs/build-by-hand/">
+<link rel="canonical" href="https://dewfpga.noseydewdrop.com/docs/build-by-hand/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How do you build the chain by hand? CS223 on a Mac without Vivado, section 3">
 <meta property="og:description" content="These are the commands the installer runs, at the same pinned commits. Vivado does five jobs for a lab; six free tools do them here, two of them for the bitstream:">
-<meta property="og:url" content="https://nosey-dewdrop.github.io/dewfpga/docs/build-by-hand/">
-<meta property="og:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta property="og:url" content="https://dewfpga.noseydewdrop.com/docs/build-by-hand/">
+<meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How do you build the chain by hand? CS223 on a Mac without Vivado, section 3">
 <meta name="twitter:description" content="These are the commands the installer runs, at the same pinned commits. Vivado does five jobs for a lab; six free tools do them here, two of them for the bitstream:">
-<meta name="twitter:image" content="https://nosey-dewdrop.github.io/dewfpga/og.png">
+<meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
 <script defer src="/dewfpga/s.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How do you build the chain by hand?","url":"https://nosey-dewdrop.github.io/dewfpga/docs/build-by-hand/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How do you build the chain by hand?","url":"https://dewfpga.noseydewdrop.com/docs/build-by-hand/","author":{"@type":"Person","name":"Damla Su Bilge"},"inLanguage":"en"}</script>
 </head>
 <body>
 <nav class="top" aria-label="Site">
@@ -53,7 +53,7 @@ openFPGALoader --Version   # v1.1.1
 iverilog -V | head -1      # Icarus Verilog version 13.0 (stable)</code></pre>
 <p>Newer numbers are expected; only the ones in section 9 were tested.</p>
 <h2 id="32-python-venv">3.2 Python venv</h2>
-<p>fasm2frames (3.5) and the chip database generator (3.4) are Python scripts. Homebrew's Python refuses a plain <code>pip install</code> (<a href="https://nosey-dewdrop.github.io/dewfpga/errors/externally-managed-environment/">externally-managed-environment</a>), so they get a private one.</p>
+<p>fasm2frames (3.5) and the chip database generator (3.4) are Python scripts. Homebrew's Python refuses a plain <code>pip install</code> (<a href="https://dewfpga.noseydewdrop.com/errors/externally-managed-environment/">externally-managed-environment</a>), so they get a private one.</p>
 <pre class="bash"><code>mkdir -p ~/fpga
 &quot;$(brew --prefix)/opt/python@3.14/bin/python3.14&quot; -m venv ~/fpga/venv
 ~/fpga/venv/bin/pip install fasm==0.0.2.post88 pyyaml==6.0.3 textx==4.4.0 simplejson==4.1.2 intervaltree==3.2.1 numpy==2.5.3 pyjson5==2.0.1</code></pre>
@@ -70,11 +70,11 @@ cmake -B build -G Ninja \
   -DARCH=xilinx -DCMAKE_BUILD_TYPE=Release \
   -DUSE_OPENMP=OFF -DBUILD_GUI=OFF -DBUILD_PYTHON=OFF -DBUILD_TESTS=OFF
 ninja -C build -j3 nextpnr-xilinx bbasm</code></pre>
-<p><code>-DUSE_OPENMP=OFF</code> is required: Apple's compiler has no OpenMP (<a href="https://nosey-dewdrop.github.io/dewfpga/errors/fopenmp/">fopenmp</a>). <code>-j3</code> fits 8 GB of RAM; with 16 GB or more use <code>-j$(sysctl -n hw.ncpu)</code>. Check:</p>
+<p><code>-DUSE_OPENMP=OFF</code> is required: Apple's compiler has no OpenMP (<a href="https://dewfpga.noseydewdrop.com/errors/fopenmp/">fopenmp</a>). <code>-j3</code> fits 8 GB of RAM; with 16 GB or more use <code>-j$(sysctl -n hw.ncpu)</code>. Check:</p>
 <pre class="bash"><code>~/fpga/nextpnr-xilinx/build/nextpnr-xilinx --version
 # &quot;nextpnr-xilinx&quot; -- Next Generation Place and Route (Version 0.9.6)</code></pre>
 <h2 id="34-chip-database">3.4 Chip database</h2>
-<p>nextpnr needs a description of the XC7A35T. It is not in the download; you generate it once (<a href="https://nosey-dewdrop.github.io/dewfpga/errors/no-chipdb/">no-chipdb</a>). About 35 seconds and 860 MB of RAM while it runs.</p>
+<p>nextpnr needs a description of the XC7A35T. It is not in the download; you generate it once (<a href="https://dewfpga.noseydewdrop.com/errors/no-chipdb/">no-chipdb</a>). About 35 seconds and 860 MB of RAM while it runs.</p>
 <pre class="bash"><code>mkdir -p ~/fpga/chipdb
 cd ~/fpga/nextpnr-xilinx
 ~/fpga/venv/bin/python xilinx/python/bbaexport.py \
@@ -99,7 +99,7 @@ git submodule update --init --recursive
 ~/fpga/venv/bin/pip install --no-deps -e .
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DPRJXRAY_BUILD_TESTING=OFF
 cmake --build build --target xc7frames2bit -j3</code></pre>
-<p><code>--recursive</code> is required (<a href="https://nosey-dewdrop.github.io/dewfpga/errors/yaml-cpp-not-built/">yaml-cpp-not-built</a>). <code>-DCMAKE_POLICY_VERSION_MINIMUM=3.5</code> is required (<a href="https://nosey-dewdrop.github.io/dewfpga/errors/cmake-policy-version-minimum/">cmake-policy-version-minimum</a>). prjxray's own README says to install Vivado 2017.2; that is for mapping a new chip, and ours is mapped. Ignore it. Check:</p>
+<p><code>--recursive</code> is required (<a href="https://dewfpga.noseydewdrop.com/errors/yaml-cpp-not-built/">yaml-cpp-not-built</a>). <code>-DCMAKE_POLICY_VERSION_MINIMUM=3.5</code> is required (<a href="https://dewfpga.noseydewdrop.com/errors/cmake-policy-version-minimum/">cmake-policy-version-minimum</a>). prjxray's own README says to install Vivado 2017.2; that is for mapping a new chip, and ours is mapped. Ignore it. Check:</p>
 <pre class="bash"><code>ls ~/fpga/prjxray/build/tools/xc7frames2bit ~/fpga/prjxray/utils/fasm2frames.py</code></pre>
 <p>Both paths print back. The full check is <code>make check</code> in section 4, one line per tool.</p>
 <h2 id="36-yosys-slang">3.6 yosys-slang</h2>

@@ -14,7 +14,7 @@ import hashlib, html, json, os, subprocess, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 HERE = os.path.dirname(os.path.abspath(__file__))
 JS = ["engine.js", "models.js", "content.js", "b.js", "flow.js", "board.js", "pcb.js", "vis.js", "side.js", "page.js"]
-BASE = "https://nosey-dewdrop.github.io/dewfpga/"
+BASE = "https://dewfpga.noseydewdrop.com/"
 
 STR = {
     "en": {
@@ -153,7 +153,7 @@ def ld(s):
 
 # the hero's cli: the install line and three commands of the flow, each under its comment.
 # a command breaks only between its words (and after the host of the install line), never at a hyphen
-HCLI = [("h_install", "curl -fsSL https://nosey-dewdrop.github.io/dewfpga/install | bash"),
+HCLI = [("h_install", "curl -fsSL https://dewfpga.noseydewdrop.com/install | bash"),
         ("h_sim", "dewfpga sim tb_room_monitor"), ("h_wave", "dewfpga sim tb_room_monitor --wave"),
         ("h_flash", "dewfpga flash top_monitor")]
 

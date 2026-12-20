@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # dewfpga -> Vercel (dewfpga.noseydewdrop.com). Same bundle CI publishes to GitHub Pages, served from the root:
-# every root-relative "/dewfpga/..." path becomes "/...". Absolute https://nosey-dewdrop.github.io/dewfpga/ links
-# (canonical, og, sitemap) are left alone. Needs: vercel CLI logged in, node, zip, pandoc-built site/docs.
+# every root-relative "/dewfpga/..." path becomes "/...". This is the site's address: the install line, the error
+# links the cli prints, canonical, og and the sitemap all name it, so run this after every push to main. Needs: vercel CLI logged in, node, zip, pandoc-built site/docs.
 #   ./deploy.sh            build out/ and deploy to production
 #   ./deploy.sh --preview  build and deploy a preview url
 set -euo pipefail

@@ -36,6 +36,8 @@ a{color:var(--link);text-decoration:none;transition:color .15s}
 a:hover{color:var(--ink)}
 p,ul,ol,table,pre,dl{margin:0 0 1rem}
 li{margin:.35rem 0}
+ul{list-style:"-  ";padding-left:1.4rem}
+li::marker{color:var(--quiet)}
 .mute{color:var(--grey)}
 small,.small{font-size:var(--t4)}
 hr{border:0;border-top:1px solid var(--line);margin:2.6rem 0}
@@ -100,15 +102,29 @@ footer.wrap .more{display:flex;gap:26px;flex-wrap:wrap}
    The line is held to a reading measure and starts under the wordmark. */
 main.wrap{display:flow-root;padding-top:48px}
 main.wrap>*{max-width:var(--measure)}
-main.wrap>pre,main.wrap>.tablewrap,main.wrap>table,main.wrap>.nums,main.wrap>.cli-tools{max-width:min(100%,1160px)}
+main.wrap{position:relative}
+/* the room beside the text on a wide window: a drawing, and a trace down the page through one
+   chip per heading, as on the home (drawn by s.js) */
+.pcb{display:none}
+@media (min-width:1280px){
+  main.wrap>.pcb{display:block;position:absolute;right:var(--gut);top:0;max-width:none;margin:0}
+  main.wrap .pcb pre{position:absolute;right:0;margin:0;padding:0;border:0;width:42ch;font-size:13px;line-height:16px;
+    overflow:visible;color:#767676;user-select:none;-webkit-user-select:none}
+}
+main.wrap .pcb pre b{font-weight:400;color:#b2b2b2}
+main.wrap .pcb pre b.i{color:var(--ink)} main.wrap .pcb pre b.f{color:#767676} main.wrap .pcb pre b.k{color:var(--prompt)}
+main.wrap .pcb pre b.l{color:var(--led)} main.wrap .pcb pre b.w{color:var(--wave)} main.wrap .pcb pre b.s{color:var(--seg)}
+main.wrap .pcb pre a{color:#e4e4e4;transition:color .25s}
+main.wrap .pcb pre a:hover{color:var(--link)}
+main.wrap .pcb pre .hot b,main.wrap .pcb pre .hot a{color:var(--led)}
 
 h1,h2,h3{color:var(--ink);font-family:var(--body);font-weight:600;margin:0;text-shadow:none}
 h1{font-size:var(--t1);line-height:1.22;letter-spacing:-.012em;margin:24px 0 18px}
 h2{font-size:var(--t2);line-height:1.3;margin:2.6rem 0 .7rem}
 h3{font-size:var(--t3);line-height:1.4;margin:1.9rem 0 .45rem}
 /* the home's lowercase; code in a heading, an error's own line and a probe's construct keep their letters */
-h1,h2,h3,summary{text-transform:lowercase}
-h1 code,h2 code,h3 code,summary code,h1.mono,.eyebrow:has(a[href*="/sv/"])+h1{text-transform:none}
+h1,h2,h3,summary,th,.lead,.eyebrow,.docbar{text-transform:lowercase}
+h1 code,h2 code,h3 code,summary code,.lead code,.eyebrow code,th code,h1.mono,.eyebrow:has(a[href*="/sv/"])+h1{text-transform:none}
 h1.mono{font-family:var(--mono);font-size:var(--t2);font-weight:400;line-height:1.45;
   color:var(--ink);background:none;border:0;padding:0;word-break:break-word}
 .lead{color:var(--grey);margin:0 0 1.2rem}
@@ -120,7 +136,7 @@ h1.mono{font-family:var(--mono);font-size:var(--t2);font-weight:400;line-height:
 /* ---------- code ---------- */
 pre,code,kbd{font-family:var(--mono);font-variant-ligatures:none}
 main.wrap pre{background:none;border:1px solid var(--frame);border-radius:0;width:100%;
-  padding:16px 18px;overflow-x:auto;font-size:var(--t4);line-height:1.55;position:relative;color:#e4e4e4}
+  padding:14px 18px 16px;overflow-x:auto;font-size:var(--t4);line-height:1.55;position:relative;color:#e4e4e4}
 main.wrap pre code{background:none;padding:0;font-size:inherit;color:inherit}
 main.wrap code{background:none;padding:0;font-size:var(--t4);color:var(--ink);overflow-wrap:anywhere}
 main.wrap pre code{overflow-wrap:normal}
@@ -128,6 +144,9 @@ main.wrap a code{color:inherit}
 main.wrap pre .c{color:var(--quiet)}
 main.wrap pre .p{color:var(--prompt);font-weight:400;user-select:none;-webkit-user-select:none}
 /* commands (s.js finds them): the prompt, the command, copy at the end, as under the home's title */
+/* a listing's window: the three lights of the home's terminals */
+main.wrap>pre:not(.cmd):not(.list)::before,main.wrap li>pre:not(.cmd)::before{content:"o o o";display:block;position:sticky;left:0;
+  margin:-6px 0 12px;color:#767676;line-height:1.55}
 main.wrap pre.cmd{border:0;padding:2px 72px 2px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 main.wrap pre.cmd code{overflow-wrap:anywhere}
 main.wrap pre.list{border:0;padding:0}
@@ -187,7 +206,6 @@ dl.kv dd{margin:0}
   h1.mono{font-size:var(--t3)}
   main.wrap>*,.tablewrap{max-width:none}
   main.wrap code{overflow-wrap:anywhere}
-  main.wrap pre[data-copy]:not(.cmd){padding-top:44px}
   /* each command over what it does */
   main.wrap pre.list span{display:block;white-space:normal;color:var(--grey)}
   .nums{grid-template-columns:1fr 1fr}

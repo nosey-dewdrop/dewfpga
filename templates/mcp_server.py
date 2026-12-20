@@ -25,7 +25,7 @@ import time
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 ROOT = os.path.dirname(HERE)
-SITE = "https://nosey-dewdrop.github.io/dewfpga/errors"
+SITE = "https://dewfpga.noseydewdrop.com/errors"
 EXIT_MISSING_SDK = 3
 EXIT_USAGE = 2
 STDOUT_CAP = 4 * 1024 * 1024    # the JSON object of the CLI; a line this long is a wrapper bug, not a result
