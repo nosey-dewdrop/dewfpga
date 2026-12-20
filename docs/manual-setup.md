@@ -417,7 +417,7 @@ plugin is compiled against it. About 4 minutes: the clone with its slang submodu
 cd ~/fpga
 git clone --recursive https://github.com/povik/yosys-slang.git
 cd yosys-slang
-git checkout 96767863835f3c862cea9c63052b2ce9d0b55884
+git checkout 35b689f58d20de64b2ea5a933e1f48d1383de104
 git submodule update --init --recursive
 cmake -B build . -DCMAKE_BUILD_TYPE=Release -DBUILD_AS_PLUGIN=ON \
   -DYOSYS_CONFIG="$(brew --prefix)/bin/yosys-config"

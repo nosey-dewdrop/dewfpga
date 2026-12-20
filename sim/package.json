@@ -32,7 +32,7 @@
     "yosys2digitaljs": "^0.10.3"
   },
   "devDependencies": {
-    "playwright": "^1.58.1",
+    "playwright": "^1.66.1",
     "vite": "^8.3.0"
   }
 }

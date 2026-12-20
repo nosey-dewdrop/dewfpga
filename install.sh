@@ -32,7 +32,7 @@ PRJXRAY_URL="https://github.com/f4pga/prjxray.git"
 PRJXRAY_SHA="c9f02d8576042325425824647ab5555b1bc77833"
 # yosys-slang: the brew yosys 0.69 has no read_slang ("No such command or cell type: read_slang"), the plugin adds it.
 SLANG_URL="https://github.com/povik/yosys-slang.git"
-SLANG_SHA="96767863835f3c862cea9c63052b2ce9d0b55884"
+SLANG_SHA="35b689f58d20de64b2ea5a933e1f48d1383de104"
 
 BREW_PKGS=(yosys openfpgaloader icarus-verilog surfer cmake ninja eigen pkg-config python@3.14)
 # Versions that worked on 2026-09-19. Brew packages can't be pinned (tested with yosys 0.69, openFPGALoader 1.1.1, iverilog 13.0;
