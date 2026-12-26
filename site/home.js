@@ -464,16 +464,23 @@ function addLaptop(sc, cam, o, opt) {
   const lowP = rr.map(([a, b]) => T([a + x0 + (a < W / 2 ? 0.3 : -0.3), 0, b + (b < Db / 2 ? 0.3 : -0.3)]));
   sc.face(topP.slice().reverse(), { cls: INK, twoSided: true, bias: 30 });
   walls(sc, topP, lowP, T([0, hb / 2, Db / 2]), { cls: MUTE, bias: 29 });
-  // the keys sit in the back half, the trackpad in front of them
-  const keys = addKeys(sc, T, x0 + 1.7, Db - 1.4 - (5 * 1.86 + 0.95), () => hb, Object.assign({ kh: 0.12 }, opt));
+  // the keys sit in the back half, the trackpad in front of them. close enough, the wide keys
+  // carry their names
+  const kx = x0 + 1.7, kz = Db - 1.4 - (5 * 1.86 + 0.95);
+  const words = keyStep(cam, T, kz + 5) >= 7;
+  const keys = addKeys(sc, T, kx, kz, () => hb, Object.assign({ kh: 0.12, words }, opt));
   const tp = roundRect(15.5, 9.0, 0.7, 2).map(([a, b]) => T([a - 7.75, hb + 0.01, b + 0.9]));
   sc.face(tp.slice().reverse(), { cls: MUTE, twoSided: true, bias: 5 });
   // the thumb notch on the front edge
   sc.line([T([-3.2, hb, 0.02]), T([-2.2, hb - 0.35, 0.0]), T([2.2, hb - 0.35, 0.0]), T([3.2, hb, 0.02])], { cls: DIM, bias: -2, curve: true });
-  sc.group(null);
-  // the lid
+  // the hinge: a barrel under the lid across the back of the base, on the base, under the keys
   const hinge = T([0, hb, Db - 0.2]);
   const L = camFrame(cam, hinge);
+  const hw = W / 2 - 1.8;
+  const barrel = roundRect(2 * hw, 0.7, 0.35, 2).map(([u, v]) => L([u - hw, v - 0.7, 0.2]));
+  sc.face(barrel, { cls: DIM, twoSided: true, bias: 12 });
+  sc.group(null);
+  // the lid
   const Wl = W, Hl = 21.0, Dl = 0.55;
   const out = roundRect(Wl, Hl, 1.0, 4).map(([u, v]) => [u - Wl / 2, v]);
   const front = out.map(([u, v]) => L([u, v, 0]));
@@ -485,7 +492,15 @@ function addLaptop(sc, cam, o, opt) {
   sc.face(scr, { cls: MUTE, bias: -0.1, twoSided: true });
   // the notch, a small dark tab hanging from the top of the screen
   const notch = [[-1.6, sy1 + 0.02], [1.6, sy1 + 0.02], [1.4, sy1 - 0.6], [-1.4, sy1 - 0.6]].map(([u, v]) => L([u, v, -0.03]));
+  // the camera in the notch
+  sc.label(L([0, sy1 - 0.3, -0.04]), '.', { cls: MUTE, bias: -0.3 });
   return { screen: scr, T: L, base: T, keys, W, port: T([W / 2 + 0.1, 0.75, 4.2]), notch };
+}
+
+// how many columns one key takes on the grid, at depth z of the base
+function keyStep(cam, T, z) {
+  const a = cam.proj(T([0, 1.5, z])), b = cam.proj(T([1.86, 1.5, z]));
+  return Math.abs(b[0] - a[0]);
 }
 
 // *-*-*-*-*-*-*-*-*-*-*-* the note on the bezel *-*-*-*-*-*-*-*-*-*-*-*
@@ -547,7 +562,7 @@ function addKeys(sc, T, xs, zs, hAt, opt) {
       const show = label && label !== ' ' && label !== '^' && (label.length === 1 || (opt && opt.words));
       if (show) {
         const lz = (c + e) / 2, h = hAt(lz) + kh * (1 - 0.85 * p);
-        sc.label(T([(a + b) / 2, h, lz]), label, { cls: p > 0.3 ? INK : DIM, bias: -10 });
+        sc.label(T([(a + b) / 2, h, lz]), label, { cls: p > 0.3 ? INK : DIM, bias: -10, center: label.length > 1 });
       }
       keys[label] = keys[label] || { x: (a + b) / 2, z: (c + e) / 2 };
       x += kw;
