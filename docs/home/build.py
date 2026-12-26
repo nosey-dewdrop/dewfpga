@@ -161,7 +161,7 @@ HCLI = [("h_install", "curl -fsSL https://dewfpga.noseydewdrop.com/install | bas
 def hcli(s):
     out = []
     for key, cmd in HCLI:
-        words = " ".join("<span>" + html.escape(w).replace("github.io/", "github.io/</span><wbr><span>") + "</span>" for w in cmd.split(" "))
+        words = " ".join("<span>" + html.escape(w).replace(".com/", ".com/</span><wbr><span>") + "</span>" for w in cmd.split(" "))
         out.append('        <div class="hc"><p class="c"># ' + html.escape(s[key]) + '</p><div class="k"><b class="p" aria-hidden="true">%</b>'
                    + "<code>" + words + '</code><button class="copy" type="button" data-cmd="' + html.escape(cmd, quote=True) + '">'
                    + html.escape(s["copy"]) + "</button></div></div>")
