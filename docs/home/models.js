@@ -307,6 +307,25 @@ function addBoard(sc, o, yaw, opt) {
   } else {
     flat([4.8, 4.35], [7.15, 6.7], MUTE);
   }
+  // the fpga's lid, a square inside its square, and the dot by its first pin
+  const mid = !!(opt && opt.mid);
+  if (near || mid) {
+    const yl = near ? y1 + 0.285 : y1;
+    const lid = [[5.2, 4.75], [6.75, 4.75], [6.75, 6.3], [5.2, 6.3]].map(([u, w]) => T([u, yl, w]));
+    sc.face(lid.reverse(), { cls: DIM, twoSided: true, bias: near ? -0.35 : 0.2 });
+    sc.label(T([5.0, yl, 4.55]), near ? 'o' : '.', { cls: FAINT, bias: -0.45 });
+    if (near && !(opt && opt.silk)) {
+      sc.label(T([5.97, yl, 5.5]), 'XILINX', { cls: DIM, bias: -0.6, center: true });
+    }
+    // two small chips: the usb bridge behind the prog port and the flash beside the fpga
+    for (const [a, b] of [[[1.15, 5.75], [2.15, 6.7]], [[7.9, 5.55], [8.75, 6.3]]]) {
+      if (near) {
+        B([a[0], y1, a[1]], [b[0], y1 + 0.12, b[1]]);
+      } else {
+        flat(a, b, DIM);
+      }
+    }
+  }
   // pmod headers, pins on top
   for (const [u0, u1, w0, w1] of [[11.15, 11.85, 1.6, 3.7], [11.15, 11.85, 4.1, 6.2], [0.25, 0.95, 1.6, 3.7], [0.25, 0.95, 4.1, 6.2]]) {
     if (near) {

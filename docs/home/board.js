@@ -112,9 +112,13 @@ function drawBoardFlat(g, st, L, small) {
   text(g, fc - 3, fy - 1, 'XILINX', MUTE);
   text(g, fc - 3, fy + 1, 'ARTIX-7', DIM);
   put(g, f.x0 + 3, f.y1 - 2, 'o', FAINT);
-  // the flash beside it
+  // the flash beside it, with legs like the bridge
   const fl = frameBox(g, X(7.9), Y(6.3), X(8.75), Y(5.55), DIM);
   put(g, fl.x0 + 1, fl.y1, '.', FAINT);
+  for (let y = fl.y0 + 1; y <= fl.y1; y += 1) {
+    put(g, fl.x0 - 1, y, '-', FAINT);
+    put(g, fl.x1 + 1, y, '-', FAINT);
+  }
   // pmod headers on both sides, twelve pins each
   for (const [u0, u1] of [[0.18, 0.98], [11.12, 11.92]]) {
     for (const [w0, w1] of [[1.55, 3.75], [4.05, 6.25]]) {
