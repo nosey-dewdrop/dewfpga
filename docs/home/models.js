@@ -158,7 +158,18 @@ function addKeys(sc, T, xs, zs, hAt, opt) {
       const show = label && label !== ' ' && label !== '^' && (label.length === 1 || (opt && opt.words));
       if (show) {
         const lz = (c + e) / 2, h = hAt(lz) + kh * (1 - 0.85 * p);
-        sc.label(T([(a + b) / 2, h, lz]), label, { cls: p > 0.3 ? INK : DIM, bias: -10, center: label.length > 1 });
+        const cls = p > 0.3 ? INK : DIM;
+        if (label.length === 1) {
+          sc.label(T([(a + b) / 2, h, lz]), label, { cls, bias: -10 });
+        } else {
+          // a name is left out where the frame would cut it in half
+          sc.custom(T([(a + b) / 2, h, lz]), (g, q) => {
+            const x = Math.round(q[0] - label.length / 2);
+            if (x >= 0 && x + label.length <= g.cols) {
+              text(g, x, Math.floor(q[1]), label, cls);
+            }
+          }, { bias: -10 });
+        }
       }
       keys[label] = keys[label] || { x: (a + b) / 2, z: (c + e) / 2 };
       x += kw;
