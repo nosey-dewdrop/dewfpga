@@ -25,6 +25,10 @@ jobs:
         working-directory: sim
         run: npm test
         env: { BROWSER: "${{ matrix.browser }}", E2E_OUT: "${{ runner.temp }}/web-e2e" }
+      - name: the 148 circuits of test/sv, the numbers the simulator page shows
+        working-directory: sim
+        run: node test/corpus-browser.mjs
+        env: { BROWSER: "${{ matrix.browser }}" }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "web-e2e-${{ matrix.browser }}", path: "${{ runner.temp }}/web-e2e" }

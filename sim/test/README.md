@@ -63,3 +63,9 @@ exported netlists and actual DigitalJS outputs. The macOS CI job runs it too.
 `lost-download-browser.mjs` cuts the engine's downloads off once and expects a clear message, the typed code kept
 and a working second run.
 `panels-browser.mjs` opens, closes, pulls and reloads the panels round the code.
+`below-browser.mjs` scrolls through the drawing under the workspace, down and back up, and compares the numbers on
+the page with `src/below/results.json`.
+`corpus-browser.mjs` is where those numbers come from. It puts the 148 circuits of `test/sv` through the simulator's own
+workers: does each compile as on the command line, does its own testbench say the same, and does the board's engine
+give the same outputs as Icarus over 256 steps of the same inputs. It fails when the page shows other numbers. It is
+not part of `npm test`, run it with `BROWSER=webkit` too; `PAGES` sets how many circuits run at once.

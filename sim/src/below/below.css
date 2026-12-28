@@ -1,0 +1,223 @@
+/* under the workspace: the circuit on its way to the board, and what the tests say */
+.below h2 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.below h3 {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-dim);
+  padding-bottom: 6px;
+}
+.scene {
+  height: 240vh;
+  margin-top: 48px;
+}
+.scene-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#scene-title {
+  width: 100%;
+}
+.scene-parts {
+  width: min(100%, calc((100svh - 118px) * 2.157));
+}
+.scene-parts {
+  display: grid;
+  grid-template-columns: 34fr 56fr 67fr;
+}
+.scene figure {
+  min-width: 0;
+}
+.scene svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.scene figcaption {
+  padding: 10px 28px 0 8px;
+  color: var(--ink-dim);
+}
+.scene text {
+  font: 16.4px var(--mono);
+  fill: var(--dim);
+  pointer-events: none;
+}
+.scene .b-hit {
+  fill: transparent;
+}
+.scene :is(.name, .b-name) {
+  fill: var(--ink-dim);
+}
+.scene :is(.b-faint, .lamp) {
+  fill: var(--faint);
+}
+.scene :is(.plain, .b-line, .cap, .knob) {
+  fill: var(--mute);
+}
+.scene :is(.key, .b-ink) {
+  fill: var(--ink);
+}
+.scene .digit {
+  fill: var(--seg-off);
+}
+.scene .ghost {
+  opacity: 0.28;
+}
+.scene .tone-sw {
+  fill: var(--blue);
+}
+.scene .tone-btn {
+  fill: var(--purple);
+}
+.scene :is(.tone-not, .tone-mux) {
+  fill: var(--pink);
+}
+.scene :is(.tone-led, .lamp.on) {
+  fill: var(--green);
+}
+.scene .lamp.on {
+  font-weight: 700;
+}
+.scene .knob {
+  transition: transform 0.12s;
+}
+.scene .knob.on {
+  fill: var(--ink);
+  transform: translateY(-38px);
+}
+.scene .cap.on {
+  fill: var(--ink);
+}
+/* a word has its colour once the drawing has reached its part */
+.scene [data-draw='code'] .part:not(.lit) text {
+  fill: var(--mute);
+}
+.scene [data-draw='code'] .part text,
+.scene .pin text {
+  transition: fill 0.15s;
+}
+.scene .pin:not(.lit) text {
+  fill: var(--ink-dim);
+}
+.scene[data-at='sw'] [data-part='sw'] text,
+.scene[data-at='btn'] [data-part='btn'] text,
+.scene[data-at='not'] [data-part='not'] text,
+.scene[data-at='mux'] [data-part='mux'] text,
+.scene[data-at='led'] [data-part='led'] text {
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+.tests {
+  padding: 40px 0 8px;
+}
+.tests-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 40px;
+  padding-top: 18px;
+}
+.tests-row b {
+  display: block;
+  font: 500 17px/24px var(--mono);
+  color: var(--green);
+}
+.tests-row p,
+.tests li {
+  color: var(--mute);
+}
+.tests-more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 40px;
+  padding-top: 30px;
+}
+.tests ul {
+  list-style: none;
+}
+.tests li {
+  padding-bottom: 5px;
+}
+.tests-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.tests :is(code, .num) {
+  font: 13px/1.5 var(--mono);
+}
+.tests .num {
+  color: var(--green);
+}
+.tests-code {
+  font: 13px/1.5 var(--mono);
+  color: var(--mute);
+  white-space: pre-wrap;
+  padding-bottom: 8px;
+}
+.tests-code i {
+  font-style: normal;
+  color: var(--red);
+}
+.tests-date {
+  padding-top: 18px;
+  color: var(--ink-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    height: auto;
+  }
+  .scene-stage {
+    position: static;
+    height: auto;
+  }
+  .scene .knob {
+    transition: none;
+  }
+}
+@media (max-width: 1000px) {
+  .tests-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 32px;
+  }
+}
+/* too narrow for the three side by side: each stands on its own and is drawn as it comes up */
+@media (max-width: 900px) {
+  .scene {
+    height: auto;
+    margin-top: 32px;
+  }
+  .scene-stage {
+    position: static;
+    height: auto;
+    display: block;
+  }
+  .scene-parts,
+  .tests-more {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .scene-parts {
+    width: min(100%, 620px);
+    margin: 0 auto;
+    padding-top: 12px;
+  }
+  .scene figcaption {
+    padding: 8px 0 0;
+  }
+}
+@media (max-width: 760px) {
+  .tests-row {
+    gap: 18px 20px;
+  }
+}

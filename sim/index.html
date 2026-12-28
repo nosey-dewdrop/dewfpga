@@ -124,11 +124,85 @@
       </div>
     </section>
   </div>
+
+  <div class="below">
+  <section class="scene" aria-labelledby="scene-title">
+    <div class="scene-stage">
+      <h2 id="scene-title">how does the code reach the board?</h2>
+      <div class="scene-parts">
+        <figure>
+          <svg data-draw="code" role="img" aria-label="led = btnC ? ~sw : sw in systemverilog, and its pins"></svg>
+          <figcaption>yosys reads it in your browser</figcaption>
+        </figure>
+        <figure>
+          <svg data-draw="gates" role="img" aria-label="sixteen inverters and a multiplexer that btnC switches"></svg>
+          <figcaption><code>~</code> becomes an inverter, <code>? :</code> a multiplexer, each 16 bits wide</figcaption>
+        </figure>
+        <figure>
+          <svg data-draw="board" role="img" aria-label="a basys 3 whose leds follow the switches"></svg>
+          <figcaption>the pins tie them to the switches and leds, the zip takes the files to a real board</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="tests" aria-labelledby="tests-title">
+    <h2 id="tests-title">does it do what the real tools do?</h2>
+    <div class="tests-row">
+      <div><h3>board</h3><b>{{board}}/{{read}}</b>
+        <p>circuits give the same outputs as icarus verilog, over 256 steps of the same switches and buttons, bit by
+          bit {{equal}}/{{compared}}</p></div>
+      <div><h3>compiling</h3><b>{{compile}}/{{circuits}}</b>
+        <p>circuits are taken or refused just as the dewfpga command line does it</p></div>
+      <div><h3>testbench</h3><b>{{testbench}}/{{circuits}}</b>
+        <p>circuits get the same answer from their own testbench as on the command line</p></div>
+      <div><h3>page</h3><b>{{checks}}/{{checks}}</b>
+        <p>checks of clicks, files, links and downloads, in chromium and again in webkit, the engine of safari</p></div>
+    </div>
+    <div class="tests-more">
+      <div>
+        <h3>some of the circuits, output bits equal to icarus</h3>
+        <ul class="tests-list">
+          <li>state machine with an enum <span class="num">4096/4096</span></li>
+          <li>clock divider and four digits <span class="num">3072/3072</span></li>
+          <li>signed multiply and compare <span class="num">5888/5888</span></li>
+          <li>rom from a .mem file <span class="num">4096/4096</span></li>
+          <li>ram, written on the clock <span class="num">3448/3448</span></li>
+          <li>shift register, 32 deep <span class="num">4049/4049</span></li>
+          <li>array of interfaces <span class="num">4096/4096</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>what does not work yet?</h3>
+        <ul>
+          <li>38 testbenches do not start, icarus cannot read things like <code>unique if</code>, <code>inside</code>
+            or modports. the command line rewrites them first, the browser does not</li>
+          <li>8 circuits the command line builds are refused, among them xilinx parts like <code>BUFG</code> and
+            <code>inv(a, b);</code> without a name</li>
+          <li>2 circuits use <code>inout</code> pins, this board has none</li>
+        </ul>
+      </div>
+      <div>
+        <h3>one it gets wrong</h3>
+        <pre class="tests-code">unique casez (sw[3:0])
+  4'b10??: led = 16'd1;
+  4'b??11: led = 16'd2;
+
+sw 1011   icarus led 01   board led <i>xx</i></pre>
+        <p>1011 fits both lines and <code>unique</code> promises that never happens. icarus takes the first one, the
+          board has no answer. the command line refuses this circuit</p>
+      </div>
+    </div>
+    <p class="tests-date"><a href="https://github.com/nosey-dewdrop/dewfpga/tree/main/test/sv">the 148 circuits</a>,
+      measured {{date}}</p>
+  </section>
+  </div>
 </main>
 <footer>
   <p>made by <a href="https://noseydewdrop.com">noseydewdrop</a></p>
   <p>your code stays in this browser, open source, <a href="./THIRD_PARTY_NOTICES.md">licences</a></p>
 </footer>
 <script type="module" src="/src/sim/main.js"></script>
+<script type="module" src="/src/below/main.js"></script>
 </body>
 </html>
