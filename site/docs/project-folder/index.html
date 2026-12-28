@@ -78,7 +78,7 @@ curl -L -o blink.zip https://dewfpga.noseydewdrop.com/blink.zip &amp;&amp; unzip
 <p>If you copied the Makefile from somewhere else and <code>make</code> says <code>missing separator</code>, the tabs became spaces: <a href="https://dewfpga.noseydewdrop.com/errors/missing-separator/">missing-separator</a>.</p>
 <p>Plug the board in over USB, switch it on, then from inside the folder:</p>
 <pre class="bash"><code>make check</code></pre>
-<pre><code>yosys            /opt/homebrew/bin/yosys
+<pre><code>yosys            /Users/you/fpga/yosys/bin/yosys
 iverilog         /opt/homebrew/bin/iverilog
 openFPGALoader   /opt/homebrew/bin/openFPGALoader
 nextpnr-xilinx   /Users/you/fpga/nextpnr-xilinx/build/nextpnr-xilinx

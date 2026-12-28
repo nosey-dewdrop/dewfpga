@@ -102,7 +102,7 @@ curl -fsSL https://dewfpga.noseydewdrop.com/install | bash
 
 It puts the CLI in `~/.dewfpga` (sha256 compared with `dewfpga.tgz.sha256`, an integrity check, not a signature), links `dewfpga` into
 Homebrew's bin and runs `dewfpga install`. Re-run the same line to update; `dewfpga uninstall`
-removes what the installer built in `~/fpga` (nextpnr-xilinx, prjxray, chipdb, venv, the log),
+removes what the installer built in `~/fpga` (yosys, nextpnr-xilinx, prjxray, chipdb, venv, the log),
 `~/.dewfpga` and the link, and leaves anything else in `~/fpga`. Requirements: macOS on Apple Silicon
 and Homebrew. The builds also need Apple's Command Line Tools (git, make, clang); the Homebrew installer
 puts them in when they are missing, and both installers check and print the one line to run if either
@@ -115,7 +115,7 @@ clones (1.5 GB, 1543 MB measured on 7 October) and is left as it is; `dewfpga un
 | Stage | Tool | From |
 |---|---|---|
 | simulation | iverilog | brew |
-| synthesis | yosys | brew |
+| synthesis | yosys 0.69 | source, pinned release |
 | place & route | nextpnr-xilinx | source, pinned commit |
 | fasm → frames | prjxray `fasm2frames` | source, pinned commit, venv |
 | frames → .bit | prjxray `xc7frames2bit` | source |
@@ -202,8 +202,8 @@ in the SystemVerilog DDCA teaches (every feature a switch, `--list` names them),
 run on it, the netlist is simulated with the same testbench, and the two traces are compared bit by bit. Its
 last line counts the outcomes (`ok`, `silent-wrong`, `refused-coded`, `refused-uncoded`, `crash`, `sim-refused`).
 
-Measured 2026-09-19 and 20 on an M2 with 8 GB: clean install 3 min 37 s to 4 min 17 s (three runs),
-about 0.3 GB on disk (237 MB measured on 7 October; the optional agent SDK adds 51 MB; about 1 GB while it
+Measured 2026-09-19 and 20 on an M2 with 8 GB: clean install 3 min 37 s to 4 min 17 s (three runs; since
+then Yosys and yosys-slang are compiled too, about 10 minutes more), about 0.3 GB on disk (the optional agent SDK adds 51 MB; about 1 GB while it
 builds, the installer asks for 2 GB free); second run 2.7 s; `bit` 4.6 s, peak 552 MB RAM; chipdb generation peak 859 MB RAM.
 On the board, 19 and 20 September, five designs: the blink template, switches to LEDs, the Lab 2
 adder/subtractor, the display counter and the traffic-light FSM, each built with `dewfpga flash`.

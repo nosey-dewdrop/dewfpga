@@ -27,10 +27,10 @@ The bundle ships nextpnr for the architectures that live in the main nextpnr rep
 
 ## What is the fix?
 
-Take Yosys, Icarus Verilog and openFPGALoader from Homebrew, and build nextpnr-xilinx from source.
+Take Icarus Verilog, openFPGALoader and the build tools from Homebrew, and build nextpnr-xilinx from source.
 
 ```copy
-brew install yosys openfpgaloader icarus-verilog cmake ninja eigen pkg-config python@3.14
+brew install openfpgaloader icarus-verilog cmake ninja eigen boost bison pkg-config python@3.14
 ```
 
 ```copy
@@ -679,7 +679,7 @@ The install has not run, was interrupted, or put the tools somewhere else (`FPGA
 dewfpga install
 ```
 
-It builds only what is missing (about 12 minutes from nothing). If you installed elsewhere, set `FPGA_HOME` to that folder.
+It builds only what is missing (about 20 minutes from nothing). If you installed elsewhere, set `FPGA_HOME` to that folder.
 
 ## yosys-slang-does-not-load
 step: check
@@ -697,7 +697,7 @@ ERROR [yosys-slang-does-not-load]: /Users/you/fpga/yosys-slang/build/slang.so wa
 
 ## Why does it happen?
 
-yosys-slang is a shared library that links against yosys' own headers and ABI; a new yosys from brew changes them, and the plugin fails to load. Without it, a design that yosys' own reader refuses (interfaces, unpacked arrays, foreach ...) stops with [second-reader-missing](/dewfpga/errors/second-reader-missing/).
+yosys-slang is a shared library that links against yosys' own headers and ABI; a new yosys from brew changes them, and the plugin fails to load. An install made before 28 December 2026 used Homebrew's yosys; since then the installer keeps its own yosys 0.69 in `~/fpga/yosys`, which `brew upgrade` does not touch. Without it, a design that yosys' own reader refuses (interfaces, unpacked arrays, foreach ...) stops with [second-reader-missing](/dewfpga/errors/second-reader-missing/).
 
 ## What is the fix?
 
@@ -708,21 +708,21 @@ dewfpga install
 ## fpga-home-unsafe
 step: check
 source: dewfpga uninstall
-title: ERROR [fpga-home-unsafe]: FPGA_HOME is /Users/you; refusing to delete that. Fix: remove the six entries by hand: nextpnr-xilinx yosys-slang prjxray chipdb venv install.log
+title: ERROR [fpga-home-unsafe]: FPGA_HOME is /Users/you; refusing to delete that. Fix: remove the seven entries by hand: nextpnr-xilinx yosys yosys-slang prjxray chipdb venv install.log
 summary: FPGA_HOME points at your home folder or /; uninstall deletes what install.sh put under FPGA_HOME and will not touch those.
 date: 2026-09-27
 
 ```
-ERROR [fpga-home-unsafe]: FPGA_HOME is /Users/you; refusing to delete that. Fix: remove the six entries by hand: nextpnr-xilinx yosys-slang prjxray chipdb venv install.log https://dewfpga.noseydewdrop.com/errors/fpga-home-unsafe/
+ERROR [fpga-home-unsafe]: FPGA_HOME is /Users/you; refusing to delete that. Fix: remove the seven entries by hand: nextpnr-xilinx yosys yosys-slang prjxray chipdb venv install.log https://dewfpga.noseydewdrop.com/errors/fpga-home-unsafe/
 ```
 
 ## Why does it happen?
 
-`uninstall` removes six entries under `FPGA_HOME` and then the folder if it is empty. With `FPGA_HOME=$HOME` it would work inside your home folder, so it stops.
+`uninstall` removes seven entries under `FPGA_HOME` and then the folder if it is empty. With `FPGA_HOME=$HOME` it would work inside your home folder, so it stops.
 
 ## What is the fix?
 
-Point it at the real install folder (the default is `~/fpga`), or remove the six entries yourself:
+Point it at the real install folder (the default is `~/fpga`), or remove the seven entries yourself:
 
 ```copy
 FPGA_HOME=~/fpga dewfpga uninstall
@@ -732,7 +732,7 @@ FPGA_HOME=~/fpga dewfpga uninstall
 step: check
 source: dewfpga uninstall
 title: note [no-install-found]: nothing to remove: no dewfpga install found in /Users/you/fpga (FPGA_HOME=/elsewhere dewfpga uninstall for one installed elsewhere).
-summary: Not an error: uninstall found none of the six entries install.sh writes under FPGA_HOME.
+summary: Not an error: uninstall found none of the seven entries install.sh writes under FPGA_HOME.
 date: 2026-09-27
 
 ```

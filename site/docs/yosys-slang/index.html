@@ -6,17 +6,17 @@
 <meta name="author" content="Damla Su Bilge">
 <link rel="author" href="https://noseydewdrop.com">
 <title>yosys-slang - How do you build the chain by hand? CS223 on a Mac, section 3.6</title>
-<meta name="description" content="The SystemVerilog reader. Homebrew&#x27;s Yosys 0.69 has no read_slang (yosys -p &#x27;help read_slang&#x27; prints No such command or cell type: read_slang), so the plugin is compiled against it.">
+<meta name="description" content="First Yosys itself, version 0.69. Homebrew carries only the newest one, and each new one can stop the plugin from compiling and change the messages dewfpga reads, so the chain keeps its own copy in…">
 <link rel="canonical" href="https://dewfpga.noseydewdrop.com/docs/yosys-slang/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="yosys-slang - How do you build the chain by hand? CS223 on a Mac, section 3.6">
-<meta property="og:description" content="The SystemVerilog reader. Homebrew&#x27;s Yosys 0.69 has no read_slang (yosys -p &#x27;help read_slang&#x27; prints No such command or cell type: read_slang), so the plugin is compiled against it.">
+<meta property="og:description" content="First Yosys itself, version 0.69. Homebrew carries only the newest one, and each new one can stop the plugin from compiling and change the messages dewfpga reads, so the chain keeps its own copy in…">
 <meta property="og:url" content="https://dewfpga.noseydewdrop.com/docs/yosys-slang/">
 <meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="yosys-slang - How do you build the chain by hand? CS223 on a Mac, section 3.6">
-<meta name="twitter:description" content="The SystemVerilog reader. Homebrew&#x27;s Yosys 0.69 has no read_slang (yosys -p &#x27;help read_slang&#x27; prints No such command or cell type: read_slang), so the plugin is compiled against it.">
+<meta name="twitter:description" content="First Yosys itself, version 0.69. Homebrew carries only the newest one, and each new one can stop the plugin from compiling and change the messages dewfpga reads, so the chain keeps its own copy in…">
 <meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
@@ -36,22 +36,35 @@
 <main class="wrap docs">
   <p class="eyebrow"><a href="/dewfpga/docs/">the guide</a> · <span class="step">3.6</span>How do you build the chain by hand?</p>
   <h1>yosys-slang</h1>
-<p>The SystemVerilog reader. Homebrew's Yosys 0.69 has no <code>read_slang</code> (<code>yosys -p 'help read_slang'</code> prints <code>No such command or cell type: read_slang</code>), so the plugin is compiled against it. About 4 minutes: the clone with its slang submodule, then 2 min 53 s of compiling with <code>-j2</code>.</p>
+<p>First Yosys itself, version 0.69. Homebrew carries only the newest one, and each new one can stop the plugin from compiling and change the messages dewfpga reads, so the chain keeps its own copy in <code>~/fpga/yosys</code> (4 min 30 s on an M6 with five jobs, 58 MB kept):</p>
+<pre class="bash"><code>mkdir -p ~/fpga/yosys/src &amp;&amp; cd ~/fpga/yosys/src
+curl -fsSLO https://github.com/YosysHQ/yosys/releases/download/v0.69/yosys.tar.gz
+echo &quot;6dad6412cae417f5a53e2c943c2aee160162cfc1bdd31669230da1b7e3522571  yosys.tar.gz&quot; | shasum -a 256 -c -
+tar -xzf yosys.tar.gz
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=&quot;$HOME/fpga/yosys&quot; \
+  -DYOSYS_USE_BUNDLED_LIBS=ON -DBISON_EXECUTABLE=&quot;$(brew --prefix)/opt/bison/bin/bison&quot; \
+  -DYOSYS_ENABLE_UNIT_TESTS=OFF -DYOSYS_WITHOUT_SLANG=ON -DYOSYS_WITHOUT_TCL=ON \
+  -DYOSYS_WITHOUT_READLINE=ON -DYOSYS_WITHOUT_EDITLINE=ON \
+  -DYOSYS_WITHOUT_ZLIB=ON -DYOSYS_WITHOUT_LIBFFI=ON
+ninja -C build -j3
+cmake --install build
+~/fpga/yosys/bin/yosys -V   # Yosys 0.69+post</code></pre>
+<p>Then the SystemVerilog reader. Yosys 0.69 has no <code>read_slang</code> (<code>yosys -p 'help read_slang'</code> prints <code>No such command or cell type: read_slang</code>), so the plugin is compiled against it. About 4 minutes: the clone with its slang submodule, then 2 min 53 s of compiling with <code>-j2</code>.</p>
 <pre class="bash"><code>cd ~/fpga
 git clone --recursive https://github.com/povik/yosys-slang.git
 cd yosys-slang
 git checkout 96767863835f3c862cea9c63052b2ce9d0b55884
 git submodule update --init --recursive
 cmake -B build . -DCMAKE_BUILD_TYPE=Release -DBUILD_AS_PLUGIN=ON \
-  -DYOSYS_CONFIG=&quot;$(brew --prefix)/bin/yosys-config&quot;
+  -DYOSYS_CONFIG=&quot;$HOME/fpga/yosys/bin/yosys-config&quot;
 make -C build -j2</code></pre>
 <p>Run <code>cmake</code> from inside the checkout, as written (<code>.</code> is the source): slang's own cmake asks <code>git remote get-url origin</code> in the current directory for the GitHub address of a header it downloads, and from any other directory the configure stops with <code>Failed to clone repository: 'MikePopoloski/regex.git'</code>. The last lines of the build:</p>
 <pre><code>[100%] Linking CXX shared library ../slang.so
 [100%] Built target yosys-slang</code></pre>
 <p>Check that Yosys loads it:</p>
-<pre class="bash"><code>yosys -m ~/fpga/yosys-slang/build/slang.so -p &#39;help read_slang&#39; | grep &#39;read_slang \[&#39;
+<pre class="bash"><code>~/fpga/yosys/bin/yosys -m ~/fpga/yosys-slang/build/slang.so -p &#39;help read_slang&#39; | grep &#39;read_slang \[&#39;
 #     read_slang [options] [filename]</code></pre>
-<p>The plugin is tied to the Yosys it was built against: after <code>brew upgrade yosys</code>, build it again (<code>rm -rf build</code>, then the <code>cmake</code> and <code>make</code> lines). The installer does this by itself: it keeps the <code>yosys -V</code> line it built for in <code>build/.dewfpga-yosys</code>, compiles the new plugin into <code>build.new/</code> and replaces <code>build/</code> only once Yosys loads the new <code>slang.so</code>, so a build that fails (no disk, no network) leaves the plugin you have in place. A <code>slang.so</code> built by hand with the lines above has no stamp; the installer loads it with <code>yosys -m</code>, and if <code>read_slang</code> is there it writes the stamp instead of building again. <code>dewfpga check</code> loads the plugin the same way each time it runs: a plugin that is there but no longer loads prints <code>does not load in Yosys 0.69+post (built for another yosys? dewfpga install rebuilds it)</code>, a missing one prints <code>MISSING (the SystemVerilog reader: dewfpga install builds it, about 4 min)</code>, and either way the check ends with <code>something is missing -&gt; dewfpga install</code> and exit 1. Without the plugin <code>make bit</code> still runs, on Yosys' own reader alone.</p>
+<p>The plugin is tied to the Yosys it was built against: with another Yosys, build it again (<code>rm -rf build</code>, then the <code>cmake</code> and <code>make</code> lines). The installer does this by itself: it keeps the <code>yosys -V</code> line it built for in <code>build/.dewfpga-yosys</code>, compiles the new plugin into <code>build.new/</code> and replaces <code>build/</code> only once Yosys loads the new <code>slang.so</code>, so a build that fails (no disk, no network) leaves the plugin you have in place. A <code>slang.so</code> built by hand with the lines above has no stamp; the installer loads it with <code>yosys -m</code>, and if <code>read_slang</code> is there it writes the stamp instead of building again. <code>dewfpga check</code> loads the plugin the same way each time it runs: a plugin that is there but no longer loads prints <code>does not load in Yosys 0.69+post (built for another yosys? dewfpga install rebuilds it)</code>, a missing one prints <code>MISSING (the SystemVerilog reader: dewfpga install builds it, about 4 min)</code>, and either way the check ends with <code>something is missing -&gt; dewfpga install</code> and exit 1. Without the plugin <code>make bit</code> still runs, on Yosys' own reader alone.</p>
 <hr>
 <p class="mute small">previous: <a href="/dewfpga/docs/build-by-hand/">3 How do you build the chain by hand?</a><br>
 next: <a href="/dewfpga/docs/project-folder/">4 What is in the project folder?</a><br>

@@ -101,7 +101,7 @@ curl -fsSL https://dewfpga.noseydewdrop.com/install | bash
 CLI'ı `~/.dewfpga`'ya koyar (sha256 `dewfpga.tgz.sha256` ile karşılaştırılır; bu bir bütünlük
 kontrolü, imza değil), `dewfpga`'yı Homebrew'un bin klasörüne bağlar ve `dewfpga install`'u
 çalıştırır. Güncellemek için aynı satırı tekrar çalıştır. `dewfpga uninstall` kurulumun
-`~/fpga`'da ürettiklerini (nextpnr-xilinx, prjxray, chipdb, venv, log), `~/.dewfpga`'yı ve
+`~/fpga`'da ürettiklerini (yosys, nextpnr-xilinx, prjxray, chipdb, venv, log), `~/.dewfpga`'yı ve
 linki siler; `~/fpga`'daki başka dosyalara dokunmaz. Gerekenler: Apple Silicon'da macOS ve
 Homebrew. Derlemeler Apple'ın Command Line Tools'unu da ister (git, make, clang); Homebrew'un
 kurucusu eksikse onları kendi kurar, iki kurucu da kontrol eder ve biri eksikse ya da Homebrew
@@ -114,7 +114,7 @@ klonlarını (1.5 GB, 7 Ekim'de ölçülen 1543 MB) tutar ve olduğu gibi bırak
 | Aşama | Araç | Nereden |
 |---|---|---|
 | simülasyon | iverilog | brew |
-| sentez | yosys | brew |
+| sentez | yosys 0.69 | kaynaktan, sabit sürüm |
 | place & route | nextpnr-xilinx | kaynaktan, sabit commit |
 | fasm → frames | prjxray `fasm2frames` | kaynaktan, sabit commit, venv |
 | frames → .bit | prjxray `xc7frames2bit` | kaynaktan |
@@ -202,7 +202,7 @@ SystemVerilog'da rastgele bir tasarım yazar (her dil özelliği bir anahtar, `-
 Son satırı sonuçları sayar (`ok`, `silent-wrong`, `refused-coded`, `refused-uncoded`, `crash`, `sim-refused`).
 
 2026-09-19 ve 20'de 8 GB'lık bir M2'de ölçüldü: temiz kurulum 3 dk 37 sn ile 4 dk 17 sn
-arası (üç koşu), diskte yaklaşık 0.3 GB (7 Ekim'de ölçülen 237 MB; isteğe bağlı ajan SDK'sı 51 MB ekler;
+arası (üç koşu; o günden beri Yosys ve yosys-slang da derleniyor, yaklaşık 10 dakika ekler), diskte yaklaşık 0.3 GB (isteğe bağlı ajan SDK'sı 51 MB ekler;
 derlerken yaklaşık 1 GB, kurucu 2 GB boş yer ister); ikinci koşu 2.7 sn; `bit` 4.6 sn, tepe 552 MB RAM; chipdb üretimi
 tepe 859 MB RAM. Kartta, 19 ve 20 Eylül'de beş tasarım: blink şablonu, anahtardan LED'e,
 Lab 2 toplayıcı/çıkarıcı, ekran sayacı ve trafik ışığı FSM'i, her biri `dewfpga flash` ile.

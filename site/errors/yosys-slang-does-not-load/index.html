@@ -40,7 +40,7 @@
 <pre><code>  ✗ yosys-slang      /Users/you/fpga/yosys-slang/build/slang.so does not load in Yosys 0.69
 ERROR [yosys-slang-does-not-load]: /Users/you/fpga/yosys-slang/build/slang.so was built for another yosys (brew upgrade yosys leaves it behind), so the SystemVerilog yosys&#39; own reader refuses would not build. Fix: dewfpga install  (it rebuilds the reader, about 4 min). https://dewfpga.noseydewdrop.com/errors/yosys-slang-does-not-load/</code></pre>
 <h2 id="why-does-it-happen">Why does it happen?</h2>
-<p>yosys-slang is a shared library that links against yosys' own headers and ABI; a new yosys from brew changes them, and the plugin fails to load. Without it, a design that yosys' own reader refuses (interfaces, unpacked arrays, foreach ...) stops with <a href="/dewfpga/errors/second-reader-missing/">second-reader-missing</a>.</p>
+<p>yosys-slang is a shared library that links against yosys' own headers and ABI; a new yosys from brew changes them, and the plugin fails to load. An install made before 28 December 2026 used Homebrew's yosys; since then the installer keeps its own yosys 0.69 in <code>~/fpga/yosys</code>, which <code>brew upgrade</code> does not touch. Without it, a design that yosys' own reader refuses (interfaces, unpacked arrays, foreach ...) stops with <a href="/dewfpga/errors/second-reader-missing/">second-reader-missing</a>.</p>
 <h2 id="what-is-the-fix">What is the fix?</h2>
 <pre data-copy="1"><code>dewfpga install</code></pre>
 <h2 id="which-command-prints-it">Which command prints it?</h2>

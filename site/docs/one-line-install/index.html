@@ -6,17 +6,17 @@
 <meta name="author" content="Damla Su Bilge">
 <link rel="author" href="https://noseydewdrop.com">
 <title>How do you install it in one line? CS223 on a Mac without Vivado, section 2</title>
-<meta name="description" content="3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling), 1.4…">
+<meta name="description" content="3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling) and…">
 <link rel="canonical" href="https://dewfpga.noseydewdrop.com/docs/one-line-install/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How do you install it in one line? CS223 on a Mac without Vivado, section 2">
-<meta property="og:description" content="3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling), 1.4…">
+<meta property="og:description" content="3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling) and…">
 <meta property="og:url" content="https://dewfpga.noseydewdrop.com/docs/one-line-install/">
 <meta property="og:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <meta property="og:site_name" content="dewfpga">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How do you install it in one line? CS223 on a Mac without Vivado, section 2">
-<meta name="twitter:description" content="3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling), 1.4…">
+<meta name="twitter:description" content="3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling) and…">
 <meta name="twitter:image" content="https://dewfpga.noseydewdrop.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%235b2fc9'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/dewfpga/s.css">
@@ -37,7 +37,7 @@
   <p class="eyebrow"><a href="/dewfpga/docs/">the guide</a> · <span class="step">2</span>How do you run CS223 labs on a Mac without Vivado?</p>
   <h1>How do you install it in one line?</h1>
 <pre class="bash"><code>curl -fsSL https://dewfpga.noseydewdrop.com/install | bash</code></pre>
-<p>3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling), 1.4 GB downloaded, about 0.3 GB kept on disk (237 MB measured on 7 October; the optional agent SDK adds 51 MB), about 1 GB while it builds, the installer asks for 2 GB free; on slow wifi it takes longer, and it prints progress the whole time. It never asks for a password. It puts the <code>dewfpga</code> command into <code>~/.dewfpga</code> (its sha256 is compared with <code>dewfpga.noseydewdrop.com/dewfpga.tgz.sha256</code>, so a broken download stops here), links it into Homebrew's bin, installs Yosys, openFPGALoader, Icarus Verilog and the build tools of section 3.1 through Homebrew, and builds nextpnr-xilinx, prjxray and the yosys-slang plugin (section 3.6) into <code>~/fpga</code> at the three commits in section 9. Nothing touches your system Python. The last lines it prints:</p>
+<p>3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of compiling) and Yosys itself, compiled since 28 December (4 min 30 s on an M6 with five jobs, longer on an older Mac), 1.4 GB downloaded, about 0.3 GB kept on disk (the optional agent SDK adds 51 MB), about 1 GB while it builds, the installer asks for 2 GB free; on slow wifi it takes longer, and it prints progress the whole time. It never asks for a password. It puts the <code>dewfpga</code> command into <code>~/.dewfpga</code> (its sha256 is compared with <code>dewfpga.noseydewdrop.com/dewfpga.tgz.sha256</code>, so a broken download stops here), links it into Homebrew's bin, installs openFPGALoader, Icarus Verilog and the build tools of section 3.1 through Homebrew, and builds Yosys, nextpnr-xilinx, prjxray and the yosys-slang plugin (section 3.6) into <code>~/fpga</code> at the three commits in section 9. Nothing touches your system Python. The last lines it prints:</p>
 <pre><code>all good.
 
 Total: 217 s. Log: /Users/you/fpga/install.log
@@ -49,7 +49,7 @@ bash install.sh</code></pre>
 <p>Check that every piece is there:</p>
 <pre class="bash"><code>dewfpga check</code></pre>
 <pre><code>dewfpga check  (FPGA_HOME=/Users/you/fpga)
-  ✓ yosys            /opt/homebrew/bin/yosys
+  ✓ yosys            /Users/you/fpga/yosys/bin/yosys
   ✓ yosys-slang      /Users/you/fpga/yosys-slang/build/slang.so
   ✓ iverilog         /opt/homebrew/bin/iverilog
   ✓ openFPGALoader   /opt/homebrew/bin/openFPGALoader

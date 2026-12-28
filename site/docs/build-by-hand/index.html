@@ -44,12 +44,11 @@
   |-&gt; fasm2frames      -&gt; configuration frames
   |-&gt; xc7frames2bit    -&gt; your_design.bit
   `-&gt; openFPGALoader   -&gt; the board, over USB</code></pre>
-<p>Three come from Homebrew, three you compile (nextpnr-xilinx, prjxray, and the yosys-slang plugin that Yosys loads to read SystemVerilog), and fasm2frames is a Python script inside the prjxray checkout. nextpnr also needs a chip database, generated once by another Python script. Everything lands in <code>~/fpga</code>: about 0.3 GB with the installer (237 MB measured on 7 October; it deletes the clones and build trees after each build; the optional agent SDK adds 51 MB), 1.76 GB with the full clones below until section 3.7 removes what the builds no longer need. The Makefile in section 4 expects exactly this layout: <code>~/fpga/venv</code>, <code>~/fpga/nextpnr-xilinx/build</code>, <code>~/fpga/chipdb/xc7a35t.bin</code>, <code>~/fpga/prjxray</code>, <code>~/fpga/yosys-slang/build/slang.so</code>.</p>
+<p>Two come from Homebrew, four you compile (nextpnr-xilinx, prjxray, Yosys, and the yosys-slang plugin that Yosys loads to read SystemVerilog), and fasm2frames is a Python script inside the prjxray checkout. nextpnr also needs a chip database, generated once by another Python script. Everything lands in <code>~/fpga</code>: about 0.3 GB with the installer (it deletes the clones and build trees after each build; the optional agent SDK adds 51 MB), 1.76 GB with the full clones below until section 3.7 removes what the builds no longer need. The Makefile in section 4 expects exactly this layout: <code>~/fpga/venv</code>, <code>~/fpga/nextpnr-xilinx/build</code>, <code>~/fpga/chipdb/xc7a35t.bin</code>, <code>~/fpga/prjxray</code>, <code>~/fpga/yosys/bin</code>, <code>~/fpga/yosys-slang/build/slang.so</code>.</p>
 <h2 id="31-homebrew-packages">3.1 Homebrew packages</h2>
-<pre class="bash"><code>brew install yosys openfpgaloader icarus-verilog cmake ninja eigen pkg-config python@3.14</code></pre>
-<p>The first three are tools from the diagram; the rest are what the two builds below need. A few hundred MB. Check:</p>
-<pre class="bash"><code>yosys -V                   # Yosys 0.69+post
-openFPGALoader --Version   # v1.1.1
+<pre class="bash"><code>brew install openfpgaloader icarus-verilog cmake ninja eigen boost bison pkg-config python@3.14</code></pre>
+<p>The first two are tools from the diagram; the rest are what the builds below need. A few hundred MB. Check:</p>
+<pre class="bash"><code>openFPGALoader --Version   # v1.1.1
 iverilog -V | head -1      # Icarus Verilog version 13.0 (stable)</code></pre>
 <p>Newer numbers are expected; only the ones in section 9 were tested.</p>
 <h2 id="32-python-venv">3.2 Python venv</h2>
@@ -103,13 +102,14 @@ cmake --build build --target xc7frames2bit -j3</code></pre>
 <pre class="bash"><code>ls ~/fpga/prjxray/build/tools/xc7frames2bit ~/fpga/prjxray/utils/fasm2frames.py</code></pre>
 <p>Both paths print back. The full check is <code>make check</code> in section 4, one line per tool.</p>
 <h2 id="36-yosys-slang">3.6 yosys-slang</h2>
-<p>The SystemVerilog reader. On its own page: <a href="/dewfpga/docs/yosys-slang/">3.6 yosys-slang</a>.</p>
+<p>First Yosys itself, version 0.69. On its own page: <a href="/dewfpga/docs/yosys-slang/">3.6 yosys-slang</a>.</p>
 <h2 id="37-what-can-go-after-the-builds">3.7 What can go after the builds?</h2>
-<p>The chain that runs is 237 MB (measured with <code>du</code> on 7 October 2026); the rest of the 1.76 GB is clones and build trees. The installer deletes them after each build. By hand, keep these and delete the rest of the four checkouts (every <code>.git</code>, the <code>build/</code> trees around the files below, the other devices under <code>prjxray-db</code>):</p>
+<p>The chain that runs is about 0.3 GB; the rest is clones and build trees. The installer deletes them after each build. By hand, keep these and delete the rest of the checkouts (every <code>.git</code>, the <code>build/</code> trees around the files below, the other devices under <code>prjxray-db</code>):</p>
 <ul>
 <li><code>nextpnr-xilinx/build/nextpnr-xilinx</code> (3 MB) and <code>chipdb/</code> (89 MB)</li>
 <li><code>nextpnr-xilinx/xilinx/external/prjxray-db/artix7/</code> without <code>xc7a100t</code>, <code>xc7a200t</code>, <code>gridinfo</code> and <code>harness</code> (83 MB): fasm2frames reads the xc7a35t part from it (<code>XRAYDB</code> in the Makefile)</li>
 <li><code>prjxray/utils/</code>, <code>prjxray/prjxray/</code> and <code>prjxray/build/tools/xc7frames2bit</code> (2 MB): fasm2frames, the package the venv imports, the bit writer</li>
+<li><code>yosys/bin/</code> and <code>yosys/share/</code> (58 MB)</li>
 <li><code>yosys-slang/build/slang.so</code> (9 MB)</li>
 <li><code>venv/</code> (52 MB)</li>
 </ul>

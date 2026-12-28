@@ -71,14 +71,14 @@ jobs:
 
   macos-arm64:
     runs-on: macos-15          # Apple Silicon runner
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - run: brew install shellcheck
       - name: install toolchain from scratch
         run: ./install.sh
-      - name: yosys-slang plugin loads in the brew yosys (install.sh step 6; test/sv/expect.tsv assumes it)
-        run: yosys -m ~/fpga/yosys-slang/build/slang.so -p 'help read_slang' | grep 'read_slang \['
+      - name: yosys-slang plugin loads in the yosys the installer built (test/sv/expect.tsv assumes it)
+        run: ~/fpga/yosys/bin/yosys -m ~/fpga/yosys-slang/build/slang.so -p 'help read_slang' | grep 'read_slang \['
       - name: test suite (CLI, then the SystemVerilog probes in test/sv)
         run: test/run.sh
         env: { SV_OUT: "${{ runner.temp }}/sv-results.tsv", DEWFPGA_MCP_REQUIRE_SDK: "1" }

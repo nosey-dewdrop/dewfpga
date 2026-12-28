@@ -28,6 +28,8 @@ export DEWFPGA_SKIP_MCP=1
 LIST=0; case ${1:-} in --list) LIST=1 ;; "") ;; *) echo "usage: test/run.sh [--list]   (ONLY=regex, FULL=1, SV_OUT=file in the environment)" >&2; exit 2 ;; esac
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CLI="$ROOT/bin/dewfpga"
+# the yosys the CLI builds with, for the checks that call yosys themselves
+export PATH="${FPGA_HOME:-$HOME/fpga}/yosys/bin:$PATH"
 # the checks below cd around, so a relative SV_OUT is made absolute here, against the caller's folder
 case ${SV_OUT:-} in ""|/*) ;; *) SV_OUT="$PWD/$SV_OUT" ;; esac
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
@@ -286,7 +288,7 @@ PYTHON
 check "nextpnr's own 'does not have a pin named' line gets the code and the XDC line" "cd '$T/lp' && ! nopins >out 2>&1 && grep -q \"^ERROR: Unable to constrain IO 'clk', device does not have a pin named 'w5'\" out && grep -q '^blink.xdc:5: ERROR \[no-such-pin\]: w5 is not an I/O pin of the Basys3' out && [ ! -e blink.bit ]"
 check "nextpnr's own 'already bound to cell' line gets the code pin-used-twice and the XDC line" "cd '$T/tp' && ! nopins >out 2>&1 && grep -q \"cannot be bound to bel 'IOB_X0Y3/IOB33/PAD' since it is already bound to cell\" out && grep -qE '^blink.xdc:(5|27): ERROR \[pin-used-twice\]: (clk and led\[0\]|led\[0\] and clk) are on the same pin' out && [ ! -e blink.bit ]"
 # uninstall, from a copy of the CLI: the real one may be what Homebrew's bin/dewfpga links to, and uninstall
-# removes that link when it points at the CLI that runs (a fake FPGA_HOME holds three of the six entries and a file of the student's)
+# removes that link when it points at the CLI that runs (a fake FPGA_HOME holds three of the seven entries and a file of the student's)
 un_copy() { rm -rf "$T/un" && mkdir -p "$T/un" && cp -R "$ROOT/bin" "$ROOT/package.json" "$T/un/" && cp "$ROOT/.fpga_home" "$T/un/" 2>/dev/null || true; }
 # the lines name the folder uninstall resolved (physical path, /private/var on macos); the harness holds the symlinked one
 un_basic() {
@@ -1156,7 +1158,7 @@ fi
 
 if [ "$LIST" = 1 ] || [ "${FULL:-}" = 1 ]; then
     sec "== clean install into temp FPGA_HOME"
-    # the install's step 7 writes $T/fresh into $ROOT/.fpga_home; what the tree had is put back at the end (also on
+    # the install's step 8 writes $T/fresh into $ROOT/.fpga_home; what the tree had is put back at the end (also on
     # Ctrl-C), so a FULL run does not leave the CLI pointing at the folder the uninstall check deletes
     if [ "$LIST" != 1 ]; then
         if [ -e "$ROOT/.fpga_home" ]; then cp "$ROOT/.fpga_home" "$T/fpga_home.saved"; else rm -f "$T/fpga_home.saved"; fi

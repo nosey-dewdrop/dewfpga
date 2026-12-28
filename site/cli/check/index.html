@@ -45,7 +45,7 @@
 <h2 id="guide">What does the guide say?</h2>
 <pre><code>dewfpga check</code></pre>
 <pre><code>dewfpga check  (FPGA_HOME=/Users/you/fpga)
-  ✓ yosys            /opt/homebrew/bin/yosys
+  ✓ yosys            /Users/you/fpga/yosys/bin/yosys
   ✓ yosys-slang      /Users/you/fpga/yosys-slang/build/slang.so
   ✓ iverilog         /opt/homebrew/bin/iverilog
   ✓ openFPGALoader   /opt/homebrew/bin/openFPGALoader
@@ -58,7 +58,7 @@
 all good.</code></pre>
 <pre><code>dewfpga check                       is every piece in place</code></pre>
 <p class="mute small">From section 2, <a href="/dewfpga/docs/one-line-install/">How do you install it in one line?</a>.</p>
-<p>The plugin is tied to the Yosys it was built against: after <code>brew upgrade yosys</code>, build it again (<code>rm -rf build</code>, then the <code>cmake</code> and <code>make</code> lines). The installer does this by itself: it keeps the <code>yosys -V</code> line it built for in <code>build/.dewfpga-yosys</code>, compiles the new plugin into <code>build.new/</code> and replaces <code>build/</code> only once Yosys loads the new <code>slang.so</code>, so a build that fails (no disk, no network) leaves the plugin you have in place. A <code>slang.so</code> built by hand with the lines above has no stamp; the installer loads it with <code>yosys -m</code>, and if <code>read_slang</code> is there it writes the stamp instead of building again. <code>dewfpga check</code> loads the plugin the same way each time it runs: a plugin that is there but no longer loads prints <code>does not load in Yosys 0.69+post (built for another yosys? dewfpga install rebuilds it)</code>, a missing one prints <code>MISSING (the SystemVerilog reader: dewfpga install builds it, about 4 min)</code>, and either way the check ends with <code>something is missing -&gt; dewfpga install</code> and exit 1. Without the plugin <code>make bit</code> still runs, on Yosys' own reader alone.</p>
+<p>The plugin is tied to the Yosys it was built against: with another Yosys, build it again (<code>rm -rf build</code>, then the <code>cmake</code> and <code>make</code> lines). The installer does this by itself: it keeps the <code>yosys -V</code> line it built for in <code>build/.dewfpga-yosys</code>, compiles the new plugin into <code>build.new/</code> and replaces <code>build/</code> only once Yosys loads the new <code>slang.so</code>, so a build that fails (no disk, no network) leaves the plugin you have in place. A <code>slang.so</code> built by hand with the lines above has no stamp; the installer loads it with <code>yosys -m</code>, and if <code>read_slang</code> is there it writes the stamp instead of building again. <code>dewfpga check</code> loads the plugin the same way each time it runs: a plugin that is there but no longer loads prints <code>does not load in Yosys 0.69+post (built for another yosys? dewfpga install rebuilds it)</code>, a missing one prints <code>MISSING (the SystemVerilog reader: dewfpga install builds it, about 4 min)</code>, and either way the check ends with <code>something is missing -&gt; dewfpga install</code> and exit 1. Without the plugin <code>make bit</code> still runs, on Yosys' own reader alone.</p>
 <p class="mute small">From section 3.6, <a href="/dewfpga/docs/yosys-slang/">yosys-slang</a>.</p>
 <h2 id="agents">How does a coding agent call it?</h2>
 <p><code>dewfpga check --json</code>, <code>dewfpga sim [top] --json</code>, <code>dewfpga bit [top] --json</code> and <code>dewfpga flash [top] --json</code> print exactly one JSON object on stdout. Text commands retain their existing output. <code>flash</code> programs attached hardware; request it only when the user has authorized programming the board.</p>
@@ -90,7 +90,7 @@ all good.</code></pre>
 <li><a href="/dewfpga/errors/toolchain-not-installed/">toolchain-not-installed</a>: nextpnr-xilinx, the chip database or another tool is not under FPGA_HOME; the build needs all of them.</li>
 <li><a href="/dewfpga/errors/yosys-slang-does-not-load/">yosys-slang-does-not-load</a>: The second reader is a plugin compiled against one yosys; after brew upgrade yosys it no longer loads.</li>
 <li><a href="/dewfpga/errors/fpga-home-unsafe/">fpga-home-unsafe</a>: FPGA_HOME points at your home folder or /; uninstall deletes what install.sh put under FPGA_HOME and will not touch those.</li>
-<li><a href="/dewfpga/errors/no-install-found/">no-install-found</a>: Not an error: uninstall found none of the six entries install.sh writes under FPGA_HOME.</li>
+<li><a href="/dewfpga/errors/no-install-found/">no-install-found</a>: Not an error: uninstall found none of the seven entries install.sh writes under FPGA_HOME.</li>
 </ul>
 <h2 id="patch-notes">Which patch notes name it?</h2>
 <ul>

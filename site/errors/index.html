@@ -133,12 +133,12 @@
     <p>dewfpga check. The second reader is a plugin compiled against one yosys; after brew upgrade yosys it no longer loads.</p>
   </div>
   <div class="err">
-    <span class="step">check</span><a class="title" href="/dewfpga/errors/fpga-home-unsafe/">ERROR [fpga-home-unsafe]: FPGA_HOME is /Users/you; refusing to delete that. Fix: remove the six entries by hand: nextpnr-xilinx yosys-slang prjxray chipdb venv install.log</a>
+    <span class="step">check</span><a class="title" href="/dewfpga/errors/fpga-home-unsafe/">ERROR [fpga-home-unsafe]: FPGA_HOME is /Users/you; refusing to delete that. Fix: remove the seven entries by hand: nextpnr-xilinx yosys yosys-slang prjxray chipdb venv install.log</a>
     <p>dewfpga uninstall. FPGA_HOME points at your home folder or /; uninstall deletes what install.sh put under FPGA_HOME and will not touch those.</p>
   </div>
   <div class="err">
     <span class="step">check</span><a class="title" href="/dewfpga/errors/no-install-found/">note [no-install-found]: nothing to remove: no dewfpga install found in /Users/you/fpga (FPGA_HOME=/elsewhere dewfpga uninstall for one installed elsewhere).</a>
-    <p>dewfpga uninstall. Not an error: uninstall found none of the six entries install.sh writes under FPGA_HOME.</p>
+    <p>dewfpga uninstall. Not an error: uninstall found none of the seven entries install.sh writes under FPGA_HOME.</p>
   </div>
   <div class="err">
     <span class="step">bit</span><a class="title" href="/dewfpga/errors/explicit-port/">SevSeg_4digit.sv:42: note [explicit-port]: wrote the port as a plain name:  a, b, c, d, e, f, g, dp,</a>

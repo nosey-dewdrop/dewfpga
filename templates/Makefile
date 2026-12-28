@@ -46,6 +46,8 @@ PART    := xc7a35tcpg236-1
 FPGA    ?= $(or $(FPGA_HOME),$(HOME)/fpga)
 NEXTPNR := $(FPGA)/nextpnr-xilinx/build/nextpnr-xilinx
 CHIPDB  := $(FPGA)/chipdb/xc7a35t.bin
+# the yosys the installer (or section 3.6 of the guide) built, before any other on the PATH
+export PATH := $(FPGA)/yosys/bin:$(PATH)
 XRAYDB  := $(FPGA)/nextpnr-xilinx/xilinx/external/prjxray-db/artix7
 PY      := $(FPGA)/venv/bin/python
 F2F     := $(FPGA)/prjxray/utils/fasm2frames.py

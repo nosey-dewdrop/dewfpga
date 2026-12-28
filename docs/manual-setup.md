@@ -10,9 +10,9 @@ go in, or the installer refuses your machine.
 | | one line | by hand |
 |---|---|---|
 | do | section 1, then 2, then 5 to 8 | section 1, then 3, then 4 to 8 |
-| time after section 1 | one command; 3 min 37 s to 4 min 17 s on the tested machine plus about 4 minutes for yosys-slang, 1.4 GB downloaded, about 0.3 GB kept (237 MB measured on 7 October; the optional agent SDK adds 51 MB) | 6 steps; about 8 minutes of compiling plus 1.76 GB of full clones, call it 25 minutes |
+| time after section 1 | one command; 3 min 37 s to 4 min 17 s on the tested machine plus about 10 minutes for Yosys and yosys-slang, more on an older Mac, 1.4 GB downloaded, about 0.3 GB kept (the optional agent SDK adds 51 MB) | 6 steps; about 13 minutes of compiling plus 1.76 GB of full clones, call it 30 minutes |
 | you get | the `dewfpga` command | the same tools plus a Makefile you own |
-| tool versions | three pinned commits, Homebrew versions in section 9 | the same three commits, typed by you |
+| tool versions | three pinned commits and Yosys 0.69, Homebrew versions in section 9 | the same four, typed by you |
 
 Section 4 is the Makefile project the by-hand path uses. Sections 5 to 8 are for both:
 your own lab, VS Code, the course files that break, what this chain cannot do.
@@ -95,13 +95,13 @@ curl -fsSL https://dewfpga.noseydewdrop.com/install | bash
 
 3 min 37 s to 4 min 17 s over three runs on the tested machine, plus about 4 minutes for the
 yosys-slang step added on 27 September (measured on its own: 70 s of clone, 2 min 53 s of
-compiling), 1.4 GB downloaded, about 0.3 GB kept on disk (237 MB measured on 7 October; the optional agent
-SDK adds 51 MB), about 1 GB while it builds, the installer asks for 2 GB free; on slow
+compiling) and Yosys itself, compiled since 28 December (4 min 30 s on an M6 with five jobs, longer on an older Mac),
+1.4 GB downloaded, about 0.3 GB kept on disk (the optional agent SDK adds 51 MB), about 1 GB while it builds, the installer asks for 2 GB free; on slow
 wifi it takes longer, and it prints progress the whole time. It never asks for a password. It puts the
 `dewfpga` command into `~/.dewfpga` (its sha256 is compared with
 `dewfpga.noseydewdrop.com/dewfpga.tgz.sha256`, so a broken download stops here),
-links it into Homebrew's bin, installs Yosys, openFPGALoader, Icarus Verilog and the build
-tools of section 3.1 through Homebrew, and builds nextpnr-xilinx, prjxray and the yosys-slang
+links it into Homebrew's bin, installs openFPGALoader, Icarus Verilog and the build
+tools of section 3.1 through Homebrew, and builds Yosys, nextpnr-xilinx, prjxray and the yosys-slang
 plugin (section 3.6) into `~/fpga` at the three commits in section 9. Nothing touches your system Python. The last lines it prints:
 
 ```
@@ -127,7 +127,7 @@ dewfpga check
 
 ```
 dewfpga check  (FPGA_HOME=/Users/you/fpga)
-  ✓ yosys            /opt/homebrew/bin/yosys
+  ✓ yosys            /Users/you/fpga/yosys/bin/yosys
   ✓ yosys-slang      /Users/you/fpga/yosys-slang/build/slang.so
   ✓ iverilog         /opt/homebrew/bin/iverilog
   ✓ openFPGALoader   /opt/homebrew/bin/openFPGALoader
@@ -279,26 +279,25 @@ your_design.sv
   `-> openFPGALoader   -> the board, over USB
 ```
 
-Three come from Homebrew, three you compile (nextpnr-xilinx, prjxray, and the yosys-slang
+Two come from Homebrew, four you compile (nextpnr-xilinx, prjxray, Yosys, and the yosys-slang
 plugin that Yosys loads to read SystemVerilog), and fasm2frames is a Python script inside the
 prjxray checkout. nextpnr also needs a chip database, generated once by another Python
-script. Everything lands in `~/fpga`: about 0.3 GB with the installer (237 MB measured on 7 October; it deletes
+script. Everything lands in `~/fpga`: about 0.3 GB with the installer (it deletes
 the clones and build trees after each build; the optional agent SDK adds 51 MB), 1.76 GB with the full
 clones below until section 3.7 removes what the builds no longer need. The Makefile in section 4 expects exactly this layout:
 `~/fpga/venv`, `~/fpga/nextpnr-xilinx/build`, `~/fpga/chipdb/xc7a35t.bin`, `~/fpga/prjxray`,
-`~/fpga/yosys-slang/build/slang.so`.
+`~/fpga/yosys/bin`, `~/fpga/yosys-slang/build/slang.so`.
 
 ### 3.1 Homebrew packages
 
 ```bash
-brew install yosys openfpgaloader icarus-verilog cmake ninja eigen pkg-config python@3.14
+brew install openfpgaloader icarus-verilog cmake ninja eigen boost bison pkg-config python@3.14
 ```
 
-The first three are tools from the diagram; the rest are what the two builds below need.
+The first two are tools from the diagram; the rest are what the builds below need.
 A few hundred MB. Check:
 
 ```bash
-yosys -V                   # Yosys 0.69+post
 openFPGALoader --Version   # v1.1.1
 iverilog -V | head -1      # Icarus Verilog version 13.0 (stable)
 ```
@@ -408,7 +407,26 @@ tool.
 
 ### 3.6 yosys-slang
 
-The SystemVerilog reader. Homebrew's Yosys 0.69 has no `read_slang`
+First Yosys itself, version 0.69. Homebrew carries only the newest one, and each new one can stop
+the plugin from compiling and change the messages dewfpga reads, so the chain keeps its own copy in
+`~/fpga/yosys` (4 min 30 s on an M6 with five jobs, 58 MB kept):
+
+```bash
+mkdir -p ~/fpga/yosys/src && cd ~/fpga/yosys/src
+curl -fsSLO https://github.com/YosysHQ/yosys/releases/download/v0.69/yosys.tar.gz
+echo "6dad6412cae417f5a53e2c943c2aee160162cfc1bdd31669230da1b7e3522571  yosys.tar.gz" | shasum -a 256 -c -
+tar -xzf yosys.tar.gz
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$HOME/fpga/yosys" \
+  -DYOSYS_USE_BUNDLED_LIBS=ON -DBISON_EXECUTABLE="$(brew --prefix)/opt/bison/bin/bison" \
+  -DYOSYS_ENABLE_UNIT_TESTS=OFF -DYOSYS_WITHOUT_SLANG=ON -DYOSYS_WITHOUT_TCL=ON \
+  -DYOSYS_WITHOUT_READLINE=ON -DYOSYS_WITHOUT_EDITLINE=ON \
+  -DYOSYS_WITHOUT_ZLIB=ON -DYOSYS_WITHOUT_LIBFFI=ON
+ninja -C build -j3
+cmake --install build
+~/fpga/yosys/bin/yosys -V   # Yosys 0.69+post
+```
+
+Then the SystemVerilog reader. Yosys 0.69 has no `read_slang`
 (`yosys -p 'help read_slang'` prints `No such command or cell type: read_slang`), so the
 plugin is compiled against it. About 4 minutes: the clone with its slang submodule, then
 2 min 53 s of compiling with `-j2`.
@@ -420,7 +438,7 @@ cd yosys-slang
 git checkout 96767863835f3c862cea9c63052b2ce9d0b55884
 git submodule update --init --recursive
 cmake -B build . -DCMAKE_BUILD_TYPE=Release -DBUILD_AS_PLUGIN=ON \
-  -DYOSYS_CONFIG="$(brew --prefix)/bin/yosys-config"
+  -DYOSYS_CONFIG="$HOME/fpga/yosys/bin/yosys-config"
 make -C build -j2
 ```
 
@@ -437,11 +455,11 @@ downloads, and from any other directory the configure stops with
 Check that Yosys loads it:
 
 ```bash
-yosys -m ~/fpga/yosys-slang/build/slang.so -p 'help read_slang' | grep 'read_slang \['
+~/fpga/yosys/bin/yosys -m ~/fpga/yosys-slang/build/slang.so -p 'help read_slang' | grep 'read_slang \['
 #     read_slang [options] [filename]
 ```
 
-The plugin is tied to the Yosys it was built against: after `brew upgrade yosys`, build it
+The plugin is tied to the Yosys it was built against: with another Yosys, build it
 again (`rm -rf build`, then the `cmake` and `make` lines). The installer does this by itself:
 it keeps the `yosys -V` line it built for in `build/.dewfpga-yosys`, compiles the new plugin
 into `build.new/` and replaces `build/` only once Yosys loads the new `slang.so`, so a build
@@ -456,9 +474,9 @@ Without the plugin `make bit` still runs, on Yosys' own reader alone.
 
 ### 3.7 What can go after the builds?
 
-The chain that runs is 237 MB (measured with `du` on 7 October 2026); the rest of the 1.76 GB is
+The chain that runs is about 0.3 GB; the rest is
 clones and build trees. The installer deletes them after each build. By hand, keep these and
-delete the rest of the four checkouts (every `.git`, the `build/` trees around the files below,
+delete the rest of the checkouts (every `.git`, the `build/` trees around the files below,
 the other devices under `prjxray-db`):
 
 - `nextpnr-xilinx/build/nextpnr-xilinx` (3 MB) and `chipdb/` (89 MB)
@@ -466,6 +484,7 @@ the other devices under `prjxray-db`):
   and `harness` (83 MB): fasm2frames reads the xc7a35t part from it (`XRAYDB` in the Makefile)
 - `prjxray/utils/`, `prjxray/prjxray/` and `prjxray/build/tools/xc7frames2bit` (2 MB): fasm2frames,
   the package the venv imports, the bit writer
+- `yosys/bin/` and `yosys/share/` (58 MB)
 - `yosys-slang/build/slang.so` (9 MB)
 - `venv/` (52 MB)
 
@@ -505,7 +524,7 @@ make check
 ```
 
 ```
-yosys            /opt/homebrew/bin/yosys
+yosys            /Users/you/fpga/yosys/bin/yosys
 iverilog         /opt/homebrew/bin/iverilog
 openFPGALoader   /opt/homebrew/bin/openFPGALoader
 nextpnr-xilinx   /Users/you/fpga/nextpnr-xilinx/build/nextpnr-xilinx
@@ -742,7 +761,7 @@ This covers the part of Vivado that CS223 uses, not all of it yet, and nothing b
 
 ## 9. Which versions were tested?
 
-The installer pins nextpnr-xilinx, prjxray and yosys-slang to these commits; section 3 checks out the
+The installer pins Yosys, nextpnr-xilinx, prjxray and yosys-slang to these versions; section 3 takes the
 same ones. Homebrew packages cannot be pinned; the versions below are what was tested.
 
 ```

@@ -4,10 +4,10 @@
 #   SystemVerilog -> yosys (+ yosys-slang) -> nextpnr-xilinx -> prjxray -> openFPGALoader -> Basys3
 #
 # One command. Safe to re-run: finished steps are skipped (by their stamps and artefacts, no git needed).
-# Everything goes under $FPGA_HOME (default ~/fpga), and only the chain that runs stays there (~240 MB): the
+# Everything goes under $FPGA_HOME (default ~/fpga), and only the chain that runs stays there (~300 MB): the
 # sources, the build trees and the other FPGA families are removed after each build. System Python is never touched.
 # Steps: 0 environment, 1 Homebrew packages, 2 nextpnr-xilinx, 3 Python venv, 4 prjxray,
-#        5 chipdb, 6 yosys-slang (the SystemVerilog reader plugin for yosys), 7 verify.
+#        5 chipdb, 6 yosys, 7 yosys-slang (the SystemVerilog reader plugin for yosys), 8 verify.
 #
 # Usage:  ./install.sh            (or: dewfpga install)
 #         FPGA_HOME=/elsewhere ./install.sh
@@ -30,12 +30,18 @@ NEXTPNR_URL="https://github.com/openXC7/nextpnr-xilinx.git"
 NEXTPNR_SHA="3fd78784c7788f93f276358edf5477221cc6c179"
 PRJXRAY_URL="https://github.com/f4pga/prjxray.git"
 PRJXRAY_SHA="c9f02d8576042325425824647ab5555b1bc77833"
-# yosys-slang: the brew yosys 0.69 has no read_slang ("No such command or cell type: read_slang"), the plugin adds it.
+# yosys: the release tarball, checked against its SHA-256. Homebrew carries only the newest yosys, and each new one can
+# stop the plugin below from compiling and reword the messages dewfpga translates (0.71 did both), so the chain
+# has its own copy in $FPGA_HOME/yosys. A yosys from Homebrew is neither used nor touched.
+YOSYS_VERSION="0.69"
+YOSYS_URL="https://github.com/YosysHQ/yosys/releases/download/v$YOSYS_VERSION/yosys.tar.gz"
+YOSYS_SHA256="6dad6412cae417f5a53e2c943c2aee160162cfc1bdd31669230da1b7e3522571"
+# yosys-slang: yosys 0.69 has no read_slang ("No such command or cell type: read_slang"), the plugin adds it.
 SLANG_URL="https://github.com/povik/yosys-slang.git"
 SLANG_SHA="96767863835f3c862cea9c63052b2ce9d0b55884"
 
-BREW_PKGS=(yosys openfpgaloader icarus-verilog surfer cmake ninja eigen pkg-config python@3.14)
-# Versions that worked on 2026-09-19. Brew packages can't be pinned (tested with yosys 0.69, openFPGALoader 1.1.1, iverilog 13.0;
+BREW_PKGS=(openfpgaloader icarus-verilog surfer cmake ninja eigen boost bison pkg-config python@3.14)
+# Versions that worked on 2026-09-19. Brew packages can't be pinned (tested with openFPGALoader 1.1.1, iverilog 13.0;
 # surfer 0.7.0, the waveform viewer dewfpga sim --wave opens, on 2026-11-04).
 PIP_PKGS=(fasm==0.0.2.post88 pyyaml==6.0.3 textx==4.4.0 simplejson==4.1.2 intervaltree==3.2.1 numpy==2.5.3 pyjson5==2.0.1)
 
@@ -43,7 +49,7 @@ PIP_PKGS=(fasm==0.0.2.post88 pyyaml==6.0.3 textx==4.4.0 simplejson==4.1.2 interv
 T0=$(date +%s)
 if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then B=$'\033[1m' G=$'\033[32m' Y=$'\033[33m' R=$'\033[31m' N=$'\033[0m'; else B='' G='' Y='' R='' N=''; fi
 # the size of what install built under $FPGA_HOME (only its own entries: ~/fpga may hold the student's other folders)
-chain_mb() { local e n t=0; for e in nextpnr-xilinx prjxray yosys-slang chipdb venv mcp-venv install.log; do [ -e "$FPGA_HOME/$e" ] || continue; n=$(du -sm "$FPGA_HOME/$e" 2>/dev/null | cut -f1); t=$(( t + ${n:-0} )); done; echo "$t"; }
+chain_mb() { local e n t=0; for e in nextpnr-xilinx prjxray yosys yosys-slang chipdb venv mcp-venv install.log; do [ -e "$FPGA_HOME/$e" ] || continue; n=$(du -sm "$FPGA_HOME/$e" 2>/dev/null | cut -f1); t=$(( t + ${n:-0} )); done; echo "$t"; }
 step()  { printf '\n%s[%s] %s%s  (+%ds, %s MB)\n' "$B" "$1" "$2" "$N" "$(( $(date +%s) - T0 ))" "$(chain_mb)"; }
 ok()    { printf '    %s✓%s %s\n' "$G" "$N" "$*"; }
 skip()  { printf '    %s↷%s %s (already there, skipped)\n' "$Y" "$N" "$*"; }
@@ -80,7 +86,7 @@ need_brew() {
 
 # keep_only <dir> <relative paths...>: removes every entry under <dir> that is not one of the named paths or on the
 # way to one. The tree is walked entry by entry (never rm -rf "$x"/* on a variable); an empty dir, / or an empty keep
-# list is refused. This is what keeps the install at ~240 MB: the sources and build trees go once the binaries exist.
+# list is refused. This is what keeps the install at ~300 MB: the sources and build trees go once the binaries exist.
 keep_only() {
     local dir=$1; shift
     # the refusal does not rely on die exiting: nothing below it runs for a refused dir, whatever die does
@@ -186,9 +192,7 @@ if [ ${#missing[@]} -gt 0 ]; then
     ok "${missing[*]}"
 fi
 BREW_PREFIX="$(brew --prefix)"
-YV=$(yosys -V 2>/dev/null | awk '{print $2}' | cut -d+ -f1)
-[ "$(printf '%s\n0.69\n' "$YV" | sort -V | head -1)" = "0.69" ] || echo "    ${Y}note${N}: yosys $YV is older than the 0.69 this chain was tested with; brew upgrade yosys if a build fails"
-echo "    $(yosys -V | cut -d' ' -f1-2) · openFPGALoader $(openFPGALoader --Version 2>&1 | head -1 | awk '{print $NF}') · $(iverilog -V 2>&1 | head -1 | cut -d' ' -f1-4) · $(cmake --version | head -1)"
+echo "    openFPGALoader $(openFPGALoader --Version 2>&1 | head -1 | awk '{print $NF}') · $(iverilog -V 2>&1 | head -1 | cut -d' ' -f1-4) · $(cmake --version | head -1)"
 PY3="$BREW_PREFIX/opt/python@3.14/bin/python3.14"
 [ -x "$PY3" ] || die "python@3.14 not found: $PY3"
 
@@ -317,14 +321,61 @@ if has_sources "$NEXTPNR_DIR"; then
     ok "nextpnr-xilinx pruned to the binary and the artix7 database ($(du -sm "$NEXTPNR_DIR" | cut -f1) MB)"
 fi
 
-# ---------------------------------------------------------------- 6. yosys-slang
-# The plugin is compiled against the brew yosys's headers (yosys-config), so it is rebuilt when brew
-# moves yosys: the stamp next to slang.so holds the `yosys -V` line it was built for.
+# ---------------------------------------------------------------- 6. yosys
+# Built in src.new/ next to the copy in use, which is replaced only once the new yosys runs: a failed build keeps
+# the earlier one. No Tcl, readline, zlib, libffi or bundled slang: the chain calls yosys with -p, and those would
+# tie it to Homebrew libraries that move. After the build only bin/ and share/ stay.
+step 6 "yosys $YOSYS_VERSION (synthesis, from source, ~5 min or more)"
+YOSYS_DIR="$FPGA_HOME/yosys"
+YOSYS_SRC="$YOSYS_DIR/src.new"
+yosys_ready() {
+    [ "$(cat "$YOSYS_DIR/.dewfpga-sha" 2>/dev/null)" = "$YOSYS_SHA256" ] \
+    && [ -s "$YOSYS_DIR/share/yosys/xilinx/cells_sim.v" ] && "$YOSYS_DIR/bin/yosys" -V >/dev/null 2>&1
+}
+yosys_fetch() {
+    [ "$(cat "$YOSYS_SRC/.dewfpga-sha" 2>/dev/null)" != "$YOSYS_SHA256" ] || { skip "yosys $YOSYS_VERSION sources"; return; }
+    rm -rf "$YOSYS_SRC"
+    mkdir -p "$YOSYS_SRC"
+    curl -fsSL --retry 3 -o "$YOSYS_SRC/yosys.tar.gz" "$YOSYS_URL" \
+        || die "could not fetch $YOSYS_URL (no network? can you reach GitHub?)"
+    echo "$YOSYS_SHA256  $YOSYS_SRC/yosys.tar.gz" | shasum -a 256 -c - >/dev/null \
+        || die "$YOSYS_URL is not the file this installer was tested with (its SHA-256 differs); nothing was built from it"
+    tar -xzf "$YOSYS_SRC/yosys.tar.gz" -C "$YOSYS_SRC"
+    echo "$YOSYS_SHA256" > "$YOSYS_SRC/.dewfpga-sha"      # written last, as in clone_pinned
+    ok "yosys $YOSYS_VERSION sources (SHA-256 checked)"
+}
+yosys_build() {
+    # GIT_CEILING_DIRECTORIES: yosys' cmake asks git for its version, and an FPGA_HOME inside a repository would answer
+    GIT_CEILING_DIRECTORIES="$YOSYS_DIR" cmake -S "$YOSYS_SRC" -B "$YOSYS_SRC/build" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$YOSYS_DIR" -DYOSYS_USE_BUNDLED_LIBS=ON \
+        -DBISON_EXECUTABLE="$BREW_PREFIX/opt/bison/bin/bison" -DYOSYS_ENABLE_UNIT_TESTS=OFF -DYOSYS_WITHOUT_SLANG=ON \
+        -DYOSYS_WITHOUT_TCL=ON -DYOSYS_WITHOUT_READLINE=ON -DYOSYS_WITHOUT_EDITLINE=ON \
+        -DYOSYS_WITHOUT_ZLIB=ON -DYOSYS_WITHOUT_LIBFFI=ON
+    ninja -C "$YOSYS_SRC/build" -j"$JOBS"
+    "$YOSYS_SRC/build/yosys" -V >/dev/null || die "the yosys that was just built does not run (log: $LOG)"
+    # not --strip: slang.so finds yosys' functions by the names it would remove
+    cmake --install "$YOSYS_SRC/build" >/dev/null
+    echo "$YOSYS_SHA256" > "$YOSYS_DIR/.dewfpga-sha"
+    yosys_ready || die "the installed yosys does not run: $("$YOSYS_DIR/bin/yosys" -V 2>&1 | head -1) (log: $LOG)"
+}
+if yosys_ready; then
+    skip "yosys $YOSYS_VERSION"
+else
+    yosys_fetch
+    yosys_build
+    keep_only "$YOSYS_DIR" bin share .dewfpga-sha
+    ok "yosys $YOSYS_VERSION built, sources removed ($(du -sm "$YOSYS_DIR" | cut -f1) MB kept)"
+fi
+PATH="$YOSYS_DIR/bin:$PATH"                # the steps below and dewfpga check use this yosys
+
+# ---------------------------------------------------------------- 7. yosys-slang
+# The plugin is compiled against the headers of the yosys above (yosys-config), so it is rebuilt when the pinned
+# yosys moves: the stamp next to slang.so holds the `yosys -V` line it was built for.
 # A rebuild never removes the slang.so that works today: the sources are fetched into src.new/ and built
 # there, and build/slang.so is replaced only once yosys loads the new .so. A build that fails (no disk, no
 # network, a compiler error) leaves the earlier plugin in place, and the next  dewfpga install  resumes in src.new/.
 # After a build only build/slang.so, its stamp and .dewfpga-sha stay (the checkout is 130 MB, the plugin 8.5 MB).
-step 6 "yosys-slang (SystemVerilog reader plugin, from source, ~3 min)"
+step 7 "yosys-slang (SystemVerilog reader plugin, from source, ~3 min)"
 SLANG_DIR="$FPGA_HOME/yosys-slang"
 SLANG_SO="$SLANG_DIR/build/slang.so"
 SLANG_STAMP="$SLANG_DIR/build/.dewfpga-yosys"
@@ -363,7 +414,7 @@ else
     # Not fatal: the five steps above are complete without it; dewfpga check shows the row MISSING and
     # dewfpga install retries only this step (the clone is stamped, the build is not).
     if ( cd "$SLANG_SRC" && cmake -B build . -DCMAKE_BUILD_TYPE=Release -DBUILD_AS_PLUGIN=ON \
-                                  -DYOSYS_CONFIG="$BREW_PREFIX/bin/yosys-config" \
+                                  -DYOSYS_CONFIG="$YOSYS_DIR/bin/yosys-config" \
          && make -C build -j"$JOBS" ) \
        && slang_loads "$SLANG_SRC/build/slang.so"; then
         mkdir -p "$SLANG_DIR/build"
@@ -381,7 +432,7 @@ else
     fi
 fi
 
-# ---------------------------------------------------------------- 6b. optional agent SDK
+# ---------------------------------------------------------------- 7b. optional agent SDK
 if [ "${DEWFPGA_SKIP_MCP:-}" != 1 ]; then
     if python3 "$HERE/templates/mcp_setup.py" install "$FPGA_HOME" "$PY3"; then
         echo "  ✓ mcp-venv (dewfpga mcp)"
@@ -390,8 +441,8 @@ if [ "${DEWFPGA_SKIP_MCP:-}" != 1 ]; then
     fi
 fi
 
-# ---------------------------------------------------------------- 7. verify
-step 7 "Verify"
+# ---------------------------------------------------------------- 8. verify
+step 8 "Verify"
 CLI="$HERE/bin/dewfpga"
 echo "$FPGA_HOME" > "$(dirname "$CLI")/../.fpga_home"       # the CLI reads this, so FPGA_HOME=/elsewhere sticks
 BIN_DIR="$BREW_PREFIX/bin"                 # Apple Silicon brew: user-writable, on PATH
