@@ -1,7 +1,7 @@
 import { fileTree, includeDirs } from './vfs.js';
 import { runYosys } from '@yowasp/yosys';
 import { scanSources, packagesFirst } from './source-scan.js';
-import { scratchNames, slangTree, readVerilogScript, readSlangScript, checkReadScript, checkSynthScript, libraryClash, guardCode, parseLog, slangMayHelp, missingModule, locateInstance, missingModuleDiag, printNote, slangNote, vNote, printCount, promoteDrivers, implicitNames, preflightDiagnostics, timingHints, MAX_LOG } from './yosys-pipeline.js';
+import { scratchNames, slangTree, readVerilogScript, readSlangScript, checkReadScript, checkSynthScript, libraryClash, guardCode, parseLog, slangMayHelp, missingModule, locateInstance, missingModuleDiag, printNote, slangNote, vNote, printCount, promoteDrivers, implicitNames, madeUpMember, preflightDiagnostics, timingHints, MAX_LOG } from './yosys-pipeline.js';
 
 let warm = null;
 function warmUp() {
@@ -41,9 +41,9 @@ async function compile(id, files, extra = {}, top, forceSlang = false) {
     diags = [{ kind: 'error', text: r.err }, { kind: 'text', text: 'yosys could not start in this browser. an old copy may be cached: reload the page once with a hard refresh (cmd shift r). if it keeps failing, try chrome or firefox and tell me which browser and version you are on.' }];
     return { id, ok: false, diags, ms: Math.round(performance.now() - t0) };
   }
-  // a hierarchical name or an interface member yosys' reader left as an undriven wire is a refusal too: the
+  // a hierarchical name or an interface member yosys' reader made up as a wire is a refusal too: the
   // command line hands that code to yosys-slang (templates/Makefile), which resolves it in hierarchy
-  const unresolved = r.ok && implicitNames(diags, tree).some((d) => /\[(hierarchical-name|interface-member)\]/.test(d.text));
+  const unresolved = r.ok && madeUpMember(diags);
   if (unresolved) diags = implicitNames(diags, tree);
   // 2. the second reader, when the first refused the code
   if (forceSlang || (!r.ok && slangMayHelp(diags)) || unresolved) {

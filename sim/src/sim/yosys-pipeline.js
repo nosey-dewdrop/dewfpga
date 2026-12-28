@@ -36,9 +36,11 @@ export const wrapKeywords = (name, text) => `\`begin_keywords "1364-2005"\n\`lin
 
 // the generic lowering digitaljs runs: the same passes the simulator always used, with hierarchy -check and
 // the $print count/delete added. the print file holds the count ("N objects.").
+// digitaljs has no $bmux or $demux cell (a lookup table read by a signal), so those become plain muxes.
 // Resolve submodule/interface connections before serializing for DigitalJS; JSON hierarchy loses interface aliases.
 const lower = (sc) => [ 'setattr -unset always_comb', 'proc', `write_json ${sc.preflight}`, 'check', `tee -q -o ${sc.print} select -count t:$print`, 'delete t:$print',
-  'opt_clean', 'fsm', 'memory', 'wreduce -memx', 'flatten -noscopeinfo', 'opt_clean', `write_json ${sc.out}`];
+  'opt_clean', 'fsm', 'memory', 'bmuxmap', 'demuxmap', 'wreduce -memx', 'flatten -noscopeinfo', 'opt_clean',
+  `write_json ${sc.out}`];
 const hier = (top) => (top ? `hierarchy -check -top ${top}` : 'hierarchy -check -auto-top');
 
 // the read commands of yosys' own reader, with or without -DSIM
@@ -234,6 +236,9 @@ export function promoteDrivers(diags, netlist = '', files = {}) {
   return out;
 }
 
+// a name with a dot that yosys' reader made up as a wire: it can be wired wrongly without any other warning
+export const madeUpMember = (diags) => diags.some((d) => /Identifier `\\?[^':]*\.[^']*' is implicitly declared/.test(d.text));
+
 // an identifier yosys' reader declared on its own (`Identifier `\x' is implicitly declared`) that nothing drives
 // (`Wire top.\x is used but has no driver`) is a 1-bit wire stuck at x: the command line refuses it, so does the
 // simulator, with the command line's reason. one that something drives (an implicit net on an instance port) stays a warning.
@@ -242,7 +247,7 @@ export function implicitNames(diags, files = {}) {
   for (const d of diags) {
     let m = /Identifier `\\?(.+?)' is implicitly declared/.exec(d.text);
     if (m && !implicit.has(m[1])) implicit.set(m[1], d);
-    if ((m = /Wire .+?\.\\(.+?) is used but has no driver/.exec(d.text))) undriven.add(m[1]);
+    if ((m = /Wire .+?\.\\(.+?)(?: \[\d+\])? is used but has no driver/.exec(d.text))) undriven.add(m[1]);
   }
   const src = Object.values(files).map(String).join('\n');
   const packages = new Set([...src.matchAll(/^[ \t]*package\s+([A-Za-z_]\w*)/gm)].map((m) => m[1]));
@@ -263,7 +268,7 @@ export function implicitNames(diags, files = {}) {
     else if (!pk) e = coded(d, 'undeclared-name', `${name} is not declared anywhere and nothing drives it: yosys made it a 1-bit wire stuck at x and built the design without it (dewfpga sim refuses this code).`, 'declare it, or check the spelling (a typo of a declared name).');
     if (!e) continue;
     replace.set(d, e);
-    for (const o of diags) if (o !== d && (new RegExp(`Wire .+?\\.\\\\${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} is used but has no driver`).test(o.text) || (o.text.includes(`\`\\${name}'`) && /implicitly declared/.test(o.text)))) drop.add(o);
+    for (const o of diags) if (o !== d && (new RegExp(`Wire .+?\\.\\\\${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?: \\[\\d+\\])? is used but has no driver`).test(o.text) || (o.text.includes(`\`\\${name}'`) && /implicitly declared/.test(o.text)))) drop.add(o);
   }
   return diags.filter((d) => !drop.has(d)).map((d) => replace.get(d) || d);
 }
