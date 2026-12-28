@@ -1,6 +1,11 @@
 // draws a vcd on a canvas: one row per signal, bits as steps, buses as hex boxes.
-const ROW = 26, VALW = 70, PAD = 8;
-const namesW = (W) => (W < 700 ? 150 : 250);
+const ROW = 26, PAD = 8;
+// the column for the values under the pointer; a phone has no pointer to follow and gives it to the names
+const valuesW = (W) => (W < 700 ? 0 : 70);
+const LETTER = 7.3;   // a letter of the 12 px mono the names are drawn in
+const nameOf = (s) => (s.scope ? s.scope.split('.').slice(1).join('.') + (s.scope.includes('.') ? '.' : '') : '') + s.name;
+// the names get the room the longest one needs, up to half the picture
+const namesW = (W, signals) => Math.min(W * 0.5, Math.max(...signals.map((s) => nameOf(s).length)) * LETTER + valuesW(W) + 24);
 export class Wave {
   constructor(canvas, css) {
     this.canvas = canvas;
@@ -47,14 +52,14 @@ export class Wave {
     const { ink, dim, accent, bg, x: xcol } = this.css();
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
     g.font = '12px ui-monospace, Menlo, monospace'; g.textBaseline = 'middle';
-    const x0 = namesW(W), x1 = W - PAD; this._x0 = x0; this._x1 = x1;
+    const x0 = namesW(W, d.signals), x1 = W - PAD; this._x0 = x0; this._x1 = x1;
     const [v0, v1] = this.view, span = v1 - v0;
     const X = (t) => x0 + ((t - v0) / span) * (x1 - x0);
     const tCur = this.cursor != null && this.cursor >= x0 ? Math.round(v0 + ((this.cursor - x0) / (x1 - x0)) * span) : null;
     g.save(); g.beginPath(); g.rect(x0, 0, x1 - x0, H); g.clip();
     // time axis
     g.fillStyle = dim; g.textAlign = 'left';
-    const ticks = Math.max(2, Math.floor((x1 - x0) / 110));
+    const ticks = Math.max(1, Math.floor((x1 - x0) / 110));
     for (let k = 0; k <= ticks; k++) { const t = Math.round(v0 + (span * k) / ticks); g.fillRect(X(t), PAD, 1, ROW * d.signals.length); g.fillText(String(t), Math.min(X(t) + 3, W - 60), H - 9); }
     d.signals.forEach((s, row) => {
       const y = PAD + row * ROW, ym = y + ROW / 2, hi = y + 5, lo = y + ROW - 5;
@@ -88,14 +93,13 @@ export class Wave {
     d.signals.forEach((s, row) => {
       const ym = PAD + row * ROW + ROW / 2;
       g.fillStyle = dim; g.textAlign = 'right';
-      const label = (s.scope ? s.scope.split('.').slice(1).join('.') + (s.scope.includes('.') ? '.' : '') : '') + s.name;
-      const maxc = W < 700 ? 10 : 20; g.fillText(label.length > maxc ? '…' + label.slice(-(maxc - 1)) : label, x0 - VALW - 10, ym);
+      const label = nameOf(s), maxc = Math.floor((x0 - valuesW(W) - 14) / LETTER); g.fillText(label.length > maxc ? '…' + label.slice(-(maxc - 1)) : label, x0 - valuesW(W) - 10, ym);
     });
     if (tCur != null) {
       g.fillStyle = ink; g.fillRect(this.cursor, PAD, 1, ROW * d.signals.length);
       const lbl = `t = ${tCur}`; const lx = Math.min(this.cursor + 5, W - 90);
       g.fillStyle = bg; g.fillRect(lx - 3, H - 18, g.measureText(lbl).width + 6, 18); g.fillStyle = ink; g.textAlign = 'left'; g.fillText(lbl, lx, H - 9);
-      d.signals.forEach((s, row) => { const v = this.valueAt(s.id, tCur); g.fillStyle = accent; g.textAlign = 'right'; g.fillText(s.width === 1 ? v : hex(v, s.width), x0 - 10, PAD + row * ROW + ROW / 2); g.fillStyle = dim; });
+      d.signals.forEach((s, row) => { const v = this.valueAt(s.id, tCur); if (!valuesW(W)) return; g.fillStyle = accent; g.textAlign = 'right'; g.fillText(s.width === 1 ? v : hex(v, s.width), x0 - 10, PAD + row * ROW + ROW / 2); g.fillStyle = dim; });
     }
   }
 }

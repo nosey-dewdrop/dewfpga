@@ -32,7 +32,8 @@ export const srcIndex = (port, b) => (port.offset || 0) + (port.upto ? port.bits
 // A known vector, including [0:0], uses its source index. The slang reader does not
 // always preserve the width-one vector attribute, so unmarked one-bit ports retain
 // the existing bare-name / [0] compatibility.
-export function bindPorts(ports, xdc) {
+// left: names of bits known to have no place on the board; they stay unwired instead of being an error
+export function bindPorts(ports, xdc, left = []) {
   const map = {};
   const errors = [];
   const warnings = [];
@@ -54,6 +55,7 @@ export function bindPorts(ports, xdc) {
       const hits = assigned.filter((a) => want.includes(a.bit));
       const label = scalar ? port.name : `${port.name}[${src}]`;
       if (!hits.length) {
+        if (left.includes(label)) continue;
         errors.push(`port ${label} has no PACKAGE_PIN in the xdc`);
         continue;
       }

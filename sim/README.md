@@ -2,8 +2,10 @@
 
 one static page, built with vite. nothing runs on a server.
 
-- `index.html` one workspace with freely named source, header, memory and constraints files, two views:
-  - **board**: yosys (webassembly, `@yowasp/yosys`) synthesizes the design in a worker, `yosys2digitaljs` + `digitaljs` simulate the netlist, `src/sim/board.js` draws the basys3 and maps ports through the xdc (`src/sim/xdc.js`, pin table generated from `Basys3_Master.xdc`).
+- `index.html` one workspace with freely named source, header, memory and constraints files. files on the left, code in the middle, the board or the waveform on the right, problems and output under them. one run button: the open testbench runs the testbench, everything else runs the board. two views:
+  - **board**: yosys (webassembly, `@yowasp/yosys`) synthesizes the design in a worker, `yosys2digitaljs` + `digitaljs` simulate the netlist, `src/sim/board.js` draws the basys3 and maps ports through the xdc (`src/sim/xdc.js`, pin table generated from `Basys3_Master.xdc`). the board is drawn in letters: `board-art.js` holds the drawing for a wide screen and for a phone, `ascii-grid.js` the letters.
+    a port the xdc does not name gets a free switch, button or led (`auto-pins.js`), and the output offers to write those lines into the xdc, which the real board needs.
+    like the real board, it keeps running the last design until the next successful run.
   - **testbench**: icarus verilog compiled to webassembly (`src/tb/wasm/`; the build recipe and patches are in `src/tb/wasm/build/`) compiles everything including tb.sv. `$display` output plus a vcd waveform viewer (`src/tb/vcd.js`, `src/tb/wave.js`).
   - `?view=tb` opens the testbench view; switching views re-runs the active tool on the current files.
 - `tb.html` redirects old links to `./?view=tb` and keeps their hash. old share links ({sv, xdc}, {files, tb}) still load.
@@ -46,3 +48,4 @@ counters. The Max setting remains a browser simulation speed, not a 100 MHz prom
 - yosys script uses `memory` (not `memory -nomap`): digitaljs' memory cell did not update an async rom read in our test, mapped logic does.
 - `src/tb/wasm/*.mjs` are the emscripten outputs with one edit: `getMemoryBuffer()` returns `wasmMemory.buffer` instead of `toResizableBuffer()`, because chrome's TextDecoder refuses views over resizable buffers ("The provided ArrayBuffer value must not be resizable").
 - canonical and og urls point at `https://dewfpga.noseydewdrop.com/sim/`; change them in `index.html` if the site lives elsewhere.
+- `src/sim/layout.js` is the shape of the page (the dragged line, the full screen board, the phone's panes), `workbench.css` and `board.css` its look. `src/style.css` holds the colours and the shared nav, which `docs/nav.py` writes.

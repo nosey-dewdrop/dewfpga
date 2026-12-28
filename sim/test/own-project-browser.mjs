@@ -62,7 +62,7 @@ try {
   console.log(`browser ${browserName} ${browser.version()}  base ${base}`);
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   page.on('dialog', (d) => d.accept());
-  const idle = (re = /simulated clock|combinational|not running|error|press run/) => page.waitForFunction((src) =>
+  const idle = (re = /simulated clock|combinational|not running|error|workspace changed/) => page.waitForFunction((src) =>
     window.dewfpga?.pendingRequests === 0 && new RegExp(src).test(document.querySelector('#status').textContent), re.source, { timeout: 120000 });
   const status = () => page.locator('#status').textContent();
   const leds = async (n = 8) => {
@@ -88,7 +88,7 @@ try {
     const dt = new DataTransfer();
     dt.items.add(new File(['module lamp_not(input logic a, output logic y);\n  assign y = ~a;\nendmodule\n'], 'lamp_not.sv'));
     dt.items.add(new File(['set_property -dict { PACKAGE_PIN V17 IOSTANDARD LVCMOS33 } [get_ports a]\nset_property -dict { PACKAGE_PIN U16 IOSTANDARD LVCMOS33 } [get_ports y]\n'], 'lamp_not.xdc'));
-    const el = document.querySelector('.right');
+    const el = document.querySelector('.work');
     el.dispatchEvent(new DragEvent('dragenter', { dataTransfer: dt, bubbles: true }));
     el.dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true }));
   });
@@ -148,12 +148,12 @@ try {
   // 3. editing the package changes the hardware; the old circuit is gone until run
   await typeFile('pkg/stepper_pkg.sv', pkg(5));
   await page.waitForFunction(() => /workspace changed/.test(document.querySelector('#status').textContent), null, { timeout: 10000 });
-  assert.equal(await page.locator('#board .b-led.on').count(), 0, 'edit clears the old LEDs');
+  assert.ok(await page.evaluate(() => window.dewfpga.stale && !!window.dewfpga.sim), 'the last design runs on until the next run');
   await runButton(); await idle();
   assert.match(await status(), /stepper_top · .*simulated clock/);
   const seen5 = await journey(5, 'step 5');
   assert.notDeepEqual(seen5, seen3);
-  console.log(`PASS CodeMirror edit STEP 3 -> 5: old circuit dropped on the edit; after run 90 steps of 5 (${seen5.slice(0, 6).join(',')} .. ${seen5.at(-1)})`);
+  console.log(`PASS CodeMirror edit STEP 3 -> 5: old circuit runs on until run; after run 90 steps of 5 (${seen5.slice(0, 6).join(',')} .. ${seen5.at(-1)})`);
 
   // 4. a syntax error invalidates the circuit; fixing it recovers
   const accum = sources.find((r) => r.path === 'rtl/accum.sv').text;
@@ -161,9 +161,8 @@ try {
   await page.waitForFunction(() => /workspace changed/.test(document.querySelector('#status').textContent), null, { timeout: 10000 });
   await page.waitForFunction(() => document.querySelector('#run').disabled || window.dewfpga.lint?.hasErrors, null, { timeout: 60000 }).catch(() => {});
   await page.keyboard.press('ControlOrMeta+Enter'); await idle(/not running|error/);
-  assert.equal(await page.locator('#board .b-led.on').count(), 0, 'no LED from the old circuit');
-  const before = await leds(); await page.locator('#step').click(); assert.equal(await leds(), before, 'step does nothing without a circuit');
-  console.log(`PASS syntax error: status "${(await status()).trim()}", no LEDs, step inert`);
+  assert.ok(await page.evaluate(() => window.dewfpga.stale), 'the broken code never reaches the board');
+  console.log(`PASS syntax error: status "${(await status()).trim()}", the last design stays on the board`);
   await typeFile('rtl/accum.sv', accum);
   await runButton(); await idle();
   assert.match(await status(), /stepper_top · .*simulated clock/);

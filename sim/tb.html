@@ -9,7 +9,8 @@
 // the testbench runner is now a view of the simulator page; old share links keep their payload.
 location.replace('./?view=tb' + location.hash);
 </script>
-<meta http-equiv="refresh" content="0; url=./?view=tb">
+<!-- only without javascript: beside the script it could win the race in safari and drop the code in the link -->
+<noscript><meta http-equiv="refresh" content="0; url=./?view=tb"></noscript>
 </head>
 <body>
 <p>the testbench runner moved: <a href="./?view=tb">open the simulator in testbench view</a>.</p>

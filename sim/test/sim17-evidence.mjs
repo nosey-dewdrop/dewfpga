@@ -21,6 +21,7 @@ try {
   }, text);
   const clickLine = async line => {
     await page.click('.ftab[data-tab="basys3.xdc"]');
+    await page.click('[data-sheet=output]');
     await page.locator(`#console .c-link[data-file="design.sv"][data-line="${line}"]`).first().click();
     const at = await page.evaluate(() => {
       const f = window.dewfpga.files, view = f.get(f.active).view;
@@ -28,17 +29,16 @@ try {
     });
     assert.deepEqual(at, { file:'design.sv', line });
   };
-  // An existing live output must be cleared when a new compilation fails.
+  // A failed compilation must not touch what the board runs.
   await page.locator('#board .b-sw').nth(0).click();
   await page.waitForFunction(() => document.querySelectorAll('#board .b-led.on').length > 0);
   await editRun('module top(input [15:0] sw, output [15:0] led);\nassign led = sw +;\nendmodule');
   await idle();
   await clickLine(2);
   console.log('PASS #17 Yosys source link selects the exact file and line');
-  assert.equal(await page.evaluate(() => window.dewfpga.sim), null);
+  assert.deepEqual(await page.evaluate(() => [window.dewfpga.sim?.top, window.dewfpga.stale]), ['blink', true]);
   assert.equal(await page.locator('.b-pwrled.on').count(), 1);
-  assert.equal(await page.locator('.b-doneled.on, #board .b-led.on, #board .b-led.x').count(), 0);
-  console.log('PASS #17 failed compilation clears old outputs and DONE, preserves POWER');
+  console.log('PASS #17 failed compilation leaves the last design on the board, marked out of date');
   await editRun('module top(input clk, input [15:0] sw, output [15:0] led);\nalways @(posedge clk) $display("tick");\nassign led = sw;\nendmodule');
   await idle();
   assert.equal(await page.evaluate(() => window.dewfpga.sim?.top), 'top', await page.locator('#console').innerText());
@@ -47,7 +47,7 @@ try {
   console.log('PASS #17 synthesizable $display is dropped with an explanation, circuit runs');
   await editRun('module top(input [15:0] sw, output [15:0] led);\n// deliberately missing submodule\nmissing_part u(.a(sw), .b(led));\nendmodule');
   await idle();
-  assert.equal(await page.evaluate(() => window.dewfpga.sim), null);
+  assert.equal(await page.evaluate(() => window.dewfpga.stale), true);
   assert.match(await page.locator('#console').innerText(), /missing_part/);
   await clickLine(3);
   console.log('PASS #17 missing module diagnostic points to its actual instance line');

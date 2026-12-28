@@ -8,16 +8,17 @@ import { tags as t } from '@lezer/highlight';
 const hl = HighlightStyle.define([
   { tag: t.keyword, color: 'var(--accent)' },
   { tag: t.comment, color: 'var(--ink-dim)' },
-  { tag: t.number, color: 'var(--ink)' },
+  { tag: t.number, color: 'var(--pink)' },
   { tag: t.string, color: 'var(--ink)' },
   { tag: t.variableName, color: 'var(--ink)' },
   { tag: t.typeName, color: 'var(--accent)' },
+  { tag: t.meta, color: 'var(--purple)' },
 ]);
 
 const theme = EditorView.theme({
-  '&': { background: 'transparent', color: 'var(--ink)', fontSize: '14px', height: '100%' },
-  '.cm-scroller': { fontFamily: 'inherit', lineHeight: '1.6' },
-  '.cm-content': { caretColor: 'var(--accent)', padding: '8px 0' },
+  '&': { background: 'transparent', color: 'var(--ink)', fontSize: '14px' },
+  '.cm-scroller': { fontFamily: 'inherit', lineHeight: '1.45' },
+  '.cm-content': { caretColor: 'var(--accent)', padding: '4px 0 12px' },
   '.cm-gutters': { background: 'transparent', color: 'var(--ink-dim)', border: 'none', paddingLeft: '8px' },
   '.cm-activeLine': { background: 'var(--bg-line)' },
   '.cm-activeLineGutter': { background: 'transparent' },

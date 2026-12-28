@@ -58,3 +58,7 @@ The five original UI regressions in `sim17-evidence.mjs` are assertions in the
 normal browser suite. `engine-isolation.mjs` additionally needs native Yosys and
 Icarus: it checks wrapper filename collisions and library-reader isolation with
 exported netlists and actual DigitalJS outputs. The macOS CI job runs it too.
+
+`auto-pins-node.mjs` checks where ports without a pin go and how neighbouring bits are named, without a browser.
+`lost-download-browser.mjs` cuts the engine's downloads off once and expects a clear message, the typed code kept
+and a working second run.

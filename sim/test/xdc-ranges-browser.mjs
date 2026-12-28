@@ -99,7 +99,8 @@ try {
   for (let k = 0; k < 13; k++) if ((sw >> k) & 1) await click(k);
   console.log('ok dom: switch clicks light the LED elements the truth table names');
   const labels = await page.evaluate(() => [...document.querySelectorAll('#board .b-labels .b-port')].map((e) => e.textContent).sort());
-  assert.deepEqual(labels, [...swNames, ...ledNames].sort(), 'silkscreen labels name source indices');
+  const printed = ['knob[4:1]', 'dial[4:1]', 'neg[-1:-2]', 'one[0]', 'three[3]', 's', 'lamp[6:3]', 'nl[0:-1]', 'z'];
+  assert.deepEqual(labels, printed.sort(), 'neighbouring bits read as one name, by source index');
   const aria = await page.evaluate(() => [document.querySelector('#board .b-sw[data-sw="4"]').getAttribute('aria-label'), document.querySelector('#board .b-ledg[data-led="4"]').getAttribute('aria-label'), document.querySelector('#board .b-sw[data-sw="10"]').getAttribute('aria-label'), document.querySelector('#board .b-sw[data-sw="12"]').getAttribute('aria-label')]);
   assert.deepEqual(aria, ['switch SW4 · dial[1] · pin W15', 'led LD4 · nl[-1] · pin W18', 'switch SW10 · one[0] · pin T2', 'switch SW12 · s · pin W2']);
   const tip = async (sel) => { await page.locator(sel).hover(); await page.waitForTimeout(120); return page.evaluate(() => { const t = document.querySelector('#board-tip, .b-tip'); return t && !t.hidden ? t.textContent : ''; }); };
@@ -142,14 +143,14 @@ try {
   console.log('ok one-bit vector: preserved [0:0] metadata requires [0], matching the CLI');
 
   const missing = await run(design('^'), XDC.replace(pin('U19', 'lamp[5]') + '\n', ''), []);
-  assert.deepEqual(missing.errors, ['port lamp[5] has no PACKAGE_PIN in the xdc']);
+  assert.deepEqual(missing.errors, []); assert.match(missing.status, /combinational/); assert.match(missing.console, /placed for you: lamp/);
   const missingNeg = await run(design('^'), XDC.replace(pin('T3', 'neg[-1]') + '\n', ''), []);
-  assert.deepEqual(missingNeg.errors, ['port neg[-1] has no PACKAGE_PIN in the xdc']);
+  assert.deepEqual(missingNeg.errors, []); assert.match(missingNeg.console, /placed for you: neg/);
   const doubled = await run(design('^'), XDC + pin('V14', 'lamp[4]') + '\n', []);
   assert.ok(doubled.errors.some((e) => /lamp\[4\].*E19.*V14|lamp\[4\].*V14.*E19/.test(e)), `doubled: ${JSON.stringify(doubled.errors)}`);
   const shared = await run(design('^'), XDC.replace(pin('W18', 'nl[-1]'), pin('U16', 'nl[-1]')), []);
   assert.ok(shared.errors.some((e) => /U16/.test(e) && /lamp\[3\]/.test(e) && /nl\[-1\]/.test(e)), `shared: ${JSON.stringify(shared.errors)}`);
-  console.log('ok negatives: missing, missing negative index, doubled and shared pins each stop the run');
+  console.log('ok negatives: a missing pin is placed, doubled and shared pins each stop the run');
 } finally {
   if (browser) await browser.close();
   if (server) await server.close();

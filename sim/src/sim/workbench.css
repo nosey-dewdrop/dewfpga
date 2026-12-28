@@ -1,0 +1,468 @@
+/* files, code, the line between, board or waveform, and the two sheets under them */
+.work {
+  display: grid;
+  height: calc(100vh - 100px);
+  height: calc(100dvh - 100px);
+  min-height: 560px;
+  grid-template: minmax(0, 1fr) 128px / 168px minmax(0, 1fr) 9px minmax(0, var(--board, 47%));
+  grid-template-areas: 'side code split stage' 'side sheets sheets sheets';
+  border-top: 1px solid var(--frame);
+  border-bottom: 1px solid var(--frame);
+  animation: arrive 0.22s ease-out;
+}
+/* coming from another page of the site the strip on top stays, only the workspace appears */
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+.work.drop {
+  outline: 1px dashed var(--blue);
+  outline-offset: -1px;
+}
+.side {
+  grid-area: side;
+  border-right: 1px solid var(--frame);
+}
+.code {
+  grid-area: code;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#split {
+  grid-area: split;
+  cursor: col-resize;
+  touch-action: none;
+  position: relative;
+}
+#split::before {
+  content: '';
+  position: absolute;
+  inset: 0 4px;
+  background: var(--frame);
+  transition: background 0.12s;
+}
+#split:hover::before,
+#split.held::before,
+#split:focus-visible::before {
+  background: var(--blue);
+}
+.stage {
+  grid-area: stage;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sheets {
+  grid-area: sheets;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 1px solid var(--frame);
+}
+/* the board or the waveform over the whole window, escape brings the code back */
+.work.big {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  height: auto;
+  background: var(--bg);
+  border: 0;
+  padding: 0 16px 8px;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  grid-template-areas: 'stage';
+}
+.work.big > :not(.stage) {
+  display: none;
+}
+.phone-bar,
+#files-toggle {
+  display: none;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 34px;
+  padding: 0 12px;
+  flex: none;
+  color: var(--ink-dim);
+}
+.bar .grow {
+  flex: 1;
+}
+.bar .on,
+.ftab.on {
+  color: var(--ink);
+}
+.viewbar .on,
+.phone-bar .on {
+  color: var(--pink);
+}
+#run {
+  color: var(--green);
+  font-weight: 600;
+  margin-left: auto;
+  padding: 4px 6px;
+}
+#run:hover {
+  color: var(--ink);
+}
+#run:disabled {
+  color: var(--faint);
+}
+
+/* the files and what can be done with them */
+.side {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  padding-bottom: 8px;
+}
+.side .bar {
+  padding: 0 12px 0 0;
+  justify-content: space-between;
+}
+.side-title {
+  color: var(--ink-dim);
+  padding: 12px 0 2px;
+}
+.side-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.side-list button {
+  padding: 2px 0;
+  color: var(--ink);
+}
+.side-list button:hover {
+  color: var(--blue);
+}
+.side-actions {
+  margin-top: auto;
+  padding-top: 12px;
+}
+.side-actions button {
+  color: var(--purple);
+}
+.ftab-add {
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px;
+}
+#filetree {
+  font: 13px/1.5 var(--mono);
+}
+.filetree-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-right: 8px;
+}
+.filetree-folder {
+  flex-basis: 100%;
+}
+.filetree-folder > :not(summary) {
+  margin-left: 12px;
+}
+.filetree-folder summary {
+  cursor: pointer;
+  color: var(--ink-dim);
+}
+.filetree-file {
+  flex: 1 0 60%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  padding: 1px 0;
+}
+.filetree-file[aria-current='true'] {
+  color: var(--ink);
+}
+.filetree-delete {
+  font: 13px/1.5 var(--sans);
+  color: var(--faint);
+  opacity: 0;
+}
+.filetree-file:hover + .filetree-delete,
+.filetree-delete:hover,
+.filetree-delete:focus-visible {
+  opacity: 1;
+}
+.roles {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink-dim);
+  font-size: 13px;
+  padding-top: 10px;
+}
+.role {
+  overflow-wrap: anywhere;
+}
+.role b {
+  font-weight: 400;
+  color: var(--mute);
+}
+.role.bad,
+.role-msg.bad,
+.savestate.bad {
+  color: var(--red);
+}
+.role-pick {
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg-line);
+  border: 0;
+  max-width: 150px;
+}
+
+/* tabs and the editor */
+.pane-bar {
+  padding: 0 6px 0 12px;
+}
+.ftabs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ftab {
+  font: 13px/1 var(--mono);
+  padding: 8px 0;
+}
+.ftab-x {
+  margin-left: -10px;
+  padding: 4px;
+  font-size: 15px;
+  line-height: 1;
+}
+.ftab-input {
+  font: 13px/1 var(--mono);
+  background: var(--bg-line);
+  padding: 4px;
+}
+.editors {
+  flex: 1;
+  min-height: 0;
+}
+.editor {
+  height: 100%;
+  overflow: auto;
+}
+.editor .cm-editor {
+  min-height: 100%;
+}
+.editors .cm-scroller {
+  font-family: var(--mono);
+}
+.cm-diag {
+  text-decoration: underline wavy var(--red) 1px;
+  text-underline-offset: 3px;
+}
+.cm-diag-warning {
+  text-decoration-color: var(--faint);
+}
+.cm-board-hl {
+  background: rgb(241 162 196 / 24%);
+}
+
+/* what the compiler and the testbench say */
+.sheet {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 12px 8px;
+  font: 13px/1.5 var(--mono);
+  color: var(--ink-dim);
+}
+.bad {
+  color: var(--red) !important;
+}
+#status {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.p-row {
+  display: flex;
+  gap: 12px;
+}
+.p-row .c-line {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.p-tag {
+  flex: none;
+  width: 64px;
+  color: var(--ink-dim);
+}
+.p-err .p-tag {
+  color: var(--red);
+}
+.p-err .c-line,
+.c-line.c-err,
+.c-line.c-warn,
+.tb-out .c-line {
+  color: var(--ink);
+}
+.c-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.c-link {
+  cursor: pointer;
+}
+.c-link:hover {
+  color: var(--blue);
+}
+.c-line button {
+  color: var(--purple);
+  font-family: var(--sans);
+}
+
+/* waveform */
+.tb-view {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.wave-wrap canvas {
+  display: block;
+  cursor: crosshair;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work {
+    animation: none;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .work {
+    grid-template-columns: 140px minmax(0, 1fr) 9px minmax(0, var(--board, 47%));
+  }
+}
+
+/* a phone: code, board or output, one at a time; the files open over the code */
+@media (max-width: 760px) {
+  .work {
+    grid-template: 44px minmax(0, 1fr) / minmax(0, 1fr);
+    grid-template-areas: 'tabs' 'pane';
+    height: calc(100vh - 124px);
+    height: calc(100dvh - 124px);
+    min-height: 480px;
+    position: relative;
+  }
+  h1 {
+    margin: 0 0 8px;
+  }
+  .phone-bar {
+    grid-area: tabs;
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid var(--frame);
+  }
+  .phone-bar button {
+    min-height: 43px;
+    padding: 0 2px;
+  }
+  .code,
+  .stage,
+  .sheets {
+    grid-area: pane;
+    display: none;
+    border: 0;
+  }
+  .work[data-pane='code'] .code,
+  .work[data-pane='stage'] .stage,
+  .work[data-pane='stage'] .sheets {
+    display: flex;
+  }
+  .work[data-pane='stage'] {
+    grid-template-rows: 44px auto minmax(110px, 1fr);
+    grid-template-areas: 'tabs' 'pane' 'errors';
+  }
+  .work[data-pane='stage'] .sheets {
+    grid-area: errors;
+    border-top: 1px solid var(--frame);
+  }
+  .viewbar {
+    display: none;
+  }
+  .tb-view {
+    max-height: 52vh;
+  }
+  .wave-wrap {
+    padding-top: 6px;
+  }
+
+  .work[data-pane='code'].has-errors {
+    grid-template-rows: 44px minmax(0, 1fr) 150px;
+    grid-template-areas: 'tabs' 'pane' 'errors';
+  }
+  .work[data-pane='code'].has-errors .sheets {
+    display: flex;
+    grid-area: errors;
+    border-top: 1px solid var(--frame);
+  }
+  #split,
+  .work #expand {
+    display: none;
+  }
+  .bar {
+    height: 44px;
+  }
+  .pane-bar {
+    padding: 0;
+  }
+  .bar button,
+  .controls button,
+  .side-list button,
+  .filetree-file {
+    min-height: 40px;
+  }
+  #files-toggle {
+    display: block;
+    font-size: 20px;
+    width: 40px;
+    color: var(--ink);
+    flex: none;
+  }
+  .ftab-x {
+    padding: 4px 10px;
+  }
+  #run {
+    padding: 0 8px;
+  }
+  .side {
+    display: none;
+    position: absolute;
+    inset: 89px 0 0;
+    z-index: 4;
+    background: var(--bg);
+    border: 0;
+    padding: 0 12px 12px;
+  }
+  .side.open {
+    display: flex;
+  }
+  .work:not([data-pane='code']) .side {
+    display: none;
+  }
+  .filetree-delete {
+    opacity: 1;
+  }
+  .sheets .bar {
+    gap: 12px;
+    padding: 0;
+  }
+  .sheet {
+    padding: 0 0 8px;
+  }
+}

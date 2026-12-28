@@ -75,6 +75,7 @@ await page.screenshot({ path: S + '/e2e-tb.png' });
 
 console.log('== edit the design in tb view, the change reaches both tools');
 await typeInto('design.sv', 'module blink(input logic clk, input logic [15:0] sw, output logic [15:0] led); assign led = {sw[0], 14\'b0, 1\'b1}; endmodule');
+await page.click('.ftab[data-tab="tb.sv"]');
 await page.click('#run');
 await waitStatus(/compile \d+ ms/, 60000);
 await page.waitForTimeout(200);
@@ -85,14 +86,14 @@ await page.waitForTimeout(200);
 check('board sees the edited design (led0 solid on)', (await ledClass(0)).includes('on'));
 
 console.log('== examples carry all three files');
-await page.selectOption('#examples', 'count on the display');
+await page.click('[data-example="count on the display"]');
 await waitStatus(/simulated clock/, 60000);
 const btn = page.locator('#board .b-btn[data-btn=btnC]');
 // The example counts the button's rising edge on a clock tick. A fixed 80 ms press was missed whenever the
 // simulated clock did not tick inside it (a busy CI WebKit showed 0). Each press is held until the display
 // shows the new count (segments a..g: 1 = 0110000, 2 = 1101101, 3 = 1111001), then released; a press that
 // never shows its count, or a double count, still fails.
-const segs = () => page.evaluate(() => [...document.querySelectorAll('#board g[transform^="translate(150 334)"] > g')].map((d) => [...d.querySelectorAll('.b-seg')].map((s) => s.classList.contains('on') ? 1 : 0).join('')));
+const segs = () => page.evaluate(() => [...document.querySelectorAll('#board .b-digit')].map((d) => [...d.querySelectorAll('.b-seg')].map((s) => s.classList.contains('on') ? 1 : 0).join('')));
 const shows = async (p, ms) => { const t0 = Date.now(); let d; do { d = await segs(); if (d.some((x) => x.startsWith(p))) return [true, d]; await page.waitForTimeout(50); } while (Date.now() - t0 < ms); return [false, d]; };
 let steps = true;
 for (const p of ['0110000', '1101101', '1111001']) {
@@ -104,14 +105,14 @@ check('display shows 3 after three presses', steps && digits.some((d) => d.start
 await page.click('#view-tb');
 await waitStatus(/compile \d+ ms/, 60000);
 check('count tb: value after 3 presses = 3', (await page.locator('#out').innerText()).includes('value after 3 presses = 3'), (await page.locator('#out').innerText()).split('\n').slice(0, 3).join(' | '));
-await page.selectOption('#examples', 'traffic light fsm');
+await page.click('[data-example="traffic light fsm"]');
 await waitStatus(/compile \d+ ms/, 60000);
 check('traffic tb prints light changes', (await page.locator('#out').innerText()).includes('la='));
 
 console.log('== multi-file design');
 await page.click('#view-board');
 await waitStatus(/simulated clock|combinational/, 60000);
-await page.selectOption('#examples', 'switches to leds');
+await page.click('[data-example="switches to leds"]');
 await waitStatus(/combinational/, 60000);
 await typeInto('design.sv', 'module top(input logic [15:0] sw, output logic [15:0] led); inv u(.a(sw), .y(led)); endmodule');
 await page.evaluate(() => window.dewfpga.files.add('m2.sv', 'module inv(input logic [15:0] a, output logic [15:0] y); assign y = ~a; endmodule'));
@@ -138,20 +139,6 @@ check('problems label counts the error', /problems · 1 error/.test(await page.l
 check('the broken line carries an error mark', (await marks('cm-diag-error')) >= 1, String(await marks('cm-diag-error')));
 check('run is disabled while the error stands', await runDisabled());
 check('problems row links to the file and line', await page.locator('#problems .c-link[data-file="tb.sv"]').count() === 1);
-const hint = page.locator('#problems .hint').first();
-check('each error has a hint button', (await page.locator('#problems .hint').count()) === (await lintState()).errors && (await lintState()).errors >= 1, JSON.stringify(await lintState()));
-check('hint is marked non-clickable', (await hint.getAttribute('aria-disabled')) === 'true');
-const before20 = await page.evaluate(() => ({ status: document.querySelector('#status').textContent, problems: document.querySelector('#problems').innerText, url: location.href }));
-await hint.click({ force: true });
-await page.waitForTimeout(150);
-const after20 = await page.evaluate(() => ({ status: document.querySelector('#status').textContent, problems: document.querySelector('#problems').innerText, url: location.href }));
-check('clicking hint changes nothing', JSON.stringify(before20) === JSON.stringify(after20), JSON.stringify(after20));
-await hint.hover(); await page.waitForTimeout(250);
-const tip = await hint.evaluate((h) => { const t = h.querySelector('.tip'); return { content: t && t.textContent, opacity: t && getComputedStyle(t).opacity, bracket: getComputedStyle(h, '::after').content }; });
-check('hint shows "coming soon!" on hover', tip.content === 'coming soon!' && tip.opacity === '1', JSON.stringify(tip));
-check('hint keeps its closing bracket', /\]/.test(tip.bracket), JSON.stringify(tip));
-await page.mouse.move(5, 5); await page.waitForTimeout(200);
-check('hint tip hides when the pointer leaves', (await hint.evaluate((h) => getComputedStyle(h.querySelector('.tip')).opacity)) === '0');
 console.log('== #20 the run button cannot be pressed on an error, the status says why');
 await page.evaluate(() => document.querySelector('#run').click());
 await page.waitForTimeout(300);
@@ -438,17 +425,17 @@ fs.copyFileSync(new URL('../../templates/blink.xdc', import.meta.url), path.join
 fs.mkdirSync(path.join(fix, '.Xil'), { recursive: true }); fs.writeFileSync(path.join(fix, '.Xil/junk.sv'), 'module junk; endmodule'); fs.writeFileSync(path.join(fix, 'notes.txt'), 'ignored');
 const fixtureBytes = Object.fromEntries(['src/top_mod.sv', 'sim/top_mod_tb.sv', 'inc/defs.svh', 'data/rom.mem', 'top_mod.xdc'].map((p) => [p, fs.readFileSync(path.join(fix, p)).toString('hex')]));
 await page.setInputFiles('#folder-input', fix);
-await page.waitForTimeout(500);
+for (let i = 0; i < 100 && !dialogs.some((m) => /replace the 6 files/.test(m)); i++) await page.waitForTimeout(100);
 check('dropfolderpaths: confirmation asked before replacing a non-empty workspace', dialogs.some((m) => /replace the 6 files/.test(m)), dialogs.join(' | '));
 await waitStatus(/combinational|simulated clock|not running/, 120000);
 check('dropfolderpaths: relative paths kept, root folder stripped, .Xil and .txt skipped', (await page.locator('#ftabs .ftab').allInnerTexts()).sort().join(',') === 'data/rom.mem,inc/defs.svh,sim/top_mod_tb.sv,src/top_mod.sv,top_mod.xdc', (await page.locator('#ftabs .ftab').allInnerTexts()).join(','));
 roles = await page.evaluate(() => window.dewfpga.roles);
 check('dropfolderpaths: top/testbench/xdc from content and name', roles.top === 'top_mod' && roles.tb === 'top_mod_tb' && roles.xdc === 'top_mod.xdc', JSON.stringify(roles));
 check('dropfolderpaths: board runs the imported design (led5 on with sw5 off)', (await ledClass(5)).includes('on'), await status());
-const dropRes = await page.evaluate(async () => { const dt = new DataTransfer(); dt.items.add(new File(['module a(input x); endmodule'], 'a.sv')); dt.items.add(new File(['x'], '../evil.sv')); const el = document.querySelector('.right'); el.dispatchEvent(new DragEvent('dragenter', { dataTransfer: dt, bubbles: true })); el.dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true })); await new Promise((r) => setTimeout(r, 300)); return { tabs: [...document.querySelectorAll('#ftabs .ftab')].map((b) => b.textContent).join(','), status: document.querySelector('#status').textContent, why: document.querySelector('#console').textContent, drop: el.classList.contains('drop') }; });
+const dropRes = await page.evaluate(async () => { const dt = new DataTransfer(); dt.items.add(new File(['module a(input x); endmodule'], 'a.sv')); dt.items.add(new File(['x'], '../evil.sv')); const el = document.querySelector('.work'); el.dispatchEvent(new DragEvent('dragenter', { dataTransfer: dt, bubbles: true })); el.dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true })); await new Promise((r) => setTimeout(r, 300)); return { tabs: [...document.querySelectorAll('#ftabs .ftab')].map((b) => b.textContent).join(','), status: document.querySelector('#status').textContent, why: document.querySelector('#console').textContent, drop: el.classList.contains('drop') }; });
 check('drop: an invalid file rejects the whole drop, workspace untouched, outline cleared', dropRes.tabs.split(',').length === 5 && /nothing was opened/.test(dropRes.status) && !dropRes.drop, JSON.stringify(dropRes));
 check('drop: the rejection names the bad path, not a read failure', /\.\.\/evil\.sv: a path may not contain/.test(dropRes.why) && !/could not be read|does not exist/i.test(dropRes.why + dropRes.status), JSON.stringify(dropRes));
-const dropOk = await page.evaluate(async () => { const dt = new DataTransfer(); dt.items.add(new File(['module a(input x, output y); assign y = x; endmodule'], 'a.sv')); dt.items.add(new File(['module a_tb; a u(.x(1), .y()); endmodule'], 'a_tb.sv')); document.querySelector('.right').dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true })); await new Promise((r) => setTimeout(r, 300)); return [...document.querySelectorAll('#ftabs .ftab')].map((b) => b.textContent).join(','); });
+const dropOk = await page.evaluate(async () => { const dt = new DataTransfer(); dt.items.add(new File(['module a(input x, output y); assign y = x; endmodule'], 'a.sv')); dt.items.add(new File(['module a_tb; a u(.x(1), .y()); endmodule'], 'a_tb.sv')); document.querySelector('.work').dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true })); await new Promise((r) => setTimeout(r, 300)); return [...document.querySelectorAll('#ftabs .ftab')].map((b) => b.textContent).join(','); });
 check('drop: valid files replace the workspace after confirmation', dropOk === 'a.sv,a_tb.sv' && dialogs.length >= 2, dropOk);
 await page.setInputFiles('#folder-input', fix); await waitStatus(/combinational|simulated clock|not running/, 120000);
 
@@ -483,7 +470,7 @@ await page.evaluate((entries) => window.dewfpga.importRecords(entries, 'nested R
 await waitStatus(/combinational|not running/, 120000);
 const romBoard = await page.evaluate(() => {
   const w = window.dewfpga, failures = [];
-  if (!w.sim) return ['no circuit'];
+  if (!w.sim) return ['no circuit', document.querySelector('#status').textContent, document.querySelector('#console').textContent];
   for (let address = 0; address < 16; address++) {
     for (let i = 0; i < 4; i++) if (w.board.state.sw[i] !== ((address >> i) & 1)) w.board.toggleSwitch(i);
     const actual = w.board.led.slice(0,4).reduce((n,b,i) => n | ((b === 1 ? 1 : 0) << i), 0);
@@ -493,7 +480,7 @@ const romBoard = await page.evaluate(() => {
 });
 check('nested header and ROM: synthesized board reads all 16 addresses correctly', romBoard.length === 0, JSON.stringify(romBoard));
 await page.click('#view-tb'); await waitStatus(/compile \d+ ms|failed|stopped/, 120000);
-check('nested header and ROM: Icarus checks all 16 addresses', /PASS nested ROM all 16 addresses/.test(await page.locator('#out').innerText()), await page.locator('#out').innerText());
+check('nested header and ROM: Icarus checks all 16 addresses', /PASS nested ROM all 16 addresses/.test(await page.locator('#out').innerText()), `${await page.locator('#out').innerText()} | ${await status()} | ${await page.locator('#console').textContent()}`);
 await settled(); await page.evaluate(() => { window.dewfpga.store.flush(); });
 await page.reload(); await waitStatus(/compile \d+ ms|failed|stopped/, 120000);
 const restoredHeader = await page.evaluate(() => JSON.parse(localStorage.getItem('dewfpga.workspace')).files.find(f => f.path === 'inc/width.svh'));
@@ -504,18 +491,25 @@ await page.evaluate(() => {
   window.dewfpga.files.set('rtl/top.sv', window.dewfpga.files.text('rtl/top.sv') + '\n// changed while compiling');
 });
 await page.waitForFunction(() => window.dewfpga.pendingRequests === 0, null, { timeout:120000 });
-check('editing during compilation cannot start the old circuit or light DONE', await page.evaluate(() => !window.dewfpga.sim && !document.querySelector('.b-doneled').classList.contains('on')), await status());
+check('editing during compilation: the reply is dropped, the board still counts as out of date', await page.evaluate(() => window.dewfpga.stale), await status());
 
-console.log('== layout at 320 / 390 / 900 / 1366 (with a problems row and its hint on screen)');
+console.log('== layout at 320 / 390 / 900 / 1366 (with a problems row on screen)');
 await page.evaluate(() => window.dewfpga.files.set('rtl/top.sv', 'module top(input logic a, output logic b); assign b = a +; endmodule'));
-await page.waitForFunction(() => { const l = window.dewfpga.lint; return l.settled && !l.pending && l.hasErrors && document.querySelector('#problems .hint'); }, null, { timeout: 120000 });
+await page.waitForFunction(() => { const l = window.dewfpga.lint; return l.settled && !l.pending && l.hasErrors && document.querySelector('#problems .p-row'); }, null, { timeout: 120000 });
 for (const w of [320, 390, 900, 1366]) {
   await page.setViewportSize({ width: w, height: 800 }); await page.waitForTimeout(150);
-  const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth, bar: document.querySelector('.pane-bar').scrollWidth, tap: Math.min(...[...document.querySelectorAll('.pane-bar button, .ftab')].map((b) => b.getBoundingClientRect().height)), hint: Math.min(...[...document.querySelectorAll('#problems .hint')].map((b) => b.getBoundingClientRect().height)), hintVisible: [...document.querySelectorAll('#problems .hint')].every((b) => { const r = b.getBoundingClientRect(); return r.right <= window.innerWidth && r.width > 0; }) }));
+  const m = await page.evaluate(() => {
+    const seen = (sel) => [...document.querySelectorAll(sel)].map((b) => b.getBoundingClientRect()).filter((r) => r.height);
+    const row = document.querySelector('#problems .p-row').getBoundingClientRect();
+    return {
+      sw: document.documentElement.scrollWidth, iw: window.innerWidth,
+      tap: Math.min(...seen('.bar button:not(.ftab):not(.ftab-x), .phone-bar button').map((r) => r.height)),
+      row: row.height > 0 && row.left >= 0 && row.right <= window.innerWidth + 1,
+    };
+  });
   check(`no horizontal overflow at ${w}`, m.sw <= m.iw, JSON.stringify(m));
-  check(`hint button inside the viewport at ${w}`, m.hintVisible, JSON.stringify(m));
+  check(`the error is on screen at ${w}`, m.row, JSON.stringify(m));
   if (w <= 390) check(`controls at least 40px tall at ${w}`, m.tap >= 40, JSON.stringify(m));
-  if (w <= 390) check(`hint at least 40px tall at ${w}`, m.hint >= 40, JSON.stringify(m));
   await page.screenshot({ path: S + `/e2e-ws-${w}.png` });
 }
 await page.setViewportSize({ width: 1280, height: 900 });

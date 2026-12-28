@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="Damla Su Bilge">
+<meta name="author" content="noseydewdrop">
 <link rel="author" href="https://noseydewdrop.com">
 <title>dewfpga: Basys3 simulator and testbench in the browser</title>
 <meta name="description" content="Write SystemVerilog, press run: a virtual Digilent Basys3 lights up, or your testbench runs and draws a waveform. Yosys and Icarus Verilog as WebAssembly. No Vivado, no board needed.">
@@ -38,74 +38,91 @@
   <a class="c-github" href="https://github.com/nosey-dewdrop/dewfpga">github</a>
 </nav>
 <main>
-  <section class="hero">
-    <p class="hi">write systemverilog, press run</p>
-    <h1><span data-typed="a basys3 and a testbench, in your browser."></span></h1>
-    <p class="dim">write your own code, or <b>open folder</b> to load your .sv/.v files and .xdc pin file. click <b>run on board</b>, then try the virtual switches and buttons. edit and run again to see your changes. <b>testbench</b> runs your testbench and draws its waveform. download your files as a zip to build with the CLI. nothing to install; your code stays in this browser.</p>
-  </section>
+  <h1>write systemverilog, run it on a basys 3 in your browser</h1>
 
-  <div class="work">
-    <div class="left">
-      <div class="viewbar" role="tablist" aria-label="view">
-        <button id="view-board" role="tab">board</button>
-        <button id="view-tb" role="tab">testbench</button>
-        <span class="grow"></span>
-        <span id="status" aria-live="polite"></span>
+  <div class="work" data-pane="code">
+    <div class="phone-bar">
+      <button type="button" data-show="code">code</button>
+      <button type="button" data-show="board">board</button>
+      <button type="button" data-show="tb">waveform</button>
+    </div>
+
+    <aside class="side" aria-label="files">
+      <div class="bar"><span>files</span><span id="add-file"></span></div>
+      <div id="filetree"><div class="filetree-items"></div></div>
+      <div id="roles" class="roles"></div>
+      <p class="side-title">examples</p>
+      <div id="examples" class="side-list"></div>
+      <div class="side-list side-actions">
+        <button type="button" id="open-folder" title=".sv .v .svh .vh .xdc .mem files or a vivado project">open folder</button>
+        <input id="folder-input" type="file" webkitdirectory multiple hidden aria-label="open a folder">
+        <button type="button" id="download" title="a zip that dewfpga builds on your mac">download zip</button>
+        <button type="button" id="share" title="a link with your files in it">share</button>
       </div>
-      <section id="board-view" class="board-wrap" aria-label="board">
+      <span id="savestate" class="savestate" aria-live="polite"></span>
+    </aside>
+
+    <section class="code" aria-label="code">
+      <div class="bar pane-bar">
+        <button type="button" id="files-toggle" aria-label="files" aria-expanded="false">≡</button>
+        <span id="ftabs" class="ftabs"></span>
+        <button type="button" id="run" title="⌘↵ on mac, ctrl+enter on windows">run</button>
+      </div>
+      <div id="editors" class="editors"></div>
+    </section>
+
+    <div id="split" role="separator" aria-orientation="vertical" aria-label="code and board width"
+      aria-valuemin="30" aria-valuemax="68" tabindex="0"></div>
+
+    <section class="stage" aria-label="result">
+      <div class="bar viewbar" role="tablist" aria-label="view">
+        <button type="button" id="view-board" role="tab">board</button>
+        <button type="button" id="view-tb" role="tab">waveform</button>
+        <span class="grow"></span>
+        <button type="button" id="expand" aria-pressed="false">expand</button>
+      </div>
+      <div id="board-view" class="board-wrap">
         <svg id="board" tabindex="0" role="img" aria-label="virtual basys3 board"></svg>
         <div class="controls">
-          <button id="pause">pause</button>
-          <button id="step">step one cycle</button>
+          <button type="button" id="pause">pause</button>
+          <button type="button" id="step" title="one clock cycle">step</button>
           <label>speed <input id="speed" type="range" min="0" max="5" value="1"></label>
           <span id="speed-label"></span>
         </div>
         <details id="timing-help" class="timing-help" hidden>
-          <summary>large counter: simulation timing</summary>
+          <summary>large counter, slow in a browser</summary>
           <p id="timing-estimate"></p>
-          <p>For a divider, use a smaller limit under <code>`ifdef SIM</code>. Keep the hardware value in <code>`else</code>; hardware validation reads that branch too. This changes simulated timing, not the FPGA clock.</p>
+          <p>For a divider, use a smaller limit under <code>`ifdef SIM</code>. Keep the hardware value in
+            <code>`else</code>; hardware validation reads that branch too. This changes simulated timing, not the
+            FPGA clock.</p>
           <pre id="timing-example"></pre>
         </details>
-        <p class="dim small">click a switch to flip it, hold a button to press it. with the board focused, arrows and enter are the five buttons.</p>
-      </section>
-      <section id="tb-view" class="tb-view" aria-label="testbench" hidden>
-        <div class="pane">
-          <div class="pane-bar"><span class="dim">$display output</span></div>
-          <div id="out" class="tb-out" aria-live="polite"></div>
-        </div>
-        <div class="wave-wrap"><canvas id="wave"></canvas></div>
-        <p class="dim small">hover the waveform for values, wheel to zoom, drag to pan, double-click to reset.</p>
-      </section>
-    </div>
-    <div class="right">
-      <div class="pane">
-        <div class="pane-bar">
-          <span id="ftabs" class="ftabs"></span>
-          <span class="grow"></span>
-          <button id="open-folder" title="open a folder of .sv .v .svh .vh .xdc .mem files, or drop one on the editor">open folder</button>
-          <input id="folder-input" type="file" webkitdirectory multiple hidden aria-label="open a folder">
-          <button id="download" title="a zip of the source files; unzip it and run dewfpga there">download zip</button>
-          <select id="examples" aria-label="load an example"><option value="">examples</option></select>
-          <button id="share">share</button>
-          <button id="run" title="⌘↵ on mac, ctrl+enter on windows">run</button>
-        </div>
-        <div class="roles-bar"><span id="roles" class="roles"></span><span id="savestate" class="savestate" aria-live="polite"></span></div>
-        <details id="filetree" class="filetree"><summary>files</summary><div class="filetree-items"></div></details>
-        <div id="editors" class="editors"></div>
       </div>
-      <div class="pane problems-pane">
-        <div class="pane-bar"><span id="problems-label" class="dim">problems</span><span class="grow"></span><span id="lint-state" class="dim lint-state" aria-live="polite"></span></div>
-        <div id="problems" class="problems" aria-live="polite"></div>
+      <div id="tb-view" class="tb-view" hidden>
+        <div class="wave-wrap" title="wheel zooms, drag pans, double click resets"><canvas id="wave"></canvas></div>
       </div>
-      <div class="pane console-pane">
-        <div class="pane-bar"><span id="console-label" class="dim">yosys</span></div>
+    </section>
+
+    <section class="sheets" aria-label="problems and output">
+      <div class="bar" role="tablist" aria-label="messages">
+        <button type="button" role="tab" data-sheet="output">output</button>
+        <button type="button" role="tab" data-sheet="problems" id="problems-label">problems</button>
+        <span id="lint-state" class="lint-state" aria-live="polite"></span>
+        <span class="grow"></span>
+        <span id="status" aria-live="polite"></span>
+      </div>
+      <div id="problems" class="sheet problems" aria-live="polite"></div>
+      <div id="output" class="sheet">
+        <div id="out" class="tb-out" aria-live="polite"></div>
         <div id="console" aria-live="polite"></div>
+        <span id="console-label" hidden>yosys</span>
       </div>
-    </div>
+    </section>
   </div>
 </main>
 <footer>
-  <p>built by <a href="https://noseydewdrop.com">Damla Su Bilge</a> for cs223 at bilkent. open source, runs entirely on your machine, nothing is uploaded anywhere. icarus verilog is gpl-2.0: this page runs it as webassembly built from upstream commit <a href="https://github.com/steveicarus/iverilog/commit/07dd50d37e36af1397f51bfeadaa5b5d0dc62fb5">07dd50d</a> plus <a href="https://github.com/nosey-dewdrop/dewfpga/tree/main/sim/src/tb/wasm/build">one patch and the build recipe</a>, both in the repository; the gpl text is <a href="./licenses/iverilog-COPYING.txt">here</a>, the other libraries (jointjs is mpl-2.0) are listed in <a href="./THIRD_PARTY_NOTICES.md">third-party notices</a>, and this page itself is <a href="./LICENSE.txt">mit</a>. the same files run on a real board with the <a href="/dewfpga/cli/">command line</a>.</p>
+  <p>made by <a href="https://noseydewdrop.com">noseydewdrop</a></p>
+  <p>your code stays in this browser, open source, <a href="./THIRD_PARTY_NOTICES.md">licences</a></p>
 </footer>
 <script type="module" src="/src/sim/main.js"></script>
 </body>

@@ -8,15 +8,19 @@ import { resolve, validateImport, entriesFromFileList, entriesFromDrop, zip, toR
 import { createWorkspaceStore } from './workspace.js';
 import { Board } from './board.js';
 import { BoardLinks } from './board-links.js';
-import { Sim } from './engine.js';
 import { parseXdc, bindPorts } from './xdc.js';
+import { autoPins, pinLines } from './auto-pins.js';
+import { showPane, showSheet, wireLayout } from './layout.js';
 import { EXAMPLES, DEFAULT_EXAMPLE } from './examples.js';
 import { parseVcd } from '../tb/vcd.js';
 import { Wave } from '../tb/wave.js';
 import { compressToEncodedURIComponent as enc, decompressFromEncodedURIComponent as dec } from 'lz-string';
-import '../site.js';
+import '../style.css';
+import './workbench.css';
+import './board.css';
 
 const $ = (s) => document.querySelector(s);
+wireLayout();
 const consoleEl = $('#console'), consoleLabel = $('#console-label'), statusEl = $('#status'), runBtn = $('#run');
 const speedEl = $('#speed'), speedLabel = $('#speed-label'), svg = $('#board'), outEl = $('#out');
 const STUB_TB = `// a testbench for your design. instantiate the top module, drive its inputs, $display what you see.
@@ -34,19 +38,35 @@ endmodule
 // ---- workers ----------------------------------------------------------
 let yosysW = null, tbW = null, reqId = 0;
 const pending = new Map();
+const LOST = 'the download was cut off. check the connection and press run again';
+// a worker whose script never arrived answers nothing: give its requests an answer, and start a new one when it is asked again
+function watchArrival(which, worker) {
+  worker.addEventListener('message', () => { worker.arrived = true; }, { once: true });
+  worker.addEventListener('error', () => {
+    if (worker.arrived) return;
+    worker.terminate();
+    if (which === 'yosys') yosysW = null;
+    else tbW = null;
+    for (const [id, p] of [...pending]) if (p.which === which) settle({ ...p.onTimeout(id), lost: true, log: [LOST], diags: [{ kind: 'error', text: LOST }] });
+  });
+}
 function spawnYosys() {
   yosysW = new Worker(new URL('./yosys.worker.js', import.meta.url), { type: 'module' });
   yosysW.onmessage = (e) => {
     if (e.data.kind === 'progress') { const { done, total } = e.data; if (total && view === 'board') setStatus(`downloading yosys · ${(done / 1048576).toFixed(0)} of ${(total / 1048576).toFixed(0)} mb · once, then cached`); return; }
     settle(e.data);
   };
+  watchArrival('yosys', yosysW);
 }
 function spawnTb() {
   tbW = new Worker(new URL('../tb/tb.worker.js', import.meta.url), { type: 'module' });
   tbW.onmessage = (e) => settle(e.data);
+  watchArrival('tb', tbW);
 }
 function settle(data) { const p = pending.get(data.id); if (p) { clearTimeout(p.timer); pending.delete(data.id); p.res(data); } }
 function ask(which, msg, ms, onTimeout) {
+  if (which === 'yosys' && !yosysW) spawnYosys();
+  if (which === 'tb' && !tbW) spawnTb();
   return new Promise((res) => {
     const id = ++reqId;
     const timer = setTimeout(() => {
@@ -102,23 +122,30 @@ function initialDocs() {
     catch (e) { showSaveState({ ok: false, error: `saved workspace could not be opened: ${e.message}` }); }
   }
   const d = readDraft() || readOldDrafts();
-  return { files: d || fromExample(DEFAULT_EXAMPLE) };
+  return { files: d || fromExample(DEFAULT_EXAMPLE), pristine: !d };
 }
 let prefer = {}, imported = false, roles = null, runGeneration = 0;
-const files = new Files({ bar: $('#ftabs'), host: $('#editors'), tree: $('#filetree'), onRun: () => run(), onChange: onFilesChange });
+let pristine = false;   // an example nobody has touched is replaced without asking
+let booted = false;
+let stale = false;      // the board still runs the last design, the files have moved on
+const files = new Files({ bar: $('#ftabs'), host: $('#editors'), tree: $('#filetree'), addHost: $('#add-file'), onRun: () => runOpenFile(), onChange: onFilesChange });
 const docs = initialDocs();
-prefer = docs.prefer || {}; imported = !!docs.imported;
+prefer = docs.prefer || {}; imported = !!docs.imported; pristine = !!docs.pristine;
 files.load(docs.files, docs.active);
+// the files changed. like the real board, this one keeps running what was last put on it until the next run
 function invalidateRun() {
-  runGeneration++; resetBoard(); wave.set(null); printOut([]); runBtn.disabled = false;
-  setStatus('workspace changed · press run');
+  runGeneration++; runBtn.disabled = false; stale = true; links.clear();
+  setStatus('workspace changed since the last run');
 }
+// other files altogether: nothing of the old design stays
+function clearResults() { invalidateRun(); resetBoard(); wave.set(null); printOut([]); }
 function onFilesChange(what, detail) {
   if (what === 'error') { setStatus(detail); return; }
   // Keep the selected constraint file's identity through rename/removal.
   if (what === 'rename' && prefer.xdc && detail.startsWith(prefer.xdc + ' -> ')) prefer.xdc = detail.slice(prefer.xdc.length + 4);
   if (what === 'remove' && prefer.xdc === detail) delete prefer.xdc;
-  if (what !== 'active') { invalidateRun(); roles = null; renderRoles(); scheduleLint(); if (what === 'rename') applyMarks(); }
+  if (what === 'active' && booted) gateRun();
+  if (what !== 'active') { pristine = false; invalidateRun(); roles = null; renderRoles(); scheduleLint(); if (what === 'rename') applyMarks(); }
   store.schedule();
 }
 function showSaveState(s) { const el = $('#savestate'); if (!el) return; el.textContent = s.ok ? '' : s.error; el.classList.toggle('bad', !s.ok); }
@@ -140,7 +167,7 @@ function extraFiles() { return engineFiles(['header', 'mem']); }
 function currentXdcText() { const r = roleInfo(); return r.xdc ? files.text(r.xdc) : ''; }
 // the roles line: top · testbench · xdc, with a select where the CLI would have stopped (two-tops, two-xdc-files)
 function renderRoles() {
-  const el = $('#roles'); if (!el) return; const r = roleInfo(); el.replaceChildren();
+  const el = $('#roles'); const r = roleInfo(); el.replaceChildren();
   const piece = (label, value, options, onPick, cls) => {
     const s = document.createElement('span'); s.className = 'role ' + (cls || '');
     s.append(label + ' ');
@@ -156,16 +183,14 @@ function renderRoles() {
   el.appendChild(piece('top', r.top, r.tops, (v) => { prefer.top = v; }, r.error && r.error.code === 'two-tops' ? 'bad' : ''));
   el.appendChild(piece('testbench', r.tb, r.tbs, (v) => { prefer.tb = v; }));
   el.appendChild(piece('xdc', r.xdc, r.xdcs, (v) => { prefer.xdc = v; }, r.xdcError ? 'bad' : ''));
-  if (r.error) { const m = document.createElement('span'); m.className = 'role-msg bad'; m.textContent = `ERROR [${r.error.code}]: ${r.error.text}`; el.appendChild(m); }
-  else if (r.xdcError) { const m = document.createElement('span'); m.className = 'role-msg bad'; m.textContent = `ERROR [${r.xdcError.code}]: ${r.xdcError.text}`; el.appendChild(m); }
-  else if (r.why) { const m = document.createElement('span'); m.className = 'role-msg dim'; m.textContent = r.why; el.appendChild(m); }
+  if (!r.error && !r.xdcError && r.why) { const m = document.createElement('span'); m.className = 'role-msg'; m.textContent = r.why; el.appendChild(m); }
 }
 renderRoles();
 // ---- import (folder picker, drop) and export (zip) ------------------------
 function replaceWorkspace(records, { from, notes = [], choices = {} } = {}) {
   const nonEmpty = files.order.length > 0 && (imported || files.all().some((r) => r.raw === null && r.text.trim()));
-  if (nonEmpty && !window.confirm(`replace the ${files.order.length} files in the workspace with ${records.length} from ${from}?`)) { setStatus('kept the workspace'); return false; }
-  store.flush(); invalidateRun(); prefer = choices; imported = true; files.load(records); history.replaceState(null, '', location.pathname + location.search);
+  if (nonEmpty && !pristine && !window.confirm(`replace the ${files.order.length} files in the workspace with ${records.length} from ${from}?`)) { setStatus('kept the workspace'); return false; }
+  store.flush(); clearResults(); prefer = choices; imported = true; pristine = false; files.load(records); history.replaceState(null, '', location.pathname + location.search);
   roles = null; renderRoles(); scheduleLint(); applyMarks(); store.schedule();
   const lines = [`opened ${records.length} files from ${from}`, ...notes];
   log(lines); setStatus(lines[0]); return true;
@@ -189,7 +214,7 @@ if (folderInput) {
   $('#open-folder').addEventListener('click', () => folderInput.click());
   folderInput.addEventListener('change', () => { if (folderInput.files.length) importFrom(() => entriesFromFileList(folderInput.files), 'the folder you opened'); folderInput.value = ''; });
 }
-const dropHost = $('.right') || document.body;
+const dropHost = $('.work');
 let dragDepth = 0;
 dropHost.addEventListener('dragenter', (e) => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); dragDepth++; dropHost.classList.add('drop'); } });
 dropHost.addEventListener('dragover', (e) => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
@@ -211,32 +236,31 @@ $('#download').addEventListener('click', () => {
 // test hooks (what the e2e drives): import records without the picker, read the zip bytes
 function importRecords(entries, from = 'test') { return importFrom(async () => ({ entries: entries.map((e) => ({ path: e.path, bytes: e.bytes ? Uint8Array.from(e.bytes) : undefined, text: e.text })), notes: [], skipped: 0 }), from); }
 
-const exSel = $('#examples');
-for (const name of Object.keys(EXAMPLES)) { const o = document.createElement('option'); o.value = name; o.textContent = name; exSel.appendChild(o); }
-exSel.value = '';
-exSel.addEventListener('change', () => {
-  if (!EXAMPLES[exSel.value]) return;
-  flushSave();
-  const d = fromExample(exSel.value);
-  if (replaceWorkspace(d, { from: `the example "${exSel.value}"` })) { imported = false; run(); }
-  exSel.value = '';
-});
+for (const name of Object.keys(EXAMPLES)) {
+  const pick = document.createElement('button');
+  pick.type = 'button'; pick.dataset.example = name; pick.textContent = name.replace(/ \(.*/, '');
+  pick.addEventListener('click', () => {
+    flushSave();
+    if (replaceWorkspace(fromExample(name), { from: `the example "${pick.textContent}"` })) { imported = false; pristine = true; run(); }
+  });
+  $('#examples').appendChild(pick);
+}
 
 // ---- views ------------------------------------------------------------
 let view = 'board';
-function setView(v, andRun = true) {
+function setView(v, andRun = true, follow = true) {
   flushSave(); runGeneration++; runBtn.disabled = false;
   view = v;
   $('#view-board').classList.toggle('on', v === 'board'); $('#view-tb').classList.toggle('on', v === 'tb');
   $('#board-view').hidden = v !== 'board'; $('#tb-view').hidden = v !== 'tb';
   consoleLabel.textContent = v === 'board' ? 'yosys' : 'iverilog';
-  runBtn.textContent = v === 'board' ? 'run on board' : 'run testbench';
+  outEl.hidden = v === 'board';
   const url = new URL(location.href); if (v === 'tb') url.searchParams.set('view', 'tb'); else url.searchParams.delete('view');
   history.replaceState(null, '', url.pathname + url.search + url.hash);
   try { localStorage.setItem('dewfpga.view', v); } catch { /* ignore */ }
   const r = roleInfo();
-  if (v === 'board') { if (sim && clkPort && !paused) start(); if (files.active === r.tbFile && r.topFile) files.show(r.topFile); }
-  else { stop(); wave.draw(); if (files.active === r.topFile && r.tbFile) files.show(r.tbFile); }
+  if (v === 'board') { if (sim && clkPort && !paused) start(); if (follow && files.active === r.tbFile && r.topFile) files.show(r.topFile); }
+  else { stop(); wave.draw(); if (follow && files.active === r.topFile && r.tbFile) files.show(r.tbFile); }
   store.schedule();
   scheduleLint(0);
   if (andRun) run();   // the sources may have changed since this view last ran; a run is cheap
@@ -245,6 +269,18 @@ $('#view-board').addEventListener('click', () => setView('board'));
 $('#view-tb').addEventListener('click', () => setView('tb'));
 
 // ---- board ------------------------------------------------------------
+// the circuit engine is most of the script: it comes after the code can be read and written
+let enginePart = null;
+let engineLost = false;
+const loadEngine = () => (enginePart ||= import('./engine.js').catch(() => { engineLost = true; return null; }));
+// a browser remembers a failed import for as long as the page lives, only a fresh page asks for it again. the
+// workspace goes along, and without a place to keep it the page stays
+function reloadForEngine() {
+  store.schedule(); store.flush();
+  if (store.pending) { log(['the download was cut off and the browser cannot keep your files. download the zip, then reload'], 'c-err'); return; }
+  history.replaceState(null, '', location.pathname + location.search);
+  location.reload();
+}
 let sim = null, binding = null, clkPort = null, running = false, paused = false, cyclesPerFrame = 10, measured = 0;
 let dispAcc = [0, 0, 0, 0], currentTiming = [], shownTiming = '';   // shownTiming: the hints the panel last opened for
 const board = new Board(svg, onBoardInput);
@@ -295,7 +331,15 @@ const lintTimeout = { board: 90000, tb: 60000 };
 const unchecked = (what) => [{ kind: 'warning', unchecked: true, text: `${what}, so these sources are unchecked. run compiles them again.` }];
 const lint = { timer: 0, generation: 0, inflight: 0, busy: new Set(), result: null, hasErrors: false, diags: [] };
 let yosysWarm = null;
-function gateRun() { runBtn.disabled = runsInFlight > 0 || lint.hasErrors; }
+// one run button: the open testbench runs the testbench, the design or its pins run the board, a header or a
+// memory file runs whatever is on show
+function runTarget() {
+  const r = roleInfo(), path = files.active;
+  if (path && path === r.tbFile) return 'tb';
+  return path && (kindOf(path) === 'source' || kindOf(path) === 'xdc') ? 'board' : view;
+}
+const blocked = () => lint.hasErrors && runTarget() === view;
+function gateRun() { runBtn.disabled = runsInFlight > 0 || blocked(); }
 function scheduleLint(ms = LINT_DEBOUNCE) {
   clearTimeout(lint.timer);
   lint.generation++; lint.result = null; lint.hasErrors = false;
@@ -307,9 +351,9 @@ function scheduleLint(ms = LINT_DEBOUNCE) {
 function roleProblems(r, v) {
   const p = (e) => [{ kind: 'error', code: e.code, text: `ERROR [${e.code}]: ${e.text}` }];
   if (r.error) return p(r.error);
-  if (v === 'board') return r.xdcError ? p(r.xdcError) : r.xdc ? [] : p({ code: 'no-xdc-file', text: 'add an .xdc pin file before running on the board.' });
+  if (v === 'board') return r.xdcError ? p(r.xdcError) : [];
   if (r.tbError) return p(r.tbError);
-  return r.tb ? [] : [{ kind: 'error', code: 'no-testbench', text: `no testbench for ${r.top}: a testbench is a module with no ports that instantiates ${r.top}. Fix: add one (+ file), the examples show the shape.` }];
+  return r.tb ? [] : [{ kind: 'error', code: 'no-testbench', text: `no testbench for ${r.top}: a testbench is a module with no ports that instantiates ${r.top}. Fix: add one, the examples show the shape.` }];
 }
 function yosysDiags(res) {
   const out = (res.diags || []).filter((d) => d && (d.kind === 'error' || d.kind === 'warning')).map(includeSite);
@@ -371,12 +415,12 @@ async function startLint() {
       if (gen === lint.generation && v === view && runsInFlight === 0) {
         const ms = lintTimeout.board;
         const res = await ask('yosys', { kind: 'lint', files: designFiles(), extra: extraFiles(), top: r.top }, ms, (id) => ({ id, ok: false, timedOut: true, diags: [] }));
-        diags = res.timedOut ? unchecked(`the live check (yosys) did not finish in ${ms / 1000} s`) : yosysDiags(res);
+        diags = res.lost ? unchecked('the download was cut off') : res.timedOut ? unchecked(`the live check (yosys) did not finish in ${ms / 1000} s`) : yosysDiags(res);
       }
     } else {
       const ms = lintTimeout.tb;
       const res = await ask('tb', { files: engineFiles(['source']), extra: extraFiles(), top: r.tb, compileOnly: true }, ms, (id) => ({ id, ok: false, stage: 'timeout', log: [] }));
-      diags = res.stage === 'timeout' ? unchecked(`the live check (iverilog) did not finish in ${ms / 1000} s`)
+      diags = res.lost ? unchecked('the download was cut off') : res.stage === 'timeout' ? unchecked(`the live check (iverilog) did not finish in ${ms / 1000} s`)
         : res.stage === 'crash' ? unchecked(`the live check (iverilog) stopped: ${String((res.log || []).at(-1) || 'no message')}`) : icarusDiags(res);
     }
   } finally {
@@ -408,18 +452,13 @@ function renderProblems() {
     const row = document.createElement('div'); row.className = `p-row ${d.kind === 'error' ? 'p-err' : 'p-warn'}`;
     const tag = document.createElement('span'); tag.className = 'p-tag'; tag.textContent = d.kind;
     row.append(tag, lineEl(d));
-    if (d.kind === 'error') {
-      // a hint per error. not wired yet: it only tells you so on hover, a click does nothing
-      const h = document.createElement('button'); h.type = 'button'; h.className = 'hint'; h.textContent = 'hint';
-      h.setAttribute('aria-disabled', 'true'); h.title = 'coming soon!';
-      const tip = document.createElement('span'); tip.className = 'tip'; tip.textContent = 'coming soon!'; h.appendChild(tip);
-      h.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); });
-      row.appendChild(h);
-    }
     problemsEl.appendChild(row);
   }
+  if (errors) showSheet('problems');
+  problemsLabel.classList.toggle('bad', errors > 0);
+  $('.work').classList.toggle('has-errors', errors > 0);
   const n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
-  if (problemsLabel) problemsLabel.textContent = errors + warnings ? `problems · ${n(errors, 'error')} · ${n(warnings, 'warning')}` : 'problems · none';
+  if (problemsLabel) problemsLabel.textContent = errors + warnings ? ['problems', errors && n(errors, 'error'), warnings && n(warnings, 'warning')].filter(Boolean).join(' · ') : 'problems · none';
 }
 // whole-line marks in every open editor, from the last verdict. editors that were just (re)created start blank,
 // so this runs again after a rename or a workspace load
@@ -431,8 +470,14 @@ function applyMarks() {
 
 // ---- run --------------------------------------------------------------
 let runsInFlight = 0;
+// the button and ⌘↵ run the open file; an example, an import or a view switch runs the view on show
+function runOpenFile() {
+  if (runTarget() !== view) setView(runTarget(), false, false);
+  return run();
+}
 async function run() {
   if (lint.hasErrors) { setStatus('not running — fix the errors in the problems panel'); gateRun(); return; }
+  if (engineLost && view === 'board') { reloadForEngine(); return; }
   flushSave(); const generation = ++runGeneration;
   // a run compiles the same sources the pending lint would: let the run answer, lint only if it did not
   clearTimeout(lint.timer); lint.timer = 0; const lintGen = lint.generation;
@@ -440,41 +485,63 @@ async function run() {
   try { if (view === 'board') await runBoard(generation, lintGen); else await runTb(generation, lintGen); }
   finally { runsInFlight--; if (!lint.result && !lint.timer && lint.inflight === 0) startLint(); gateRun(); }
 }
-runBtn.addEventListener('click', run);
+runBtn.addEventListener('click', () => { runOpenFile(); if (!lint.hasErrors) showPane(view); });
 
 function resetBoard() {
-  // the old circuit is gone before the new one is read: no old led or digit survives a failed run, no old tick runs on
   stop(); if (sim) sim.shutdown(); sim = null; binding = null; clkPort = null; dispAcc = [0, 0, 0, 0];
   board.clearOutputs(); board.clearLabels(); links.clear(); board.setDone(false); board.setPower(true);
   currentTiming = []; measured = 0; renderTiming();
 }
+// says what was wired without a pin line, and writes those lines when asked: the real board needs them
+function offerPins({ pins, left }, xdcPath) {
+  if (left.length) appendLog([`warning: no room on the board for ${left.join(', ')}`]);
+  if (!pins.length) return;
+  const row = lineEl(`no pin in the xdc, placed for you: ${[...new Set(pins.map((p) => p.port))].join(', ')} `);
+  const write = document.createElement('button');
+  write.type = 'button'; write.textContent = 'write the pins';
+  write.addEventListener('click', () => {
+    const path = xdcPath || 'basys3.xdc';
+    if (!files.has(path)) files.add(path, '');
+    files.set(path, `${files.text(path).trimEnd()}\n${pinLines(pins)}\n`.trimStart());
+    files.show(path); runOpenFile();
+  });
+  row.append(write); consoleEl.appendChild(row);
+}
 async function runBoard(generation, lintGen) {
-  resetBoard(); runBtn.disabled = true;
+  runBtn.disabled = true; stale = true;
   const r = roleInfo();
-  const problem = r.error || r.xdcError || (!r.xdc && { code: 'no-xdc-file', text: 'add an .xdc pin file before running on the board.' });
+  const problem = r.error || r.xdcError;
   if (problem) { runBtn.disabled = false; log([`ERROR [${problem.code}]: ${problem.text}`], 'c-err'); setStatus(`not running — ERROR [${problem.code}], see the console`); return; }
-  const XDC = r.xdc;
+  const XDC = r.xdc || 'pins';
   setStatus('yosys is reading your design…');
+  const engine = loadEngine();
   const res = await ask('yosys', { kind: 'compile', files: designFiles(), extra: extraFiles(), top: r.top }, 90000, (id) => ({ id, ok: false, timedOut: true, diags: [{ kind: 'error', text: 'yosys did not finish in 90 s. is the design very large, or is something generating a huge loop?' }] }));
+  const arrived = await engine;
   if (generation !== runGeneration || view !== 'board') return;
   runBtn.disabled = false;
+  if (res.lost || !arrived) { lintFromRun(lintGen, 'board', unchecked('the download was cut off')); log([LOST], 'c-err'); showSheet('output'); setStatus('not running, the download was cut off'); return; }
+  const { Sim } = arrived;
   const lines = res.diags || (res.log || '').split('\n').filter((l) => l.trim());
   // a compile that ran out of time found nothing wrong with the sources: the console says so, the panel keeps run open
   lintFromRun(lintGen, 'board', res.timedOut ? unchecked('yosys did not finish in 90 s') : yosysDiags(res));
-  if (!res.ok) { log(lines.length ? lines : ['yosys failed without a message'], 'c-err'); setStatus('not running — fix the error and press run'); return; }
+  if (!res.ok) { log(lines.length ? lines : ['yosys failed without a message'], 'c-err'); showSheet(lint.hasErrors ? 'problems' : 'output'); setStatus('not running — fix the error'); return; }
+  showSheet('output'); resetBoard();
   try { sim = new Sim(res.json); } catch (err) { sim = null; log([{ kind: 'error', text: `could not build the circuit: ${err.message}` }, ...lines], 'c-err'); setStatus('not running'); return; }
-  const xdc = parseXdc(files.text(XDC));
-  binding = bindPorts(sim.ports(), xdc);
+  const xdc = parseXdc(r.xdc ? files.text(r.xdc) : ''), auto = autoPins(sim.ports(), xdc);
+  binding = bindPorts(sim.ports(), { ...xdc, pins: [...xdc.pins, ...auto.pins] }, auto.left);
   const out = [];
   for (const e of xdc.errors) out.push(`${XDC} line ${e.line}: ${e.msg}`);
   for (const e of binding.errors) out.push(`xdc: ${e}`);
-  for (const w of binding.warnings) out.push(`warning: ${w}`);
+  // lines left from another design are one remark, not one per port
+  const unused = binding.warnings.map((w) => /^xdc names a port "(.+)" that/.exec(w)?.[1]).filter(Boolean);
+  if (unused.length) out.push(`the xdc also names ${unused.join(', ')}, which this design does not have`);
+  for (const w of binding.warnings) if (!/^xdc names a port "/.test(w)) out.push(`warning: ${w}`);
   for (const l of lines) if (!(typeof l === 'string' && /^\s*$/.test(l))) out.push(l);
   clkPort = null;
   for (const [port, entries] of Object.entries(binding.map)) for (const e of entries) if (e.element === 'clk' && e.dir === 'input') clkPort = port;
-  if (binding.errors.length || xdc.errors.length) { log(out, 'c-err'); setStatus('not running — every port needs a pin, like in vivado'); board.setLabels(binding.map); links.set({ binding, roles: r }); sim.shutdown(); sim = null; binding = null; clkPort = null; return; }
+  if (binding.errors.length || xdc.errors.length) { log(out, 'c-err'); setStatus('not running — the pins in the xdc clash'); board.setLabels(binding.map); links.set({ binding, roles: r }); sim.shutdown(); sim = null; binding = null; clkPort = null; return; }
   out.unshift(`ok · top ${sim.top} · ${sim.cellCount} cells · ${sim.ports().length} ports · yosys ${res.ms} ms${res.reader === 'slang' ? ' · read with yosys-slang' : ''}`);
-  log(out);
+  stale = false; log(out); offerPins(auto, r.xdc);
   board.setLabels(binding.map); links.set({ binding, roles: r }); board.setPower(true); board.setDone(true);
   currentTiming = res.timingHints || [];
   // the panel opens for new advice only: a rerun, a view switch or an edit that keeps the same hints leaves it as the user left it
@@ -497,20 +564,21 @@ function printOut(lines) {
   for (const l of lines) { const d = document.createElement('div'); d.className = 'c-line'; d.textContent = l.replace(/\/work\//g, ''); outEl.appendChild(d); }
 }
 async function runTb(generation, lintGen) {
-  runBtn.disabled = true;
+  runBtn.disabled = true; showSheet('output');
   setStatus('iverilog is compiling…');
   const r = roleInfo();
   const problem = r.error || r.tbError;
   if (problem) { runBtn.disabled = false; log([`ERROR [${problem.code}]: ${problem.text}`], 'c-err'); setStatus(`compile failed — ERROR [${problem.code}]`); return; }
-  if (!r.tb) { runBtn.disabled = false; log([`no testbench for ${r.top}: a testbench is a module with no ports that instantiates ${r.top}. Fix: add one (+ file), the examples show the shape.`]); setStatus('compile failed — no testbench'); return; }
+  if (!r.tb) { runBtn.disabled = false; log([`no testbench for ${r.top}: a testbench is a module with no ports that instantiates ${r.top}. Fix: add one, the examples show the shape.`]); setStatus('compile failed — no testbench'); return; }
   const res = await ask('tb', { files: engineFiles(['source']), extra: extraFiles(), top: r.tb }, 30000, (id) => ({ id, ok: false, stage: 'timeout', log: ['stopped after 30 s. is there a $finish? a testbench without one runs forever.'] }));
   if (generation !== runGeneration || view !== 'tb') return;
   runBtn.disabled = false;
+  if (res.lost) { lintFromRun(lintGen, 'tb', unchecked('the download was cut off')); log([LOST], 'c-err'); setStatus('stopped, the download was cut off'); return; }
   const lines = (res.log || []).map((l) => l.replace(/\/work\//g, ''));
   if (res.stage === 'compile' || res.stage === 'run') lintFromRun(lintGen, 'tb', icarusDiags(res));
   if (res.stage === 'compile' || res.stage === 'crash' || res.stage === 'timeout') {
     log(lines, 'c-err'); printOut([]); wave.set(null);
-    setStatus(res.stage === 'timeout' ? 'stopped' : 'compile failed — fix the error and press run'); return;
+    setStatus(res.stage === 'timeout' ? 'stopped' : 'compile failed — fix the error'); return;
   }
   log(lines.length ? lines : [`ok · compile ${res.msCompile} ms · run ${res.msRun} ms`], res.ok ? undefined : 'c-err');
   const out = res.out || [];
@@ -558,7 +626,7 @@ function frame(now) {
   while (n < cyclesPerFrame && performance.now() - t0 < 8) { sim.cycle(clkPort); readDigits(); n++; }
   cyc += n; paint();
   board.tickClock(Math.floor(now / 500) % 2 === 0);
-  if (now - last > 500) { measured = Math.round(cyc / ((now - last) / 1000)); cyc = 0; last = now; setStatus(`${sim.top} · ${fmtHz(measured)} simulated clock · ${sim.cycles.toLocaleString()} cycles`); renderTiming(); }
+  if (now - last > 500) { measured = Math.round(cyc / ((now - last) / 1000)); cyc = 0; last = now; if (!stale) setStatus(`${sim.top} · ${fmtHz(measured)} simulated clock · ${sim.cycles.toLocaleString()} cycles`); renderTiming(); }
   requestAnimationFrame(frame);
 }
 function renderTiming() {
@@ -593,7 +661,7 @@ $('#share').addEventListener('click', async (e) => {
 });
 
 // ---- boot -------------------------------------------------------------
-board.setPower(true); board.setDone(false);
+board.setPower(true); board.setDone(false); booted = true;
 let firstView = 'board';
 try { firstView = localStorage.getItem('dewfpga.view') || firstView; } catch { /* ignore */ }
 if (new URL(location.href).searchParams.get('view') === 'tb') firstView = 'tb';
@@ -607,4 +675,4 @@ if (firstView === 'tb') {
   yosysWarm = ask('yosys', { kind: 'warm' }, 600000, (id) => ({ id, ok: false }));
   yosysWarm.then(() => { setStatus('yosys ready · press run or ⌘↵'); run(); });
 }
-window.dewfpga = window.cs223 = { get pendingRequests() { return pending.size; }, get sim() { return sim; }, get binding() { return binding; }, get view() { return view; }, get roles() { return roleInfo(); }, get lintTimeout() { return lintTimeout; }, get lint() { return { generation: lint.generation, settled: !!lint.result, pending: !!lint.timer || lint.inflight > 0, hasErrors: lint.hasErrors, diags: lint.diags.map((d) => ({ ...d })) }; }, board, files, setView, importRecords, zipBytes, store };
+window.dewfpga = window.cs223 = { get pendingRequests() { return pending.size; }, get sim() { return sim; }, get binding() { return binding; }, get view() { return view; }, get stale() { return stale; }, get roles() { return roleInfo(); }, get lintTimeout() { return lintTimeout; }, get lint() { return { generation: lint.generation, settled: !!lint.result, pending: !!lint.timer || lint.inflight > 0, hasErrors: lint.hasErrors, diags: lint.diags.map((d) => ({ ...d })) }; }, board, files, setView, importRecords, zipBytes, store };

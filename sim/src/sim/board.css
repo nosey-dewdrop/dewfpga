@@ -1,0 +1,187 @@
+/* the basys 3 in letters. only what the design lights has colour, pink is the link between code and board */
+.board-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 6px 0;
+}
+#board {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: block;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#board text {
+  font: 16.4px var(--mono);
+  fill: var(--dim);
+  pointer-events: none;
+}
+#board .b-hit {
+  fill: transparent;
+  pointer-events: all;
+}
+#board .b-line {
+  fill: var(--mute);
+}
+#board .b-faint {
+  fill: var(--faint);
+}
+#board .b-name {
+  fill: var(--ink-dim);
+}
+#board .b-ink {
+  fill: var(--ink);
+}
+#board .b-port {
+  fill: var(--blue);
+}
+
+#board .b-smdled,
+#board .b-clk {
+  fill: var(--faint);
+}
+#board .b-smdled.on,
+#board .b-clk.on {
+  fill: var(--green);
+}
+#board .b-led {
+  fill: var(--faint);
+}
+#board .b-led.on {
+  fill: var(--green);
+  font-weight: 700;
+}
+#board .b-led.x {
+  fill: var(--purple);
+}
+#board .b-seg {
+  fill: var(--seg-off);
+}
+#board .b-seg.on {
+  fill: var(--red);
+  font-weight: 700;
+}
+
+.b-sw,
+.b-btn {
+  cursor: pointer;
+}
+#board .b-swbody,
+#board .b-btnbase {
+  fill: var(--ink-dim);
+  transition: fill 0.12s;
+}
+#board .b-swknob {
+  fill: var(--mute);
+  transition:
+    transform 0.12s,
+    fill 0.12s;
+}
+#board .b-swknob.on {
+  fill: var(--ink);
+  font-weight: 700;
+}
+#board .b-btn-cap {
+  fill: var(--mute);
+  transition: transform 0.06s;
+}
+#board .b-btn-cap.on {
+  fill: var(--ink);
+  transform: translateY(4px);
+}
+#board .b-sw:hover .b-swbody,
+#board .b-btn:hover .b-btnbase {
+  fill: var(--ink);
+}
+#board [tabindex]:focus {
+  outline: none;
+}
+#board .b-sw:focus-visible .b-swbody,
+#board .b-btn:focus-visible .b-btnbase,
+#board .b-ledg:focus-visible .b-led {
+  fill: var(--blue);
+}
+#board .b-sw.hl text,
+#board .b-btn.hl text,
+#board .b-led.hl {
+  fill: var(--pink);
+}
+
+.b-tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 6px));
+  z-index: 5;
+  pointer-events: none;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--pink);
+  padding: 2px 7px;
+  font: 13px/1.4 var(--mono);
+  white-space: nowrap;
+}
+.b-tip.below {
+  transform: translate(-50%, 6px);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 6px;
+  min-height: 34px;
+  color: var(--ink-dim);
+  flex: none;
+}
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.controls input[type='range'] {
+  accent-color: var(--blue);
+  width: 110px;
+}
+.timing-help {
+  flex: none;
+  max-height: 45%;
+  overflow: auto;
+  padding: 0 6px 6px;
+  color: var(--ink-dim);
+}
+.timing-help summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+.timing-help pre {
+  font: 13px/1.45 var(--mono);
+  padding: 6px 0;
+  overflow-x: auto;
+}
+.timing-help code {
+  font-family: var(--mono);
+}
+@media (prefers-reduced-motion: reduce) {
+  #board text {
+    transition: none;
+  }
+}
+@media (max-width: 760px) {
+  .board-wrap {
+    padding: 8px 0 0;
+  }
+  #board {
+    flex: none;
+    height: auto;
+  }
+  .controls {
+    padding: 0;
+  }
+  #speed-label {
+    display: none;
+  }
+}

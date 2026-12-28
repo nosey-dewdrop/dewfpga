@@ -33,6 +33,7 @@ const power = () => page.locator('#board .b-pwrled').evaluate((e) => e.classList
 const labels = () => page.locator('#board .b-labels .b-port').count();
 const hl = () => page.evaluate(() => [...document.querySelectorAll('#board .hl')].map((e) => e.getAttribute('data-sw') ?? e.getAttribute('data-btn') ?? e.getAttribute('data-led') ?? e.getAttribute('class')).join(','));
 const tip = async () => { const t = page.locator('#board-tip, .b-tip'); return (await t.count()) && await t.first().isVisible() ? (await t.first().innerText()).replace(/\s+/g, ' ').trim() : ''; };
+const tip2 = (name) => page.evaluate((n) => Object.keys(window.dewfpga.binding.map).includes(n), name);
 const cmMarks = () => page.evaluate(() => [...document.querySelectorAll('#editors .editor:not([hidden]) .cm-board-hl')].map((e) => e.textContent).join('|'));
 const caret = () => page.evaluate(() => { const v = window.dewfpga.files.get(window.dewfpga.files.active).view; return { anchor: v.state.selection.main.anchor, head: v.state.selection.main.head, focused: v.hasFocus, activeTag: document.activeElement && (document.activeElement.id || document.activeElement.className || document.activeElement.tagName) }; });
 const center = async (sel) => { const b = await page.locator(sel).first().boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
@@ -131,7 +132,7 @@ for (const k of ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Sp
 await page.waitForTimeout(60);
 check('arrows/enter/space typed in the editor leave every button at 0', Object.values(during).every((v) => v === 0), JSON.stringify(during));
 // those keys were typed into design.sv: the edit invalidated the run (DONE off), so restore the file and run again
-check('typing in the editor invalidated the run (DONE off, no circuit)', !(await done()) && !(await page.evaluate(() => !!window.dewfpga.sim)));
+check('typing in the editor marks the run out of date, the last design keeps running', (await done()) && (await page.evaluate(() => window.dewfpga.stale && !!window.dewfpga.sim)));
 await setFile('design.sv', DESIGN);
 await runAndWait(/simulated clock|not running/);
 check('runs again after the restore', /simulated clock/.test(await status()), await status());
@@ -183,23 +184,23 @@ console.log('== hover board → code: names, bits, pins; code highlighted; caret
 await page.locator('#editors .editor:not([hidden]) .cm-content').click();
 await page.keyboard.press('Home');
 const before = await caret();
-await page.locator('#board .b-led').nth(1).hover(); await page.waitForTimeout(120);
+await page.locator('#board .b-ledg[data-led="1"] .b-hit').hover(); await page.waitForTimeout(120);
 const t1 = await tip();
 check('hovering led1 shows its name, bit and pin', /led\[1\]/.test(t1) && /E19/.test(t1), t1);
 check('hovering led1 highlights the led port in the top module code', /led/.test(await cmMarks()), await cmMarks());
 const after = await caret();
 check('hover does not move the caret or steal focus', JSON.stringify(before) === JSON.stringify(after), JSON.stringify([before, after]));
-await page.locator('#board .b-btn[data-btn=btnC]').hover(); await page.waitForTimeout(120);
+await page.locator('#board .b-btn[data-btn=btnC] .b-hit').hover(); await page.waitForTimeout(120);
 const t2 = await tip();
 check('hovering btnC shows btnC and U18', /btnC/.test(t2) && /U18/.test(t2), t2);
-await page.locator('#board .b-sw[data-sw="0"]').hover(); await page.waitForTimeout(120);
+await page.locator('#board .b-sw[data-sw="0"] .b-hit').hover(); await page.waitForTimeout(120);
 check('hovering sw0 shows sw[0] and V17', /sw\[0\]/.test(await tip()) && /V17/.test(await tip()), await tip());
-await page.locator('#board .b-led').nth(5).hover(); await page.waitForTimeout(120);
+await page.locator('#board .b-ledg[data-led="5"] .b-hit').hover(); await page.waitForTimeout(120);
 check('hovering an unbound-value led still names it (led[5], U15)', /led\[5\]/.test(await tip()), await tip());
 await page.mouse.move(640, 20); await page.waitForTimeout(150);
 check('leaving the board clears the tooltip and code highlight', (await tip()) === '' && (await cmMarks()) === '', (await tip()) + ' / ' + await cmMarks());
 await page.click('.ftab[data-tab="basys3.xdc"]'); await page.waitForTimeout(100);
-await page.locator('#board .b-led').nth(3).hover(); await page.waitForTimeout(120);
+await page.locator('#board .b-ledg[data-led="3"] .b-hit').hover(); await page.waitForTimeout(120);
 check('with the xdc open, hovering led3 highlights its xdc line', /led\[3\]|V19/.test(await cmMarks()), await cmMarks());
 await page.mouse.move(640, 20); await page.waitForTimeout(100);
 
@@ -232,27 +233,25 @@ await page.click('.ftab[data-tab="design.sv"]');
 console.log('== DONE vs POWER: edit, in-flight, failed run; stale mapping must not show');
 await setFile('design.sv', DESIGN + '\n// edited\n');
 await page.waitForTimeout(100);
-check('after an edit: DONE off, POWER on, status asks for run', !(await done()) && (await power()) && /press run/.test(await status()), await status());
-check('after an edit: no port labels, no stale mapping', (await labels()) === 0, String(await labels()));
-await page.locator('#board .b-led').nth(1).hover(); await page.waitForTimeout(100);
-check('after an edit: hovering the board shows no stale name/pin', (await tip()) === '', await tip());
+check('after an edit: the last design runs on like on the real board, status asks for run', (await done()) && (await power()) && /workspace changed/.test(await status()), await status());
+check('after an edit: the board still names what it runs', (await labels()) > 0, String(await labels()));
+await page.locator('#board .b-ledg[data-led="1"] .b-hit').hover(); await page.waitForTimeout(100);
+check('after an edit: hovering the board marks nothing in the changed code', (await cmMarks()) === '', await cmMarks());
 w = await wordAt('design.sv', 'led', 0); await page.mouse.move(w.x, w.y); await page.waitForTimeout(100);
 check('after an edit: hovering code lights nothing on the board', (await hl()) === '', await hl());
 await page.mouse.move(640, 20);
 await page.click('#run'); await page.waitForTimeout(30);
-check('in flight: DONE off, no circuit', !(await done()) && (await page.evaluate(() => !window.dewfpga.sim)));
+check('in flight: still out of date', await page.evaluate(() => window.dewfpga.stale));
 await waitIdle(); await waitStatus(/simulated clock/);
 check('after the run: DONE on and labels back', (await done()) && (await labels()) > 0);
 await setFile('design.sv', DESIGN.replace('endmodule\nmodule helper', 'endmodul\nmodule helper'));
 await runAndWait(/not running/);
-check('failed run: DONE off, POWER still on', !(await done()) && (await power()), await status());
-check('failed run: all leds cleared (no on, no x)', (await page.locator('#board .b-led.on, #board .b-led.x').count()) === 0, String(await page.locator('#board .b-led.on, #board .b-led.x').count()));
-check('failed run: no labels', (await labels()) === 0, String(await labels()));
+check('failed run: the last design keeps running and is marked out of date', (await done()) && (await power()) && (await page.evaluate(() => window.dewfpga.stale && !!window.dewfpga.sim)), await status());
 await setFile('basys3.xdc', xdc0);   // btnC loses its pin → xdc binding error
 await setFile('design.sv', DESIGN);
 await runAndWait(/not running|simulated clock/);
-check('port without a pin: not running, DONE off', /every port needs a pin/.test(await status()) && !(await done()), await status());
-await page.locator('#board .b-led').nth(1).hover(); await page.waitForTimeout(100);
+check('port without a pin: placed on a free button, runs, the output says so', (await done()) && (await tip2('btnC')) && /placed for you: btnC/.test(await page.locator('#console').innerText()), await page.locator('#console').innerText());
+await page.locator('#board .b-ledg[data-led="1"] .b-hit').hover(); await page.waitForTimeout(100);
 check('port without a pin: board hover still names the pin that is bound (led[1] E19)', /led\[1\]/.test(await tip()), await tip());
 await page.mouse.move(640, 20);
 await page.screenshot({ path: S + '/board-desktop.png' });
@@ -273,6 +272,19 @@ await runAndWait(/simulated clock/);
 check('different advice (bit 27) opens it again', await panelOpen());
 await setFile('design.sv', DESIGN);
 
+console.log('== a design with names of its own and an xdc that knows none of them');
+await setFile('design.sv', 'module guess(input logic [3:0] secret, attempt, input logic check, output logic win);\n  assign win = check & (attempt == secret);\nendmodule\n');
+await setFile('basys3.xdc', '');
+await runAndWait(/combinational|not running/);
+const placed = await page.evaluate(() => Object.fromEntries(Object.entries(window.dewfpga.binding.map).map(([p, es]) => [p, es.map((e) => e.element + e.index).join()])));
+check('ports go to free switches and leds', placed.secret === 'sw0,sw1,sw2,sw3' && placed.attempt === 'sw4,sw5,sw6,sw7' && placed.check === 'sw8' && placed.win === 'led0', JSON.stringify(placed));
+await page.evaluate(() => { for (const i of [0, 4, 8]) { const b = window.dewfpga.board; if (!b.state.sw[i]) b.toggleSwitch(i); } for (const i of [1, 2, 3, 5, 6, 7]) { const b = window.dewfpga.board; if (b.state.sw[i]) b.toggleSwitch(i); } });
+check('and the circuit answers: 1 == 1 lights led0', (await ledClass(0)).includes('on'), await ledClass(0));
+await page.locator('#console button').click(); await waitStatus(/combinational/); await waitIdle();
+check('the pins can be written into the xdc', (await page.evaluate(() => window.dewfpga.files.text('basys3.xdc'))).split('\n').filter((l) => /PACKAGE_PIN/.test(l)).length === 10 && !/placed for you/.test(await page.locator('#console').innerText()), await page.locator('#console').innerText());
+await setFile('basys3.xdc', xdc0);
+await setFile('design.sv', DESIGN);
+
 console.log('== mobile viewport: touch toggles a switch, holds a button, tap shows the name');
 const mctx = await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
 page = await mctx.newPage();
@@ -283,7 +295,7 @@ await setFile('basys3.xdc', xdc0 + '\nset_property -dict { PACKAGE_PIN U18 IOSTA
 await runAndWait(/simulated clock/);
 const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
 check('no horizontal overflow at 390', m.sw <= m.iw, JSON.stringify(m));
-await page.locator('#board').scrollIntoViewIfNeeded(); await page.waitForTimeout(150);   // the board sits below the editor on a phone
+await page.waitForTimeout(150);   // run has opened the board
 const hit = await page.locator('#board .b-sw[data-sw="2"]').boundingBox();
 check('switch hit target at 390 spans the whole column pitch (>= 17 px, 54 board units)', hit && hit.width >= 17, JSON.stringify(hit));
 const s2 = await center('#board .b-sw[data-sw="2"]');

@@ -4,18 +4,31 @@ import { makeEditor } from './editor.js';
 import { pathProblem, kindOf, toRecord, validateImport, encodeRecord } from './project.js';
 
 export class Files {
-  constructor({ bar, host, tree, onRun, onChange }) {
+  constructor({ bar, host, tree, addHost, onRun, onChange }) {
     this.bar = bar; this.host = host; this.tree = tree; this.closedFolders = new Set(); this.onRun = onRun; this.onChange = onChange || (() => {});
     this.editors = new Map(); this.records = new Map(); this.order = []; this.active = null;
-    this.addBtn = document.createElement('button'); this.addBtn.className = 'ftab-add'; this.addBtn.textContent = '+ file';
+    this.closed = new Set();   // files without a tab; they stay in the workspace and in the file list
+    this.addBtn = document.createElement('button'); this.addBtn.className = 'ftab-add'; this.addBtn.type = 'button'; this.addBtn.textContent = '+'; this.addBtn.setAttribute('aria-label', 'new file'); this.addBtn.title = 'new file';
+    addHost.appendChild(this.addBtn);
     this.addBtn.addEventListener('click', () => { try { const n = this._freshName(); this.add(n, ''); this.show(n); this._startRename(n); } catch (e) { this.onChange('error', e.message); } });
+  }
+  close(path) {
+    const open = this.order.filter((n) => !this.closed.has(n));
+    if (open.length < 2) return;
+    this.closed.add(path);
+    if (this.active === path) this.show(open[open.indexOf(path) + 1] || open[open.indexOf(path) - 1]); else this._renderTabs();
+  }
+  _askRemove(path) {
+    if (this.text(path).trim() && !window.confirm(`delete ${path}?`)) return;
+    this.remove(path);
   }
   // records: [{path, text, eol, bom, raw}] in order
   load(records, active) {
     for (const ed of this.editors.values()) ed.view.destroy();
     this.host.replaceChildren(); this.editors.clear(); this.records.clear(); this.order = [];
     for (const r of records) this._create(r);
-    if (this.tree && records.some(r => r.path.includes('/'))) this.tree.open = true;
+    // a large folder opens one tab, not a hundred; the file list has them all
+    this.closed = new Set(records.length > 12 ? this.order : []);
     this.show(active && this.records.has(active) ? active : this.order[0]);
   }
   _create(r) {
@@ -36,7 +49,7 @@ export class Files {
   }
   remove(path) {
     const ed = this.editors.get(path); if (!ed) return;
-    ed.view.destroy(); ed.el.remove(); this.editors.delete(path); this.records.delete(path);
+    ed.view.destroy(); ed.el.remove(); this.editors.delete(path); this.records.delete(path); this.closed.delete(path);
     this.order = this.order.filter((n) => n !== path);
     if (this.active === path) this.show(this.order[0] || null); else this._renderTabs();
     this.onChange('remove', path);
@@ -58,7 +71,7 @@ export class Files {
   }
   show(path) {
     if (path !== null && !this.editors.has(path)) return;
-    const changed = this.active !== path; this.active = path;
+    const changed = this.active !== path; this.active = path; this.closed.delete(path);
     for (const [n, ed] of this.editors) ed.el.hidden = n !== path;
     this._renderTabs();
     if (changed) this.onChange('active', path);
@@ -77,8 +90,9 @@ export class Files {
   }
   _renderTabs() {
     this.bar.replaceChildren();
-    for (const name of this.order) {
-      const b = document.createElement('button'); b.className = 'ftab' + (name === this.active ? ' on' : ''); b.textContent = name; b.dataset.tab = name; b.title = name;
+    const open = this.order.filter((n) => !this.closed.has(n));
+    for (const name of open) {
+      const b = document.createElement('button'); b.className = 'ftab' + (name === this.active ? ' on' : ''); b.textContent = name; b.dataset.tab = name;
       b.addEventListener('click', () => this.show(name));
       b.addEventListener('dblclick', () => {
         const inp = document.createElement('input'); inp.className = 'ftab-input'; inp.value = name; inp.setAttribute('aria-label', 'file name'); inp.size = Math.max(8, name.length + 2);
@@ -89,12 +103,11 @@ export class Files {
         inp.addEventListener('blur', () => finish(true));
       });
       this.bar.appendChild(b);
-      if (name === this.active && this.order.length > 1) {
-        const x = document.createElement('button'); x.className = 'ftab-x'; x.textContent = 'remove'; x.title = `remove ${name}`;
-        x.addEventListener('click', () => this.remove(name)); this.bar.appendChild(x);
+      if (name === this.active && open.length > 1) {
+        const x = document.createElement('button'); x.className = 'ftab-x'; x.textContent = '×'; x.setAttribute('aria-label', `close ${name}`);
+        x.addEventListener('click', () => this.close(name)); this.bar.appendChild(x);
       }
     }
-    this.bar.appendChild(this.addBtn);
     this._renderTree();
   }
   _renderTree() {
@@ -119,11 +132,15 @@ export class Files {
       }
       for (const path of node.files) {
         const button = document.createElement('button'); button.className = 'filetree-file';
-        button.textContent = path.split('/').at(-1); button.title = path; button.dataset.path = path;
+        button.textContent = path.split('/').at(-1); if (path.includes('/')) button.title = path; button.dataset.path = path;
         if (path === this.active) button.setAttribute('aria-current','true');
         button.addEventListener('click', () => this.show(path));
         button.addEventListener('dblclick', () => { this.show(path); this._startRename(path); });
         parent.appendChild(button);
+        if (path !== this.active || this.order.length < 2) continue;
+        const gone = document.createElement('button'); gone.className = 'filetree-delete'; gone.textContent = 'delete'; gone.setAttribute('aria-label', `delete ${path}`);
+        gone.addEventListener('click', () => this._askRemove(path));
+        parent.appendChild(gone);
       }
     };
     draw(root,host);
