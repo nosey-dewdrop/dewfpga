@@ -1,23 +1,10 @@
 // the shape of the workspace: the line between code and board that can be dragged, the board over everything,
 // the two sheets under them, and on a phone one pane at a time. nothing here touches a file or a circuit.
-const KEY = 'dewfpga.layout';
+import { read, save } from './layout-store.js';
+import { setPanel, wirePanels } from './panels.js';
+
 const LIMIT = [30, 68];
 const $ = (s) => document.querySelector(s);
-
-function read() {
-  try {
-    return JSON.parse(localStorage.getItem(KEY)) || {};
-  } catch {
-    return {};
-  }
-}
-function save(part) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify({ ...read(), ...part }));
-  } catch {
-    /* a full storage keeps the default */
-  }
-}
 
 function setSplit(percent) {
   const share = Math.max(LIMIT[0], Math.min(LIMIT[1], percent));
@@ -92,25 +79,15 @@ export function showPane(name) {
   }
 }
 
-function wireFilesDrawer() {
-  const button = $('#files-toggle'),
-    side = $('.side');
-  const set = (open) => {
-    side.classList.toggle('open', open);
-    button.setAttribute('aria-expanded', String(open));
-  };
-  button.addEventListener('click', () => set(!side.classList.contains('open')));
-  side.addEventListener('click', (e) => {
-    if (e.target.closest('.filetree-file, [data-example]')) set(false);
-  });
-}
-
 export function wireLayout() {
   wireSplit();
   wireExpand();
-  wireFilesDrawer();
+  wirePanels();
   for (const button of document.querySelectorAll('[data-sheet]')) {
-    button.addEventListener('click', () => showSheet(button.dataset.sheet));
+    button.addEventListener('click', () => {
+      showSheet(button.dataset.sheet);
+      setPanel('sheets', true);
+    });
   }
   for (const button of document.querySelectorAll('[data-show]')) {
     button.addEventListener('click', () => {

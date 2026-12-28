@@ -62,3 +62,4 @@ exported netlists and actual DigitalJS outputs. The macOS CI job runs it too.
 `auto-pins-node.mjs` checks where ports without a pin go and how neighbouring bits are named, without a browser.
 `lost-download-browser.mjs` cuts the engine's downloads off once and expects a clear message, the typed code kept
 and a working second run.
+`panels-browser.mjs` opens, closes, pulls and reloads the panels round the code.

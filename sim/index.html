@@ -64,8 +64,9 @@
 
     <section class="code" aria-label="code">
       <div class="bar pane-bar">
-        <button type="button" id="files-toggle" aria-label="files" aria-expanded="false">≡</button>
+        <button type="button" id="files-toggle" aria-label="files" title="files, ⌘B" aria-expanded="true">≡</button>
         <span id="ftabs" class="ftabs"></span>
+        <button type="button" id="show-stage">board</button>
         <button type="button" id="run" title="⌘↵ on mac, ctrl+enter on windows">run</button>
       </div>
       <div id="editors" class="editors"></div>
@@ -80,6 +81,7 @@
         <button type="button" id="view-tb" role="tab">waveform</button>
         <span class="grow"></span>
         <button type="button" id="expand" aria-pressed="false">expand</button>
+        <button type="button" id="hide-stage" aria-label="hide the board" aria-expanded="true">hide</button>
       </div>
       <div id="board-view" class="board-wrap">
         <svg id="board" tabindex="0" role="img" aria-label="virtual basys3 board"></svg>
@@ -104,12 +106,15 @@
     </section>
 
     <section class="sheets" aria-label="problems and output">
+      <div id="sheet-line" role="separator" aria-orientation="horizontal" aria-label="height of the messages"
+        aria-valuemin="80" aria-valuemax="600" tabindex="0"></div>
       <div class="bar" role="tablist" aria-label="messages">
         <button type="button" role="tab" data-sheet="output">output</button>
         <button type="button" role="tab" data-sheet="problems" id="problems-label">problems</button>
         <span id="lint-state" class="lint-state" aria-live="polite"></span>
         <span class="grow"></span>
         <span id="status" aria-live="polite"></span>
+        <button type="button" id="hide-sheets" title="⌘J" aria-expanded="true">hide</button>
       </div>
       <div id="problems" class="sheet problems" aria-live="polite"></div>
       <div id="output" class="sheet">

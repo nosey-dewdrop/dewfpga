@@ -4,7 +4,10 @@
   height: calc(100vh - 100px);
   height: calc(100dvh - 100px);
   min-height: 560px;
-  grid-template: minmax(0, 1fr) 128px / 168px minmax(0, 1fr) 9px minmax(0, var(--board, 47%));
+  grid-template: minmax(0, 1fr) min(var(--sheets, 128px), calc(100% - 220px)) / 168px minmax(0, 1fr) 9px minmax(
+      0,
+      var(--board, 47%)
+    );
   grid-template-areas: 'side code split stage' 'side sheets sheets sheets';
   border-top: 1px solid var(--frame);
   border-bottom: 1px solid var(--frame);
@@ -77,8 +80,68 @@
   display: none;
 }
 .phone-bar,
-#files-toggle {
+#show-stage {
   display: none;
+}
+#files-toggle {
+  flex: none;
+  padding: 4px 6px 4px 0;
+  font-size: 16px;
+  line-height: 1;
+}
+.sheets {
+  position: relative;
+}
+#sheet-line {
+  position: absolute;
+  inset: -5px 0 auto;
+  height: 9px;
+  z-index: 1;
+  cursor: row-resize;
+  touch-action: none;
+}
+#sheet-line::before {
+  content: '';
+  position: absolute;
+  inset: 4px 0;
+  transition: background 0.12s;
+}
+#sheet-line:hover::before,
+#sheet-line.held::before,
+#sheet-line:focus-visible::before {
+  background: var(--blue);
+}
+.work.big #hide-stage {
+  display: none;
+}
+
+/* closed panels: the code takes their place, a closed board leaves its name beside run */
+@media (min-width: 761px) {
+  .work.no-side {
+    grid-template-columns: 0 minmax(0, 1fr) 9px minmax(0, var(--board, 47%));
+  }
+  .work.no-stage:not(.big) {
+    grid-template-columns: 168px minmax(0, 1fr) 0 0;
+  }
+  .work.no-side.no-stage:not(.big) {
+    grid-template-columns: 0 minmax(0, 1fr) 0 0;
+  }
+  .work.no-sheets:not(.big) {
+    grid-template-rows: minmax(0, 1fr) 35px;
+  }
+  .work.no-side .side,
+  .work.no-stage:not(.big) .stage,
+  .work.no-stage #split,
+  .work.no-sheets .sheet {
+    display: none;
+  }
+  .work.no-stage #show-stage {
+    display: block;
+    margin-left: auto;
+  }
+  .work.no-stage #run {
+    margin-left: 0;
+  }
 }
 
 .bar {
@@ -344,7 +407,7 @@
 }
 
 @media (max-width: 1100px) and (min-width: 761px) {
-  .work {
+  .work:not(.no-side, .no-stage) {
     grid-template-columns: 140px minmax(0, 1fr) 9px minmax(0, var(--board, 47%));
   }
 }
@@ -412,6 +475,8 @@
     border-top: 1px solid var(--frame);
   }
   #split,
+  #sheet-line,
+  #hide-sheets,
   .work #expand {
     display: none;
   }
@@ -428,7 +493,7 @@
     min-height: 40px;
   }
   #files-toggle {
-    display: block;
+    padding: 0;
     font-size: 20px;
     width: 40px;
     color: var(--ink);

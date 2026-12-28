@@ -11,6 +11,7 @@ import { BoardLinks } from './board-links.js';
 import { parseXdc, bindPorts } from './xdc.js';
 import { autoPins, pinLines } from './auto-pins.js';
 import { showPane, showSheet, wireLayout } from './layout.js';
+import { setPanel } from './panels.js';
 import { EXAMPLES, DEFAULT_EXAMPLE } from './examples.js';
 import { parseVcd } from '../tb/vcd.js';
 import { Wave } from '../tb/wave.js';
@@ -241,7 +242,7 @@ for (const name of Object.keys(EXAMPLES)) {
   pick.type = 'button'; pick.dataset.example = name; pick.textContent = name.replace(/ \(.*/, '');
   pick.addEventListener('click', () => {
     flushSave();
-    if (replaceWorkspace(fromExample(name), { from: `the example "${pick.textContent}"` })) { imported = false; pristine = true; run(); }
+    if (replaceWorkspace(fromExample(name), { from: `the example "${pick.textContent}"` })) { imported = false; pristine = true; setPanel('stage', true); run(); }
   });
   $('#examples').appendChild(pick);
 }
@@ -313,7 +314,8 @@ function locate(o, text = String(o.text == null ? '' : o.text).replace(/\/work\/
   const m = /([\w./ -]+\.(?:sv|v|svh|vh|xdc)):(\d+)/.exec(text);
   return m && files.get(projectPath(m[1])) ? { file: projectPath(m[1]), line: Number(m[2]) } : null;
 }
-function log(lines, kind = '') { consoleEl.innerHTML = ''; appendLog(lines, kind); }
+// a reason nobody can see helps nobody: what went wrong opens the messages again
+function log(lines, kind = '') { consoleEl.innerHTML = ''; appendLog(lines, kind); if (kind === 'c-err') setPanel('sheets', true); }
 function appendLog(lines, kind = '') { for (const l of lines) consoleEl.appendChild(lineEl(l, kind)); }
 function setStatus(t) { statusEl.textContent = t; }
 
@@ -473,6 +475,8 @@ let runsInFlight = 0;
 // the button and ⌘↵ run the open file; an example, an import or a view switch runs the view on show
 function runOpenFile() {
   if (runTarget() !== view) setView(runTarget(), false, false);
+  if (lint.hasErrors) setPanel('sheets', true);
+  else setPanel('stage', true);
   return run();
 }
 async function run() {
@@ -481,9 +485,10 @@ async function run() {
   flushSave(); const generation = ++runGeneration;
   // a run compiles the same sources the pending lint would: let the run answer, lint only if it did not
   clearTimeout(lint.timer); lint.timer = 0; const lintGen = lint.generation;
-  runsInFlight++;
+  runsInFlight++; runBtn.textContent = 'running'; const began = performance.now();
   try { if (view === 'board') await runBoard(generation, lintGen); else await runTb(generation, lintGen); }
-  finally { runsInFlight--; if (!lint.result && !lint.timer && lint.inflight === 0) startLint(); gateRun(); }
+  // the same code again gives the same picture in a few milliseconds: the word stays long enough to be read
+  finally { runsInFlight--; setTimeout(() => { if (!runsInFlight) runBtn.textContent = 'run'; }, Math.max(0, 450 - (performance.now() - began))); if (!lint.result && !lint.timer && lint.inflight === 0) startLint(); gateRun(); }
 }
 runBtn.addEventListener('click', () => { runOpenFile(); if (!lint.hasErrors) showPane(view); });
 
