@@ -67,13 +67,13 @@ check "no names from student code in expect.tsv" "! student_names '$ROOT/test/sv
 # shellcheck disable=SC2016   # the backquote is yosys' quote, not a command
 st_names() {
     local f="$T/names.tsv"
-    printf "id\tc\tsupported\tlog: done synthesizing module 'lab4top'\n" > "$f" && student_names "$f" | grep -q lab4top \
-    && printf 'id\tc\tsupported\tSequential element (count_reg[3]) is unused\n' > "$f" && student_names "$f" | grep -q count_reg \
-    && printf 'id\tc\tsupported\tlog: Net `\\x'"'"' in module `\\lab5top'"'"' has no driver\n' > "$f" && student_names "$f" | grep -q lab5top \
+    printf "id\tc\tsupported\tlog: done synthesizing module 'lab4top'\n" > "$f" && grep -q lab4top < <(student_names "$f") \
+    && printf 'id\tc\tsupported\tSequential element (count_reg[3]) is unused\n' > "$f" && grep -q count_reg < <(student_names "$f") \
+    && printf 'id\tc\tsupported\tlog: Net `\\x'"'"' in module `\\lab5top'"'"' has no driver\n' > "$f" && grep -q lab5top < <(student_names "$f") \
     || return 1
     # and a quoted name after each word the pattern knows
     local k; for k in module design variable signal instance cell port net register clock; do
-        printf "id\tc\tsupported\tlog: %s 'stu_%s' was removed\n" "$k" "$k" > "$f" && student_names "$f" | grep -q "stu_$k" || return 1
+        printf "id\tc\tsupported\tlog: %s 'stu_%s' was removed\n" "$k" "$k" > "$f" && grep -q "stu_$k" < <(student_names "$f") || return 1
     done
 }
 check "student-name check sees a quoted name" st_names
@@ -82,7 +82,7 @@ check "https only"            "! grep -n 'http://' '$ROOT/install.sh'"
 # site/llms.txt (llmstxt.org) is generated from docs/errors.md and the guide: regenerating changes nothing, every code has a line and a page
 llms_txt() {
     local f="$ROOT/site/llms.txt" c
-    [ -s "$f" ] && head -1 "$f" | grep -q '^# dewfpga$' && sed -n 3p "$f" | grep -q '^> ' && grep -q '^## Errors$' "$f" \
+    [ -s "$f" ] && grep -q '^# dewfpga$' < <(head -1 "$f") && grep -q '^> ' < <(sed -n 3p "$f") && grep -q '^## Errors$' "$f" \
     && cp "$f" "$T/llms.before" && (cd "$ROOT" && python3 -B docs/llms-build.py > /dev/null) && cmp -s "$f" "$T/llms.before" \
     && ! grep -q '](/' "$f" || return 1
     # every linked error page exists, every code of errors.md has a line, every guide anchor exists in the guide
@@ -383,8 +383,8 @@ check "run --sim, run with no file -> the CLI's unknown-option line with the com
 cmd_help_each() {
     rm -rf "$T/hlp" && mkdir -p "$T/hlp" && cd "$T/hlp" && local c && for c in sim bit flash clean tops wave new check mcp; do
         "$CLI" "$c" --help > "$T/hlp.out" 2>&1 && "$CLI" "$c" x -h > "$T/hlp.out2" 2>&1 && cmp -s "$T/hlp.out" "$T/hlp.out2" || return 1
-        head -1 "$T/hlp.out" | grep -qE "^  dewfpga ([a-z]+ \| )*$c( |$)" && tail -1 "$T/hlp.out" | grep -qx 'dewfpga --help lists every command.' && ! grep -q 'ERROR' "$T/hlp.out" || return 1
-    done && [ -z "$(ls -A)" ] && "$CLI" sim --help | grep -q 'dewfpga sim \[top|testbench\] --wave'
+        grep -qE "^  dewfpga ([a-z]+ \| )*$c( |$)" < <(head -1 "$T/hlp.out") && grep -qx 'dewfpga --help lists every command.' < <(tail -1 "$T/hlp.out") && ! grep -q 'ERROR' "$T/hlp.out" || return 1
+    done && [ -z "$(ls -A)" ] && "$CLI" sim --help > "$T/hlp.out" && grep -q 'dewfpga sim \[top|testbench\] --wave' "$T/hlp.out"
 }
 check "<command> --help (or -h) prints that command's help, exit 0, runs nothing" cmd_help_each
 # run printed make's "make: *** [flash] Error 1" under its clean board-not-found line; an openFPGALoader that answers as
@@ -695,6 +695,7 @@ check "new + dewfpga bit"     "'$CLI' new '$T/p' && cd '$T/p' && '$CLI' bit && [
 agents_md() { (
     set -e; cd "$1"
     [ "$(cat CLAUDE.md)" = '@AGENTS.md' ]; cmp -s AGENTS.md "$ROOT/templates/AGENTS.md"; [ "$(wc -l < AGENTS.md)" -le 60 ]
+    # shellcheck disable=SC2016   # the pattern is the CLI's own text
     labels=$(sed -n '/^case "${1:-}" in/,/^esac/p' "$ROOT/bin/dewfpga" | sed -nE 's/^ +([a-z|-]+)\).*/\1/p' | tr '|' '\n')
     named=$( { awk '/^```/{f=!f; next} f && $1=="dewfpga"{print $2}' AGENTS.md; grep -oE '`dewfpga [a-z]+' AGENTS.md | cut -d' ' -f2; } | sort -u)
     [ -n "$named" ]
@@ -708,7 +709,7 @@ table = {int(n) for n in re.findall(r"^\| (\d+) \|", doc, re.M)}
 real = {0} | {int(n) for n in re.findall(r"\b(\d+)\b", src[src.index("EXIT_FOR_CODE"):src.index("SITE =")])}
 assert table and table <= real, f"exit table {sorted(table)} vs agent_json.py {sorted(real)}"
 EOF
-    "$CLI" tops | grep -q '^blink'
+    "$CLI" tops > "$T/tops.out" && grep -q '^blink' "$T/tops.out"
     "$CLI" sim --json > "$T/agents.json"
     python3 -B -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["schema"]=="dewfpga/result@1" and r["ok"] is True and r["exit_code"]==0, r' "$T/agents.json"
 ) }
@@ -806,12 +807,12 @@ check "a .bit with one bit flipped in a used frame is refused"            "need_
 # off) and openFPGALoader's own success line, Done, has to be in the output, with exit 0 and no ERROR line.
 # All four checks are listed on every machine (--list prints one number everywhere, with or without a board);
 # the ones this machine cannot run print a SKIP line.
-if [ "$LIST" = 1 ] || system_profiler SPUSBDataType 2>/dev/null | grep -q 'Digilent'; then
+if [ "$LIST" = 1 ] || grep -q 'Digilent' < <(system_profiler SPUSBDataType 2>/dev/null); then
 check "flash on the board: openFPGALoader programs it (its Done line)" "need_p && cd '$T/p' && { say '$CLI' flash || true; } && grep -q 'Done' '$T/say'"
 check "flash on the board: exit 0, no ERROR line"                     "need_p && cd '$T/p' && say '$CLI' flash && ! grep -q 'ERROR \[' '$T/say'"
 [ "$LIST" = 1 ] || echo "  SKIP flash w/o board (2 checks): a Basys3 is on USB"
 fi
-if [ "$LIST" = 1 ] || ! system_profiler SPUSBDataType 2>/dev/null | grep -q 'Digilent'; then
+if [ "$LIST" = 1 ] || ! grep -q 'Digilent' < <(system_profiler SPUSBDataType 2>/dev/null); then
 check "flash w/o board: board-not-found line, exit 1" "need_p && cd '$T/p' && ! say '$CLI' flash && grep -q 'ERROR \[board-not-found\]: board not found' '$T/say'"
 check "flash w/o board: no make trailer"              "need_p && cd '$T/p' && { say '$CLI' flash || true; } && ! grep -q 'make: \*\*\*' '$T/say'"
 [ "$LIST" = 1 ] || echo "  SKIP flash on the board: no board: plug the Basys3 in and run test/run.sh again"

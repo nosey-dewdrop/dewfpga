@@ -45,6 +45,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 CLI="$ROOT/bin/dewfpga"
 EXPECT="$HERE/expect.tsv"
+export PATH="${FPGA_HOME:-$HOME/fpga}/yosys/bin:$PATH"      # the yosys the CLI builds with
 TIMEOUT=30                       # seconds; the netlist of an async-load loop never reaches $finish
 # expect.tsv was measured with these. With another yosys or iverilog only a stage that used to pass and now
 # fails counts (students get whatever brew ships), and so does a new silent wrong; a stage that starts

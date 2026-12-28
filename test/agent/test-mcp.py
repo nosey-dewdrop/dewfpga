@@ -124,6 +124,10 @@ class InstallerIntegrationTests(unittest.TestCase):
             data(fpga / "chipdb/.sha", (fpga / "nextpnr-xilinx/.dewfpga-sha").read_text())
             data(fpga / "yosys-slang/build/slang.so", "fixture")
             data(fpga / "yosys-slang/build/.dewfpga-yosys", "Yosys 0.69 fixture\n")
+            yosys_sha = re.search(r'^YOSYS_SHA256="([a-f0-9]+)"', source, re.M).group(1)
+            executable(fpga / "yosys/bin/yosys", "echo 'Yosys 0.69 fixture'\n")
+            data(fpga / "yosys/share/yosys/xilinx/cells_sim.v", "fixture")
+            data(fpga / "yosys/.dewfpga-sha", yosys_sha + "\n")
             executable(prefix / "opt/python@3.14/bin/python3.14")
             data(repo / "templates/mcp_setup.py", "# invocation fixture; SDK behavior tested separately\n")
             executable(repo / "bin/dewfpga", '[ "$1" = check ] || exit 90\necho checked > "$CHECK_LOG"\n')
@@ -135,7 +139,6 @@ class InstallerIntegrationTests(unittest.TestCase):
                 "sw_vers": "echo fixture\n",
                 "brew": 'case "$1" in --prefix) echo "$FAKE_PREFIX";; list) exit 0;; *) exit 91;; esac\n',
                 "git": '[ "$1" = -C ] && [ "$3" = rev-parse ] && [ "$4" = HEAD ] || exit 92\ncat "$2/.dewfpga-sha"\n',
-                "yosys": "echo 'Yosys 0.69 fixture'\n",
                 "openFPGALoader": "echo 'openFPGALoader fixture'\n",
                 "iverilog": "echo 'Icarus Verilog fixture'\n",
                 "cmake": '[ "$1" = --version ] || exit 93\necho "cmake fixture"\n',

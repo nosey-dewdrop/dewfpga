@@ -18,6 +18,7 @@
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
+export PATH="${FPGA_HOME:-$HOME/fpga}/yosys/bin:$PATH"      # the yosys the CLI builds with
 export HERE; export CLI="$ROOT/bin/dewfpga" GEN="$HERE/gen.py" LC_ALL=C LC_CTYPE=C LANG=C
 export CELLS="$(yosys-config --datdir)/xilinx/cells_sim.v"
 [ -s "$CELLS" ] || { echo "ERROR: $CELLS not found" >&2; exit 1; }
