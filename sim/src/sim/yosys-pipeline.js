@@ -28,7 +28,7 @@ export function scratchNames(keys = []) {
   let token = '.dewfpga', k = 0;
   while (keys.some((n) => String(n).includes(token))) token = `.dewfpga${++k}`;
   return {
-    token, args: `${token}.args`, preflight: `${token}.preflight.json`, out: `${token}.out.json`, print: `${token}.print.txt`, il: `${token}.il`,
+    token, args: `${token}.args`, preflight: `${token}.preflight.json`, out: `${token}.out.json`, print: `${token}.print.txt`, il: `${token}.il`, plain: `${token}.plain`,
     slangName: (n, i) => (/\.v$/i.test(n) ? n.replace(/[^/]*$/, `${token}.${i}.v`) : n),
   };
 }
@@ -69,6 +69,12 @@ export function slangTree(tree, names, dirs, sc) {
 }
 export function readSlangScript(names, top, dirs = ['.'], sc = scratchNames(names)) {
   return [`read_slang --threads 1 -DSIM -f ${sc.args}`, hier(top), ...lower(sc)].join('; ');
+}
+// the same reading, written back as plain verilog for icarus (plain-design.js)
+export function plainScript(names, reader, top, dirs = ['.'], sc = scratchNames(names)) {
+  const slang = [`read_slang --threads 1 -DSIM -f ${sc.args}`];
+  const read = reader === 'slang' ? slang : readVerilog(names, dirs, '-DSIM ');
+  return [...read, hier(top), 'setattr -unset always_comb', 'proc', `write_verilog -noattr ${sc.plain}`].join('; ');
 }
 
 // the validation pass: what synth_xilinx (the command line's synthesis) says about the same design, up to lut

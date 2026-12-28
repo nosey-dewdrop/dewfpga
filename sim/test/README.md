@@ -69,3 +69,4 @@ the page with `src/below/results.json`.
 workers: does each compile as on the command line, does its own testbench say the same, and does the board's engine
 give the same outputs as Icarus over 256 steps of the same inputs. It fails when the page shows other numbers. It is
 not part of `npm test`, run it with `BROWSER=webkit` too; `PAGES` sets how many circuits run at once.
+`plain-design-browser.mjs` runs a testbench whose design Icarus cannot read.

@@ -155,7 +155,8 @@
       <div><h3>compiling</h3><b>{{compile}}/{{circuits}}</b>
         <p>circuits are taken or refused just as the dewfpga command line does it</p></div>
       <div><h3>testbench</h3><b>{{testbench}}/{{circuits}}</b>
-        <p>circuits get the same answer from their own testbench as on the command line</p></div>
+        <p>circuits get the same answer from their own testbench as on the command line. what icarus cannot read,
+          yosys writes out in plain verilog first</p></div>
       <div><h3>page</h3><b>{{checks}}/{{checks}}</b>
         <p>checks of clicks, files, links and downloads, in chromium and again in webkit, the engine of safari</p></div>
     </div>
@@ -175,10 +176,10 @@
       <div>
         <h3>what does not work yet?</h3>
         <ul>
-          <li>38 testbenches do not start, icarus cannot read things like <code>unique if</code>, <code>inside</code>
-            or modports. the command line rewrites them first, the browser does not</li>
           <li>8 circuits the command line builds are refused, among them xilinx parts like <code>BUFG</code> and
-            <code>inv(a, b);</code> without a name</li>
+            <code>inv(a, b);</code> without a name. their testbenches wait with them</li>
+          <li>a register without a start value stays x in the testbench until its first reset, the command line
+            starts it as the board does</li>
           <li>2 circuits use <code>inout</code> pins, this board has none</li>
         </ul>
       </div>

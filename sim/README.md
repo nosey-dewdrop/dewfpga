@@ -51,3 +51,5 @@ counters. The Max setting remains a browser simulation speed, not a 100 MHz prom
 - `src/sim/layout.js` is the shape of the page (the dragged line, the full screen board, the phone's panes), `panels.js` opens and closes the files, the board and the messages, `workbench.css` and `board.css` its look. `src/style.css` holds the colours and the shared nav, which `docs/nav.py` writes.
 - `src/below/` is the page under the workspace: `circuit-art.js` draws the code, the gates and the board,
   `circuit-scene.js` ties them to the scroll, `results.json` holds the measured numbers that vite writes into the page.
+- a design icarus cannot read is written back by yosys as plain verilog and the testbench runs on that
+  (`src/sim/plain-design.js`), as the command line does.

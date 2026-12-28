@@ -12,6 +12,7 @@ import { parseXdc, bindPorts } from './xdc.js';
 import { autoPins, pinLines } from './auto-pins.js';
 import { showPane, showSheet, wireLayout } from './layout.js';
 import { setPanel } from './panels.js';
+import { runTestbench } from './plain-design.js';
 import { EXAMPLES, DEFAULT_EXAMPLE } from './examples.js';
 import { parseVcd } from '../tb/vcd.js';
 import { Wave } from '../tb/wave.js';
@@ -381,6 +382,7 @@ function includeSite(d) {
   return d;
 }
 function icarusDiags(res) {
+  if (res.plain) return [{ kind: 'warning', file: res.plain.file, line: res.plain.line, text: res.plain.note }];
   const out = [];
   for (const raw of res.log || []) {
     let text = projectPath(String(raw).replace(/\/work\//g, ''));
@@ -397,6 +399,17 @@ function icarusDiags(res) {
   if (!failed) return out.filter((d) => d.kind !== 'error');   // the compile passed: anything else is runtime, not a lint error
   if (!out.some((d) => d.kind === 'error')) out.push({ kind: 'error', text: 'iverilog failed without a located message, see the console' });
   return out;
+}
+// the testbench in icarus, on a plain copy of the design when icarus cannot read the design itself
+function askTestbench(r, more, ms, late) {
+  const yosysLate = (id) => ({ id, ok: false, diags: [] });
+  return runTestbench({
+    icarus: (request) => ask('tb', request, ms, (id) => ({ id, ok: false, stage: 'timeout', log: late })),
+    yosys: (request) => ask('yosys', request, 90000, yosysLate),
+    request: { files: engineFiles(['source']), extra: extraFiles(), top: r.tb, ...more },
+    design: designFiles(),
+    top: r.top,
+  });
 }
 async function startLint() {
   lint.timer = 0;
@@ -421,7 +434,7 @@ async function startLint() {
       }
     } else {
       const ms = lintTimeout.tb;
-      const res = await ask('tb', { files: engineFiles(['source']), extra: extraFiles(), top: r.tb, compileOnly: true }, ms, (id) => ({ id, ok: false, stage: 'timeout', log: [] }));
+      const res = await askTestbench(r, { compileOnly: true }, ms, []);
       diags = res.lost ? unchecked('the download was cut off') : res.stage === 'timeout' ? unchecked(`the live check (iverilog) did not finish in ${ms / 1000} s`)
         : res.stage === 'crash' ? unchecked(`the live check (iverilog) stopped: ${String((res.log || []).at(-1) || 'no message')}`) : icarusDiags(res);
     }
@@ -575,7 +588,7 @@ async function runTb(generation, lintGen) {
   const problem = r.error || r.tbError;
   if (problem) { runBtn.disabled = false; log([`ERROR [${problem.code}]: ${problem.text}`], 'c-err'); setStatus(`compile failed — ERROR [${problem.code}]`); return; }
   if (!r.tb) { runBtn.disabled = false; log([`no testbench for ${r.top}: a testbench is a module with no ports that instantiates ${r.top}. Fix: add one, the examples show the shape.`]); setStatus('compile failed — no testbench'); return; }
-  const res = await ask('tb', { files: engineFiles(['source']), extra: extraFiles(), top: r.tb }, 30000, (id) => ({ id, ok: false, stage: 'timeout', log: ['stopped after 30 s. is there a $finish? a testbench without one runs forever.'] }));
+  const res = await askTestbench(r, {}, 30000, ['stopped after 30 s. is there a $finish? a testbench without one runs forever.']);
   if (generation !== runGeneration || view !== 'tb') return;
   runBtn.disabled = false;
   if (res.lost) { lintFromRun(lintGen, 'tb', unchecked('the download was cut off')); log([LOST], 'c-err'); setStatus('stopped, the download was cut off'); return; }

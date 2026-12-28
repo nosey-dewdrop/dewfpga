@@ -1,6 +1,7 @@
 // the page corpus-browser.mjs drives: one circuit goes through the simulator's own workers and its own engine
 import { Sim } from '../src/sim/engine.js';
 import { kindOf, parseModules, resolve, validateImport } from '../src/sim/project.js';
+import { runTestbench } from '../src/sim/plain-design.js';
 import { benchFor, drive, stepsFor } from './corpus-bench.js';
 
 const START = {
@@ -48,12 +49,17 @@ function split(records) {
   return { all, design, extra };
 }
 
-async function runBench({ all, extra }, top) {
-  if (!top) return { ran: false, passed: false, said: 'no testbench found' };
-  const answer = await ask('icarus', { files: all, extra, top }, 30000);
+const icarus = (request) => ask('icarus', request, 30000);
+const yosys = (request) => ask('yosys', request, 90000);
+
+async function runBench({ all, design, extra }, role) {
+  if (!role.tb) return { ran: false, passed: false, said: 'no testbench found' };
+  const request = { files: all, extra, top: role.tb };
+  const answer = await runTestbench({ icarus, yosys, request, design, top: role.top });
   const out = (answer.out || []).join('\n');
   const passed = !!answer.ok && /\bPASS\b/.test(out) && !/\bFAIL\b/.test(out);
-  return { ran: answer.stage === 'run', passed, said: [...(answer.log || []), out].join('\n').slice(0, 600) };
+  const said = [...(answer.log || []), out].join('\n').slice(0, 600);
+  return { ran: answer.stage === 'run', passed, plain: !!answer.plain, said };
 }
 
 // the same inputs into the board's engine and into icarus, every output bit icarus knows has to be equal
@@ -92,7 +98,7 @@ window.runCircuit = async (entries) => {
   const records = validateImport(entries);
   const role = resolve(records);
   const parts = split(records);
-  const bench = await runBench(parts, role.tb);
+  const bench = await runBench(parts, role);
   if (role.error) return { compiled: false, said: role.error.text, bench };
   const request = { kind: 'compile', files: parts.design, extra: parts.extra, top: role.top };
   const built = await ask('yosys', request, 90000);

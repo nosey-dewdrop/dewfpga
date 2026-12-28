@@ -1,7 +1,7 @@
 import { fileTree, includeDirs } from './vfs.js';
 import { runYosys } from '@yowasp/yosys';
 import { scanSources, packagesFirst } from './source-scan.js';
-import { scratchNames, slangTree, readVerilogScript, readSlangScript, checkReadScript, checkSynthScript, libraryClash, guardCode, parseLog, slangMayHelp, missingModule, locateInstance, missingModuleDiag, printNote, slangNote, vNote, printCount, promoteDrivers, implicitNames, madeUpMember, preflightDiagnostics, timingHints, MAX_LOG } from './yosys-pipeline.js';
+import { scratchNames, slangTree, readVerilogScript, readSlangScript, checkReadScript, checkSynthScript, plainScript, libraryClash, guardCode, parseLog, slangMayHelp, missingModule, locateInstance, missingModuleDiag, printNote, slangNote, vNote, printCount, promoteDrivers, implicitNames, madeUpMember, preflightDiagnostics, timingHints, MAX_LOG } from './yosys-pipeline.js';
 
 let warm = null;
 function warmUp() {
@@ -120,6 +120,17 @@ async function build(id, files, extra, top, cancelled = () => false) {
   } catch (err) { return { id, ok: false, diags: [{ kind: 'error', text: `hardware validation failed: ${String(err.message || err)}` }] }; }
 }
 
+// the design as the simulator reads it, as plain verilog: {ok, text, reader}
+async function plain(id, files, extra, top) {
+  const res = await compile(id, files, extra, top);
+  if (!res.ok) return { id, ok: false, diags: res.diags };
+  const { tree, names, dirs, sc, reader } = res;
+  const input = reader === 'slang' ? slangTree(tree, names, dirs, sc) : tree;
+  const written = await yosys(['-q', '-p', plainScript(names, reader, top, dirs, sc)], input);
+  const text = str(written.out[sc.plain]);
+  return { id, ok: written.ok && !!text, text, reader, diags: parseLog(written.log) };
+}
+
 // a request is {id: number, kind, files: {name: text}, extra?: {name: text}, top?: string}; anything else is answered, not run
 const textMap = (o) => o != null && typeof o === 'object' && !Array.isArray(o) && Object.values(o).every((t) => typeof t === 'string');
 self.onmessage = (e) => {
@@ -137,6 +148,14 @@ self.onmessage = (e) => {
       await warmUp();
       const { json, tree, names, top: selectedTop, dirs, sc, ...msg } = await build(id, files, extra, top);
       self.postMessage({ ...msg, lint: true });
+    });
+    return;
+  }
+  if (kind === 'plain') {
+    queue = queue.then(async () => {
+      await warmUp();
+      try { self.postMessage(await plain(id, files, extra, top)); }
+      catch (err) { self.postMessage({ id, ok: false, diags: [{ kind: 'error', text: String((err && err.message) || err) }] }); }
     });
     return;
   }
