@@ -41,7 +41,7 @@
 <p>The bundle ships nextpnr for the architectures that live in the main nextpnr repository: ice40, ecp5, nexus and Gowin. Xilinx support lives in a separate project, <a href="https://github.com/openXC7/nextpnr-xilinx">openXC7/nextpnr-xilinx</a>, and it is not part of the bundle. For the Basys3's Artix-7 you need that one, and Homebrew has no formula for it either.</p>
 <h2 id="what-is-the-fix">What is the fix?</h2>
 <p>Take Icarus Verilog, openFPGALoader and the build tools from Homebrew, and build nextpnr-xilinx from source.</p>
-<pre data-copy="1"><code>brew install openfpgaloader icarus-verilog cmake ninja eigen boost bison pkg-config python@3.14</code></pre>
+<pre data-copy="1"><code>brew install openfpgaloader icarus-verilog cmake ninja eigen boost bison flex pkg-config python@3.14</code></pre>
 <pre data-copy="1"><code>cd ~/fpga
 git clone --recursive https://github.com/openXC7/nextpnr-xilinx.git
 cd nextpnr-xilinx

@@ -40,7 +40,7 @@ YOSYS_SHA256="6dad6412cae417f5a53e2c943c2aee160162cfc1bdd31669230da1b7e3522571"
 SLANG_URL="https://github.com/povik/yosys-slang.git"
 SLANG_SHA="96767863835f3c862cea9c63052b2ce9d0b55884"
 
-BREW_PKGS=(openfpgaloader icarus-verilog surfer cmake ninja eigen boost bison pkg-config python@3.14)
+BREW_PKGS=(openfpgaloader icarus-verilog surfer cmake ninja eigen boost bison flex pkg-config python@3.14)
 # Versions that worked on 2026-09-19. Brew packages can't be pinned (tested with openFPGALoader 1.1.1, iverilog 13.0;
 # surfer 0.7.0, the waveform viewer dewfpga sim --wave opens, on 2026-11-04).
 PIP_PKGS=(fasm==0.0.2.post88 pyyaml==6.0.3 textx==4.4.0 simplejson==4.1.2 intervaltree==3.2.1 numpy==2.5.3 pyjson5==2.0.1)
@@ -345,10 +345,12 @@ yosys_fetch() {
     ok "yosys $YOSYS_VERSION sources (SHA-256 checked)"
 }
 yosys_build() {
+    # flex from Homebrew: the scanner Apple's flex writes on macOS 15 does not match the FlexLexer.h yosys brings
     # GIT_CEILING_DIRECTORIES: yosys' cmake asks git for its version, and an FPGA_HOME inside a repository would answer
     GIT_CEILING_DIRECTORIES="$YOSYS_DIR" cmake -S "$YOSYS_SRC" -B "$YOSYS_SRC/build" -G Ninja \
         -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$YOSYS_DIR" -DYOSYS_USE_BUNDLED_LIBS=ON \
-        -DBISON_EXECUTABLE="$BREW_PREFIX/opt/bison/bin/bison" -DYOSYS_ENABLE_UNIT_TESTS=OFF -DYOSYS_WITHOUT_SLANG=ON \
+        -DBISON_EXECUTABLE="$BREW_PREFIX/opt/bison/bin/bison" -DFLEX_EXECUTABLE="$BREW_PREFIX/opt/flex/bin/flex" \
+        -DYOSYS_ENABLE_UNIT_TESTS=OFF -DYOSYS_WITHOUT_SLANG=ON \
         -DYOSYS_WITHOUT_TCL=ON -DYOSYS_WITHOUT_READLINE=ON -DYOSYS_WITHOUT_EDITLINE=ON \
         -DYOSYS_WITHOUT_ZLIB=ON -DYOSYS_WITHOUT_LIBFFI=ON
     ninja -C "$YOSYS_SRC/build" -j"$JOBS"

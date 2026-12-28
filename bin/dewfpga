@@ -170,7 +170,7 @@ cmd_uninstall() {
     rm -rf "${gone[@]}"
     if rmdir "$fh" 2>/dev/null; then echo "removed: $fh (it was empty)"
     elif [ -d "$fh" ]; then echo "kept: $fh (other files live there)"; fi
-    echo "kept: the Homebrew packages (brew uninstall openfpgaloader icarus-verilog surfer cmake ninja eigen boost bison pkg-config python@3.14 if you want them gone)"
+    echo "kept: the Homebrew packages (brew uninstall openfpgaloader icarus-verilog surfer cmake ninja eigen boost bison flex pkg-config python@3.14 if you want them gone)"
     echo "done."
 }
 

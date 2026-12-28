@@ -30,7 +30,7 @@ The bundle ships nextpnr for the architectures that live in the main nextpnr rep
 Take Icarus Verilog, openFPGALoader and the build tools from Homebrew, and build nextpnr-xilinx from source.
 
 ```copy
-brew install openfpgaloader icarus-verilog cmake ninja eigen boost bison pkg-config python@3.14
+brew install openfpgaloader icarus-verilog cmake ninja eigen boost bison flex pkg-config python@3.14
 ```
 
 ```copy

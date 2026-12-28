@@ -291,7 +291,7 @@ clones below until section 3.7 removes what the builds no longer need. The Makef
 ### 3.1 Homebrew packages
 
 ```bash
-brew install openfpgaloader icarus-verilog cmake ninja eigen boost bison pkg-config python@3.14
+brew install openfpgaloader icarus-verilog cmake ninja eigen boost bison flex pkg-config python@3.14
 ```
 
 The first two are tools from the diagram; the rest are what the builds below need.
@@ -418,6 +418,7 @@ echo "6dad6412cae417f5a53e2c943c2aee160162cfc1bdd31669230da1b7e3522571  yosys.ta
 tar -xzf yosys.tar.gz
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$HOME/fpga/yosys" \
   -DYOSYS_USE_BUNDLED_LIBS=ON -DBISON_EXECUTABLE="$(brew --prefix)/opt/bison/bin/bison" \
+  -DFLEX_EXECUTABLE="$(brew --prefix)/opt/flex/bin/flex" \
   -DYOSYS_ENABLE_UNIT_TESTS=OFF -DYOSYS_WITHOUT_SLANG=ON -DYOSYS_WITHOUT_TCL=ON \
   -DYOSYS_WITHOUT_READLINE=ON -DYOSYS_WITHOUT_EDITLINE=ON \
   -DYOSYS_WITHOUT_ZLIB=ON -DYOSYS_WITHOUT_LIBFFI=ON

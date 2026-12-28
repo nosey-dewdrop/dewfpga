@@ -46,7 +46,7 @@
   `-&gt; openFPGALoader   -&gt; the board, over USB</code></pre>
 <p>Two come from Homebrew, four you compile (nextpnr-xilinx, prjxray, Yosys, and the yosys-slang plugin that Yosys loads to read SystemVerilog), and fasm2frames is a Python script inside the prjxray checkout. nextpnr also needs a chip database, generated once by another Python script. Everything lands in <code>~/fpga</code>: about 0.3 GB with the installer (it deletes the clones and build trees after each build; the optional agent SDK adds 51 MB), 1.76 GB with the full clones below until section 3.7 removes what the builds no longer need. The Makefile in section 4 expects exactly this layout: <code>~/fpga/venv</code>, <code>~/fpga/nextpnr-xilinx/build</code>, <code>~/fpga/chipdb/xc7a35t.bin</code>, <code>~/fpga/prjxray</code>, <code>~/fpga/yosys/bin</code>, <code>~/fpga/yosys-slang/build/slang.so</code>.</p>
 <h2 id="31-homebrew-packages">3.1 Homebrew packages</h2>
-<pre class="bash"><code>brew install openfpgaloader icarus-verilog cmake ninja eigen boost bison pkg-config python@3.14</code></pre>
+<pre class="bash"><code>brew install openfpgaloader icarus-verilog cmake ninja eigen boost bison flex pkg-config python@3.14</code></pre>
 <p>The first two are tools from the diagram; the rest are what the builds below need. A few hundred MB. Check:</p>
 <pre class="bash"><code>openFPGALoader --Version   # v1.1.1
 iverilog -V | head -1      # Icarus Verilog version 13.0 (stable)</code></pre>
