@@ -1097,11 +1097,16 @@ function layoutB(spec, mobile) {
     ? { x: 0, h: 46, pitch: 0.4, f: 1.3, cx: 0.5, cy: 0.16, lap: [-3, 40], board: [9, 29], boardYaw: 0 }
     : { x: 0, h: 40, pitch: 0.36, f: 1.0, cx: 0.5, cy: 0.17, lap: [-10, 40], board: [21, 46], boardYaw: 0 };
   const cols = spec.cols, rows = spec.rows, base = spec.base || cols, extra = cols - base;
-  const cam = camera([C.x, C.h, 0], 0, C.pitch, C.f * base, C.cx * cols, C.cy * rows);
+  let cam = camera([C.x, C.h, 0], 0, C.pitch, C.f * base, C.cx * cols, C.cy * rows);
+  if (!mobile) {
+    // the eye sits right in front of the laptop, so both of its sides open alike; the
+    // shifted lens keeps the laptop at the same place in the frame
+    const col = 0.306 * base + 0.3 * extra;
+    cam = camera([C.lap[0], C.h, 0], 0, C.pitch, C.f * base, col, C.cy * rows);
+  }
   const L = { cam, lap: [C.lap[0], 0, C.lap[1]], board: [C.board[0], 0, C.board[1]], boardYaw: C.boardYaw };
   if (!mobile) {
     const at = (frac, k, y, z) => xAtCol(cam, frac * base + k * extra, y, z);
-    L.lap[0] = at(0.306, 0.3, 0, L.lap[2]);
     L.board[0] = at(0.84, 0.74, 0, L.board[2]);
   }
   return L;
