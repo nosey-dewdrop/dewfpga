@@ -6,7 +6,7 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -34,7 +34,7 @@ jobs:
         with: { name: "web-e2e-${{ matrix.browser }}", path: "${{ runner.temp }}/web-e2e" }
 
   offline-mail:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       LC_ALL: C
@@ -131,7 +131,7 @@ jobs:
   pages:
     needs: [macos-arm64, web, offline-mail]
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions: { pages: write, id-token: write }
     environment:
       name: github-pages
