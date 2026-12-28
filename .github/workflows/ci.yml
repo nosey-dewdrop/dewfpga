@@ -112,6 +112,7 @@ jobs:
           cd sim
           npm ci --ignore-scripts
           npx playwright install chromium
+          export PATH="$HOME/fpga/yosys/bin:$PATH"      # both compare against the native yosys
           node test/probe-behavior.mjs
           node test/engine-isolation.mjs
       - name: site bundle (page, installer, package, templates, docs pdf, sim)
